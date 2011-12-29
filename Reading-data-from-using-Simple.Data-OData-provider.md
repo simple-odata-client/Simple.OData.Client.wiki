@@ -18,13 +18,13 @@ packages.ToList().ForEach(x => Console.WriteLine(x.Title + " " + x.Version));
 
 Select column subset:
 <pre>
-IEnumerable<dynamic> packages = db.Packages.FindAllByTitle("Simple.Data.OData").Select(db.Packages.Version);
+IEnumerable&lt;dynamic&gt; packages = db.Packages.FindAllByTitle("Simple.Data.OData").Select(db.Packages.Version);
 Console.WriteLine(package.Version);
 </pre>
 
 Limit number of results using Skip and Take:
 <pre>
-IEnumerable<dynamic> packages = packages = db.Packages.FindAllByTitle("Simple.Data.OData").Take(1);
+IEnumerable&lt;dynamic&gt; packages = packages = db.Packages.FindAllByTitle("Simple.Data.OData").Take(1);
 packages.ToList().ForEach(x => Console.WriteLine(x.Title + " " + x.Version));
 
 packages = db.Packages.FindAllByTitle("Simple.Data.OData").Skip(1).Take(1);
@@ -33,6 +33,6 @@ packages.ToList().ForEach(x => Console.WriteLine(x.Title + " " + x.Version));
 
 Order retrieved results:
 <pre>
-IEnumerable<dynamic> packages = db.Packages.FindAllByTitle("Simple.Data.OData").OrderByDescending(db.Packages.Version);
+IEnumerable&lt;dynamic&gt; packages = db.Packages.FindAllByTitle("Simple.Data.OData").OrderByDescending(db.Packages.Version);
 packages.ToList().ForEach(x => Console.WriteLine(x.Title + " " + x.Version));
 </pre>
