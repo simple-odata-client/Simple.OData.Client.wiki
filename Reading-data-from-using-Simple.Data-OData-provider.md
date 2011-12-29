@@ -9,7 +9,7 @@ Console.WriteLine(package.Title);
 
 Find multiple results:
 <pre>
-IEnumerable<dynamic> packages = db.Packages.FindAllByTitle("Simple.Data.OData");
+IEnumerable&lt;dynamic&gt; packages = db.Packages.FindAllByTitle("Simple.Data.OData");
 packages.ToList().ForEach(x => Console.WriteLine(x.Title + " " + x.Version));
 
 packages = db.Packages.FindAll(db.Packages.Version == "1.0.0.0");
