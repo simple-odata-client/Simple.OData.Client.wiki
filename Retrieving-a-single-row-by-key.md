@@ -20,3 +20,7 @@ OData URI: **Order_Details(OrderID%3d1%2cProductID%3d1)**
 var orderDetails = _db.OrderDetails.Get(10248, 11);
 Assert.Equal(10248, orderDetails.OrderID);
 </pre>
+
+***
+See also:  
+Simple.Data documentation for [Get](http://simplefx.org/simpledata/docs/pages/Retrieve/Commands/Get.html)
