@@ -7,10 +7,10 @@ var product = _db.Products.FindAllByProductName("Chai");
 Assert.Equal("Chai", product.ProductName);
 </pre>
 
-Find a products with the given name using different naming convention:  
-OData URI: **Products?$filter=ProductName+eq+%27Chai%27**
+Find a product with the given category and supplier:  
+OData URI: **Products?$filter=CategoryID+eq+1+and+SupplierID+eq+1**
 <pre>
-var product = _db.Products.FindAllByProduct_Name("Chai");
+var product = _db.Products.FindByCategoryIDAndSupplierID(1,1);
 Assert.Equal("Chai", product.ProductName);
 </pre>
 
