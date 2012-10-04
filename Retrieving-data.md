@@ -4,3 +4,4 @@
 [[Retrieving all data from a collection]]  
 [[Retrieving all data matching search criteria]]  
 [[Retrieving all data matching search criteria specified in a method name]]  
+[[Including standard functions in search criteria]]  
