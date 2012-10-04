@@ -6,6 +6,12 @@ var product = _db.Products.Find(_db.Products.ProductName == "Chai");
 Assert.Equal("Chai", product.ProductName);
 </pre>
 
+Find a product with the given category and supplier:
+<pre>
+var product = _db.Products.Find(_db.Products.CategoryID == 1 && _db.Products.SupplierID == 1);
+Assert.Equal("Chai", product.ProductName);
+</pre>
+
 Find a product with the given name coverted to a lowercase format:
 <pre>
 var product = _db.Products.Find(_db.Products.ProductName.ToLower() == "chai");
