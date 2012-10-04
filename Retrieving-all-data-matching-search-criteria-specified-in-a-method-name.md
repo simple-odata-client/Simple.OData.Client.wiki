@@ -23,10 +23,12 @@ Assert.Equal(1, count);
 
 Find all products with the given name and return its count and the first row:  
 OData URI: **Products?$filter=ProductName+eq+%27Chai%27&$top=1&$inlinecount=allpages**
+<pre>
 Promise&lt;int&gt; count;
 IEnumerable&lt;dynamic&gt; products = _db.Products.FindAllByProductName("Chai").WithTotalCount(out count).Take(1);
 Assert.NotEmpty(products);
 Assert.Equal(1, count);
+</pre>
 
 ***
 See also:  
