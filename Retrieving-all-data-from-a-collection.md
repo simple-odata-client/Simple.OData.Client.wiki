@@ -1,7 +1,7 @@
 Simple.Data method **All** is used to retrieve all data from a collection.
 
 Retrieve all products:  
-OData URI: **Products**
+OData URI: **/Products**
 <pre>IEnumerable&lt;dynamic&gt; products = _db.Products.All();
 Assert.NotEmpty(products);</pre>
 
