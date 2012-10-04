@@ -22,5 +22,6 @@ Now you can start retrieving data from the OData server using Simple.Data syntax
 <pre>var package = db.Packages.FindByTitle("Simple.Data.OData");
 Console.WriteLine(package.Title);</pre>
 
+***
 See also:
 "Reading data using Simple.Data OData provider":https://github.com/simplefx/Simple.OData/wiki/Reading-data-using-Simple.Data-OData-provider
