@@ -1,4 +1,4 @@
-"Retrieving a single row by key"https://github.com/simplefx/Simple.OData/wiki/Reading-data-using-Simple.Data-OData-provider
+<https://github.com/simplefx/Simple.OData/wiki/Reading-data-using-Simple.Data-OData-provider>
 https://github.com/simplefx/Simple.OData/wiki/Retrieving-a-single-row-by-key
 https://github.com/simplefx/Simple.OData/wiki/Retrieving-a-single-row-matching-search-criteria
 https://github.com/simplefx/Simple.OData/wiki/Retrieving-a-single-row-matching-search-criteria-specified-in-a method-name
