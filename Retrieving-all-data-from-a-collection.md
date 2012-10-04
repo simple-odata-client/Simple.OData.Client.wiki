@@ -1,22 +1,22 @@
 **All** is used to retrieve all data from a collection.
 
 Retrieve all products:  
-IEnumerable<dynamic> products = _db.Products.All();
-Assert.NotEmpty(products);
+<pre>IEnumerable<dynamic> products = _db.Products.All();
+Assert.NotEmpty(products);</pre>
 
 Retrieve all order details using different naming convention for OrderDetails collection:  
-IEnumerable<dynamic> orderDetails = _db.Order_Details.All();
-Assert.NotEmpty(orderDetails);
+<pre>IEnumerable<dynamic> orderDetails = _db.Order_Details.All();
+Assert.NotEmpty(orderDetails);</pre>
 
 Retrieve product total count:  
-var count = _db.Products.All().Count();
-Assert.True(count > 0);
+<pre>var count = _db.Products.All().Count();
+Assert.True(count > 0);</pre>
 
 Retrieve all products with total count in a single operation:  
-Promise<int> count;
+<pre>Promise<int> count;
 IEnumerable<dynamic> products = _db.Products.All().WithTotalCount(out count).Take(1);
 Assert.NotEmpty(products);
-Assert.True(count > 1);
+Assert.True(count > 1);</pre>
 
 ***
 See also:  
