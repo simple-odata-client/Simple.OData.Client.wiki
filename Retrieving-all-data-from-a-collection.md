@@ -1,4 +1,4 @@
-**All** is used to retrieve all data from a collection.
+Simple.Data method **All** is used to retrieve all data from a collection.
 
 Retrieve all products:  
 <pre>IEnumerable&lt;dynamic&gt; products = _db.Products.All();
