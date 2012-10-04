@@ -24,4 +24,4 @@ Console.WriteLine(package.Title);</pre>
 
 ***
 See also:
-"Reading data using Simple.Data OData provider":https://github.com/simplefx/Simple.OData/wiki/Reading-data-using-Simple.Data-OData-provider
+[[Retrieving data]]
