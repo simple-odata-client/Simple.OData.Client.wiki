@@ -51,4 +51,4 @@ Assert.NotNull(employee.Superior);
 
 ***
 See also:  
-[[Retrieving linked entries]]
+[[Retrieving linked entries without fetching its owners]]
