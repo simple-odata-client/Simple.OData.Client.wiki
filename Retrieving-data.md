@@ -7,3 +7,4 @@
 [[Expanding results with linked entries]]  
 [[Retrieving linked entries without fetching its owners]]
 [[Including standard functions in search criteria]]  
+[[Results projection, paging and ordering]]  
