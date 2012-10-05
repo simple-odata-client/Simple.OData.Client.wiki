@@ -16,4 +16,5 @@ Assert.NotEmpty(products);
 
 ***
 See also:  
+[[Retrieving data]]  
 Simple.Data documentation for [FindAll](http://simplefx.org/simpledata/docs/pages/Retrieve/Commands/FindAll.html)
