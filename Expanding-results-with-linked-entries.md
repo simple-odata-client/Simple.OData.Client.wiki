@@ -5,16 +5,19 @@ OData URI: **Categories?$filter=CategoryName+eq+%27Beverages%27&$expand=Products
 <pre>
 var category = _db.Category.WithProducts().FindByCategoryName("Beverages");
 Assert.Equal("Beverages", category.CategoryName);
-Assert.True(category.Products.Count &gt; 0);
+Assert.True(category.Products.Count > 0);
 </pre>
 
 Find all categories expanded with associated products (one-to-many relationship expansion):  
 OData URI: **Categories?expand=Products**
 <pre>
+var categories = _db.Category.All().WithProducts().ToList();
+Assert.True(categories.Count &gt; 0);
+Assert.True(categories[0].Products.Count > 0);
 </pre>
 
 Find all products expanded with linked categories (many-to-one relationship expansion):  
-OData URI: **Products?$expand=Category **
+OData URI: **Products?$expand=Category**
 <pre>
 var products = _db.Products.All().WithCategory().ToList();
 Assert.True(products.Count &gt; 0);
