@@ -11,5 +11,5 @@
 
 ***
 See also:  
-[Main index](Home)  
 [[Getting started with Simple.Data OData provider]]  
+[Main index](Home)  
