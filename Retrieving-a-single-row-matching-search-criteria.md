@@ -16,4 +16,5 @@ Assert.Equal("Chai", product.ProductName);
 
 ***
 See also:  
+[[Retrieving data]]  
 Simple.Data documentation for [Find](http://simplefx.org/simpledata/docs/pages/Retrieve/Commands/Find.html)
