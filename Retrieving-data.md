@@ -8,4 +8,8 @@
 [[Retrieving linked entries without fetching its owners]]
 [[Including standard functions in search criteria]]  
 [[Results projection, paging and ordering]]  
+
+***
+See also:  
 [Main index](Home)  
+[[Getting started with Simple.Data OData provider]]  
