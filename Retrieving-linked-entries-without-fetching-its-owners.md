@@ -65,4 +65,5 @@ Assert.NotEmpty(superiors);
 
 ***
 See also:  
-[[Expanding results with linked entries]]
+[[Expanding results with linked entries]]  
+[[Retrieving data]]  
