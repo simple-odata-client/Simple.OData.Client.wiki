@@ -5,7 +5,7 @@ OData URI: **Categories?$filter=CategoryName+eq+%27Beverages%27&$expand=Products
 <pre>
 var category = _db.Category.WithProducts().FindByCategoryName("Beverages");
 Assert.Equal("Beverages", category.CategoryName);
-Assert.True(category.Products.Count > 0);
+Assert.True(category.Products.Count &gt; 0);
 </pre>
 
 Find all categories expanded with associated products (one-to-many relationship expansion):  
@@ -17,7 +17,7 @@ Find all products expanded with linked categories (many-to-one relationship expa
 OData URI: **Products?$expand=Category **
 <pre>
 var products = _db.Products.All().WithCategory().ToList();
-Assert.True(products.Count > 0);
+Assert.True(products.Count &gt; 0);
 Assert.Equal("Beverages", products[0].Category.CategoryName);
 </pre>
 
@@ -26,16 +26,16 @@ OData URI: **Customers(%27ALFKI%27)?$expand=Orders **
 <pre>
 var customer = _db.Customer.WithOrders().Get("ALFKI");
 Assert.Equal("ALFKI", customer.CustomerID);
-Assert.True(customer.Orders.Count > 0);
+Assert.True(customer.Orders.Count &gt; 0);
 </pre>
 
 Find all employees, expand with associated subordinates:  
 OData URI: **Employees?$expand=Subordinates **
 <pre>
 var employees = _db.Employees.All().WithSubordinates().ToList();
-Assert.True(employees.Count > 0);
+Assert.True(employees.Count &gt; 0);
 Assert.True(employees[0].Subordinates.Count == 0);
-Assert.True(employees[1].Subordinates.Count > 0);
+Assert.True(employees[1].Subordinates.Count &gt; 0);
 </pre>
 
 Find an employee with it's superior:  
