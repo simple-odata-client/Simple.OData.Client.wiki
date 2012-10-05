@@ -61,5 +61,6 @@ Assert.Equal("Zaanse koeken", products.First().ProductName);
 
 ***
 See also:  
+[[Retrieving data]]  
 [Simple.Data documentation for Select](http://simplefx.org/simpledata/docs/pages/Retrieve/ColumnSelection.html)  
 [Simple.Data documentation for Order](http://simplefx.org/simpledata/docs/pages/Retrieve/OrderingResults.html)  
