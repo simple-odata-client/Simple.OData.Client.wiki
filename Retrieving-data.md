@@ -12,4 +12,3 @@
 ***
 See also:  
 [[Getting started with Simple.Data OData provider]]  
-[Main index](Home)  
