@@ -32,4 +32,5 @@ Assert.Equal(1, count);
 
 ***
 See also:  
+[[Retrieving data]]  
 Simple.Data documentation for [FindAll](http://simplefx.org/simpledata/docs/pages/Retrieve/Commands/FindAllBy.html)
