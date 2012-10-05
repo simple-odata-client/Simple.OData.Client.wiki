@@ -23,4 +23,5 @@ Assert.Equal(10248, orderDetails.OrderID);
 
 ***
 See also:  
+[[Retrieving data]]  
 Simple.Data documentation for [Get](http://simplefx.org/simpledata/docs/pages/Retrieve/Commands/Get.html)
