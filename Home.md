@@ -5,5 +5,6 @@ Simple.OData contains the implementation of [Simple.Data](https://github.com/mar
 ***
 
 See also:  
-[Getting started with Simple.Data OData provider](https://github.com/simplefx/Simple.OData/wiki/Getting-started-with-Simple.Data-OData-provider)  
+[[Getting started with Simple.Data OData provider]]
+[[Retrieving data]]
 [Simple.Data documentation](http://simplefx.org/simpledata/docs/index.html)
