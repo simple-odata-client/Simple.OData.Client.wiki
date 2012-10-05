@@ -43,15 +43,15 @@ Assert.Equal("Alice Mutton", products.First().ProductName);
 </pre>
 
 Retrieve all products ordered descending by product name:  
-OData URI: ****
+OData URI: **Products?$orderby=ProductName%20desc**
 <pre>
 IEnumerable&lt;dynamic&gt; products = _db.Products.All()
     .OrderByDescending(_db.Products.ProductName);
 Assert.Equal("Zaanse koeken", products.First().ProductName);
 </pre>
 
-Retrieve ordered product names:  
-OData URI: ****
+Retrieve product names in descending order:  
+OData URI: **Products?$orderby=ProductName%20desc&$select=ProductName**
 <pre>
 IEnumerable&lt;dynamic&gt; products = _db.Products.All()
     .OrderByDescending(_db.Products.ProductName)
@@ -61,5 +61,5 @@ Assert.Equal("Zaanse koeken", products.First().ProductName);
 
 ***
 See also:  
-[Simple.Data documentation for Select](http://simplefx.org/simpledata/docs/pages/Retrieve/ColumnSelection.html)
-[Simple.Data documentation for Order](http://simplefx.org/simpledata/docs/pages/Retrieve/OrderingResults.html)
+[Simple.Data documentation for Select](http://simplefx.org/simpledata/docs/pages/Retrieve/ColumnSelection.html)  
+[Simple.Data documentation for Order](http://simplefx.org/simpledata/docs/pages/Retrieve/OrderingResults.html)  
