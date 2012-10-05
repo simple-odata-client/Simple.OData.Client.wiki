@@ -24,4 +24,5 @@ Assert.True(count > 1);</pre>
 
 ***
 See also:  
+[[Retrieving data]]  
 [Simple.Data documentation for All](http://simplefx.org/simpledata/docs/pages/Retrieve/Commands/All.html)
