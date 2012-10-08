@@ -1,7 +1,7 @@
 Every OData collection must define a key that consists of a single or multiple properties and can be used for entry lookup and addressing links between different OData collections. Simple.Data method **Get** is used for key-based collection lookup.
 
 ***
-Lookup a row by single numeric key:  
+### Lookup a row by single numeric key:  
 <pre>
 var product = _db.Products.Get(1);
 Assert.Equal("Chai", product.ProductName);
