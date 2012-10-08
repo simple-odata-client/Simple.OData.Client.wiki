@@ -50,4 +50,5 @@ Assert.NotEmpty(products);
 Request URI: **Products?$filter=substring(ProductName%2c1)+eq+%27hai%27**
 ***
 See also:  
+[[Retrieving data]]
 [OData URI conventions](http://www.odata.org/documentation/uri-conventions)
