@@ -27,7 +27,7 @@ Request URI: **Products**
     &lt;/m:properties&gt;
   &lt;/content&gt;
 &lt;/entry&gt;</pre>
-***
+***  
 ### Insert a product with associated category specified by category object
 <pre>
 var category = _db.Categories.Insert(CategoryName: "Test5");
@@ -55,7 +55,7 @@ Request URI: **Products**
   &lt;/content&gt;
   &lt;link rel=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/related/Category&quot; type=&quot;application/atom+xml;type=Entry&quot; title=&quot;Category&quot; href=&quot;Categories(11)&quot; /&gt;
 &lt;/entry&gt;</pre>
-***
+***  
 ### Insert a product specified by object that contains the associated category
 <pre>
 var category = _db.Categories.Insert(CategoryName: "Test7");
