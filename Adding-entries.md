@@ -1,6 +1,10 @@
 Simple.Data method **Insert** is used to create new entries in OData collections.
-
-Insert an entry by specifying all it's fields:  
+***
+### Insert an entry by specifying all it's fields
+<pre>
+var product = _db.Products.Insert(ProductName: "Test1", UnitPrice: 18m);
+Assert.Equal("Test1", product.ProductName);
+</pre>
 Request URI: **Products**  
 Request content:
 <pre>
@@ -19,13 +23,6 @@ Request content:
   &lt;/content&gt;
 &lt;/entry&gt;
 </pre>
-
-<pre>
-var product = _db.Products.Insert(ProductName: "Test1", UnitPrice: 18m);
-Assert.Equal("Test1", product.ProductName);
-</pre>
-
-
 ***
 See also:  
 [[Modifying data]]  
