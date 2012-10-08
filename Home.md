@@ -4,7 +4,7 @@ Simple.OData contains the implementation of [Simple.Data](https://github.com/mar
 
 [[Getting started with Simple.Data OData provider]]  
 [[Retrieving data]]  
-[[Updating data]]  
+[[Modifying data]]  
 
 ***
 
