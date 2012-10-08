@@ -1,7 +1,7 @@
 Simple.Data method **Insert** is used to create new entries in OData collections.
 
 Insert an entry by specifying all it's fields:  
-Request URI: **Products**
+Request URI: **Products**  
 Request content:
 <pre>
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
