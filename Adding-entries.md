@@ -6,7 +6,7 @@ var product = _db.Products.Insert(ProductName: "Test1", UnitPrice: 18m);
 Assert.Equal("Test1", product.ProductName);
 </pre>
 Request URI: **Products**  
-Request content:
+**POST** request content:
 <pre>
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
   &lt;title /&gt;
@@ -34,7 +34,7 @@ var product = _db.Products.Insert(expando);
 Assert.True(product.ProductID > 0);
 </pre>
 Request URI: **Products**  
-Request content:
+**POST** request content:
 <pre>
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
   &lt;title /&gt;
@@ -58,7 +58,7 @@ var product = _db.Products.Insert(ProductName: "Test1", UnitPrice: 18m);
 Assert.True(product.ProductID > 0);
 </pre>
 Request URI: **Products**  
-Request content:
+**POST** request content:
 <pre>
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
   &lt;title /&gt;
