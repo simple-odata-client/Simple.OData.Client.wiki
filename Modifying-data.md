@@ -3,7 +3,8 @@
 [[Updating entries]]  
 [[Updating entries with links]]  
 [[Deleting entries]]  
-[[Deleting entries with links]]  
+[[Linking entries]]  
+[[Unlinking entries]]  
 [[Batch updates]]  
 
 ***
