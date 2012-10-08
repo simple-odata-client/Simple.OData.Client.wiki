@@ -1,5 +1,5 @@
-[[Inserting entries]]  
-[[Inserting entries with links]]  
+[[Adding entries]]  
+[[Adding entries with links]]  
 [[Updating entries]]  
 [[Updating entries with links]]  
 [[Deleting entries]]  
