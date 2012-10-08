@@ -1,7 +1,7 @@
 Using Simple.Data **With** clause it's possible to expand results with associated data. Expanded entries must be defined as relationships in OData service schema.
 
 Find a category by name, expand with associated products:  
-OData URI: **Categories?$filter=CategoryName+eq+%27Beverages%27&$expand=Products&$top=1**
+Request URI: **Categories?$filter=CategoryName+eq+%27Beverages%27&$expand=Products&$top=1**
 <pre>
 var category = _db.Category
     .WithProducts()
@@ -11,7 +11,7 @@ Assert.True(category.Products.Count > 0);
 </pre>
 
 Find all categories expanded with associated products (one-to-many relationship expansion):  
-OData URI: **Categories?expand=Products**
+Request URI: **Categories?expand=Products**
 <pre>
 var categories = _db.Category
     .All()
@@ -22,7 +22,7 @@ Assert.True(categories[0].Products.Count > 0);
 </pre>
 
 Find all products expanded with linked categories (many-to-one relationship expansion):  
-OData URI: **Products?$expand=Category**
+Request URI: **Products?$expand=Category**
 <pre>
 var products = _db.Products
     .All()
@@ -33,7 +33,7 @@ Assert.Equal("Beverages", products[0].Category.CategoryName);
 </pre>
 
 Get a customer by key, expand with associated orders:  
-OData URI: **Customers(%27ALFKI%27)?$expand=Orders**
+Request URI: **Customers(%27ALFKI%27)?$expand=Orders**
 <pre>
 var customer = _db.Customer
     .WithOrders()
@@ -43,7 +43,7 @@ Assert.True(customer.Orders.Count > 0);
 </pre>
 
 Find all employees, expand with associated subordinates:  
-OData URI: **Employees?$expand=Subordinates**
+Request URI: **Employees?$expand=Subordinates**
 <pre>
 var employees = _db.Employees
     .All()
@@ -55,7 +55,7 @@ Assert.True(employees[1].Subordinates.Count > 0);
 </pre>
 
 Find an employee with it's superior:  
-OData URI: **Employees?$filter=(FirstName+eq+%27Nancy%27+and+LastName+eq+%27Davolio%27)&$expand=Superior&$top=1**
+Request URI: **Employees?$filter=(FirstName+eq+%27Nancy%27+and+LastName+eq+%27Davolio%27)&$expand=Superior&$top=1**
 <pre>
 var employee = _db.Employees
     .WithSuperior()
