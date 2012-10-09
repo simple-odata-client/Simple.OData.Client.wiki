@@ -1,6 +1,6 @@
 Simple.Data method **Update** is used to create new entries in OData collections.
 ***
-### Update a product and associated category in a single operation
+### Update a product and link a category
 <pre>
 var category = _db.Categories.Insert(CategoryName: "Test1");
 var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m, CategoryID: 1);
@@ -26,6 +26,16 @@ Request content:
   &lt;/content&gt;
   &lt;link rel=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/related/Category&quot; type=&quot;application/atom+xml;type=Entry&quot; title=&quot;Category&quot; href=&quot;Categories(9)&quot; /&gt;
 &lt;/entry&gt;
+</pre>
+***
+### Update a product and unlink a category
+<pre>
+var category = _db.Categories.Insert(CategoryName: "Test1");
+var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m, CategoryID: 1);
+_db.Products.UpdateByProductName(ProductName: "Test2", UnitPrice: 19m, Category: null);
+product = _db.Products.FindByProductName("Test2");
+Assert.Equal(19m, product.UnitPrice);
+Assert.Null(product.CategoryID);
 </pre>
 ***
 See also:  
