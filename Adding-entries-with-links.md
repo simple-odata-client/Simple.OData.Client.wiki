@@ -9,8 +9,8 @@ Assert.Equal(category.CategoryID, product.CategoryID);
 category = _db.Category.WithProducts().FindByCategoryName("Test3");
 Assert.True(category.Products.Count == 1);
 </pre>
-Request URI: **Products**  
-**POST** request content:
+Request URI: **POST Products**  
+Request content:
 <pre>
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
   &lt;title /&gt;
@@ -39,8 +39,8 @@ Assert.Equal(category.CategoryID, product.CategoryID);
 category = _db.Category.WithProducts().FindByCategoryName("Test5");
 Assert.True(category.Products.Count == 1);
 </pre>
-Request URI: **Products**  
-**POST** request content:
+Request URI: **POST Products**  
+Request content:
 <pre>
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
   &lt;title /&gt;
@@ -70,8 +70,8 @@ Assert.Equal(category.CategoryID, product.CategoryID);
 category = _db.Category.WithProducts().FindByCategoryName("Test7");
 Assert.True(category.Products.Count == 1);
 </pre>
-Request URI: **Products**  
-**POST** request content:
+Request URI: **POST Products**  
+Request content:
 <pre>
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
   &lt;title /&gt;
