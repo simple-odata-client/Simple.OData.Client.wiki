@@ -8,15 +8,10 @@ _db.Products.UpdateByProductName(ProductName: "Chai", UnitPrice: 123m);
 var product = _db.Products.FindByProductName("Chai");
 Assert.Equal(123m, product.UnitPrice);
 </pre>
+Request URI: GET Products?$filter=ProductName+eq+%27Chai%27
 Request URI: **MERGE Products(1)**  
 Request content:  
 <pre>
-MERGE http://nrkdt58341/Temporary_Listen_Addresses/SimpleODataTestService2/Products(1) HTTP/1.1
-Content-Type: application/atom+xml;type=entry
-Host: nrkdt58341
-Content-Length: 453
-Expect: 100-continue
-
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
   &lt;title /&gt;
   &lt;updated&gt;2012-10-09T12:58:16.7080000Z&lt;/updated&gt;
