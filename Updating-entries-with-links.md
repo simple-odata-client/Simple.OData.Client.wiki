@@ -29,5 +29,6 @@ Request content:
 </pre>
 ***
 See also:  
+[[Updating entries]]  
 [[Modifying data]]  
 Simple.Data documentation for [Update](http://simplefx.org/simpledata/docs/pages/Modify/UpdatingData.html)
