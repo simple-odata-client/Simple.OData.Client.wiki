@@ -30,7 +30,6 @@ Request content:
 </pre>
 ***
 ### Update a product identified by the whole object
-Sending the whole object to Simple.Data **Delete** command results in not very efficient OData command because OData adapter receives Delete argument as a Simple.Data **SimpleExpression** object with all entry properties joined as a search condition. See below how large is a request URI.
 <pre>
 var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m);
 product = _db.Products.FindByProductName("Test2");
@@ -39,7 +38,6 @@ _db.Products.Delete(product);
 product = _db.Products.FindByProductName("Test2");
 Assert.Null(product);
 </pre>
-Request URI: **GET Products(1)**  
 Request URI: **PUT Products(1)**  
 Request content:  
 <pre>
@@ -64,6 +62,34 @@ Request content:
       &lt;d:Discontinued m:type=&quot;Edm.Boolean&quot;&gt;false&lt;/d:Discontinued&gt;
     &lt;/m:properties&gt;
   &lt;/content&gt;
+&lt;/entry&gt;
+</pre>
+***
+### Update a product and associated category in a single operation
+<pre>
+var category = _db.Categories.Insert(CategoryName: "Test1");
+var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m, CategoryID: 1);
+_db.Products.UpdateByProductName(ProductName: "Test2", UnitPrice: 19m, Category: category);
+product = _db.Products.FindByProductName("Test2");
+Assert.Equal(19m, product.UnitPrice);
+Assert.Equal(category.CategoryID, product.CategoryID);
+</pre>
+Request URI: **MERGE Products(78)**  
+Request content:  
+<pre>
+&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
+  &lt;title /&gt;
+  &lt;updated&gt;2012-10-09T14:49:36.0090000Z&lt;/updated&gt;
+  &lt;author&gt;
+    &lt;name /&gt;
+  &lt;/author&gt;
+  &lt;id /&gt;
+  &lt;content type=&quot;application/xml&quot;&gt;
+    &lt;m:properties&gt;
+      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;19&lt;/d:UnitPrice&gt;
+    &lt;/m:properties&gt;
+  &lt;/content&gt;
+  &lt;link rel=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/related/Category&quot; type=&quot;application/atom+xml;type=Entry&quot; title=&quot;Category&quot; href=&quot;Categories(9)&quot; /&gt;
 &lt;/entry&gt;
 </pre>
 ***
