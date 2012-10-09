@@ -66,5 +66,6 @@ Request content:
 </pre>
 ***
 See also:  
+[[Updating entries with links]]  
 [[Modifying data]]  
 Simple.Data documentation for [Update](http://simplefx.org/simpledata/docs/pages/Modify/UpdatingData.html)
