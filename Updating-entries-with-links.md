@@ -28,7 +28,8 @@ Request content:
 &lt;/entry&gt;
 </pre>
 ***
-### Update a product and unlink a category
+### Update a product and unlink a category  
+At the present time OData protocol does not support updating entry properties and clearing it's links in a single HTTP request (it is however possible to set links within a single HTTP request as shown in the first example). But Simple.Data OData adapter detects this condition and issues separate requests.
 <pre>
 var category = _db.Categories.Insert(CategoryName: "Test1");
 var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m, CategoryID: 1);
