@@ -1,0 +1,33 @@
+Simple.Data method **Update** is used to create new entries in OData collections.
+***
+### Update a product and associated category in a single operation
+<pre>
+var category = _db.Categories.Insert(CategoryName: "Test1");
+var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m, CategoryID: 1);
+_db.Products.UpdateByProductName(ProductName: "Test2", UnitPrice: 19m, Category: category);
+product = _db.Products.FindByProductName("Test2");
+Assert.Equal(19m, product.UnitPrice);
+Assert.Equal(category.CategoryID, product.CategoryID);
+</pre>
+Request URI: **MERGE Products(78)**  
+Request content:  
+<pre>
+&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
+  &lt;title /&gt;
+  &lt;updated&gt;2012-10-09T14:49:36.0090000Z&lt;/updated&gt;
+  &lt;author&gt;
+    &lt;name /&gt;
+  &lt;/author&gt;
+  &lt;id /&gt;
+  &lt;content type=&quot;application/xml&quot;&gt;
+    &lt;m:properties&gt;
+      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;19&lt;/d:UnitPrice&gt;
+    &lt;/m:properties&gt;
+  &lt;/content&gt;
+  &lt;link rel=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/related/Category&quot; type=&quot;application/atom+xml;type=Entry&quot; title=&quot;Category&quot; href=&quot;Categories(9)&quot; /&gt;
+&lt;/entry&gt;
+</pre>
+***
+See also:  
+[[Modifying data]]  
+Simple.Data documentation for [Update](http://simplefx.org/simpledata/docs/pages/Modify/UpdatingData.html)
