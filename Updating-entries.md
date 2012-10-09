@@ -29,6 +29,44 @@ Request content:
 &lt;/entry&gt;
 </pre>
 ***
+### Update a product by specifying the whole object
+Sending the whole object to Simple.Data **Delete** command results in not very efficient OData command because OData adapter receives Delete argument as a Simple.Data **SimpleExpression** object with all entry properties joined as a search condition. See below how large is a request URI.
+<pre>
+var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m);
+product = _db.Products.FindByProductName("Test2");
+Assert.NotNull(product);
+_db.Products.Delete(product);
+product = _db.Products.FindByProductName("Test2");
+Assert.Null(product);
+</pre>
+Request URI: **GET Products(1)**  
+Request URI: **PUT Products(1)**
+Request content:
+<pre>
+&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
+  &lt;title /&gt;
+  &lt;updated&gt;2012-10-09T14:19:08.0280000Z&lt;/updated&gt;
+  &lt;author&gt;
+    &lt;name /&gt;
+  &lt;/author&gt;
+  &lt;id /&gt;
+  &lt;content type=&quot;application/xml&quot;&gt;
+    &lt;m:properties&gt;
+      &lt;d:SupplierID m:type=&quot;Edm.Int32&quot;&gt;1&lt;/d:SupplierID&gt;
+      &lt;d:CategoryID m:type=&quot;Edm.Int32&quot;&gt;1&lt;/d:CategoryID&gt;
+      &lt;d:ProductName&gt;Chai&lt;/d:ProductName&gt;
+      &lt;d:EnglishName&gt;Dharamsala Tea&lt;/d:EnglishName&gt;
+      &lt;d:QuantityPerUnit&gt;10 boxes x 20 bags&lt;/d:QuantityPerUnit&gt;
+      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;123&lt;/d:UnitPrice&gt;
+      &lt;d:UnitsInStock m:type=&quot;Edm.Int16&quot;&gt;39&lt;/d:UnitsInStock&gt;
+      &lt;d:UnitsOnOrder m:type=&quot;Edm.Int16&quot;&gt;0&lt;/d:UnitsOnOrder&gt;
+      &lt;d:ReorderLevel m:type=&quot;Edm.Int16&quot;&gt;10&lt;/d:ReorderLevel&gt;
+      &lt;d:Discontinued m:type=&quot;Edm.Boolean&quot;&gt;false&lt;/d:Discontinued&gt;
+    &lt;/m:properties&gt;
+  &lt;/content&gt;
+&lt;/entry&gt;
+</pre>
+***
 See also:  
 [[Modifying data]]  
 Simple.Data documentation for [Update](http://simplefx.org/simpledata/docs/pages/Modify/UpdatingData.html)
