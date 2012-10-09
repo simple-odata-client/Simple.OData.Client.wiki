@@ -4,7 +4,7 @@ OData supports updates only by resource key, so in case the entry is identified 
 
 OData adapter tries to optimize request payload and wherever possible sends MERGE command with only the changed data instead of PUT with the whole entry content.
 ***
-### Update single field by product name
+### Update a single field of a product identified by name
 <pre>
 _db.Products.UpdateByProductName(ProductName: "Chai", UnitPrice: 123m);
 var product = _db.Products.FindByProductName("Chai");
@@ -29,7 +29,7 @@ Request content:
 &lt;/entry&gt;
 </pre>
 ***
-### Update a product by specifying the whole object
+### Update a product identified by the whole object
 Sending the whole object to Simple.Data **Delete** command results in not very efficient OData command because OData adapter receives Delete argument as a Simple.Data **SimpleExpression** object with all entry properties joined as a search condition. See below how large is a request URI.
 <pre>
 var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m);
