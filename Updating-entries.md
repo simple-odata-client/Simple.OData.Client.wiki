@@ -10,7 +10,7 @@ _db.Products.UpdateByProductName(ProductName: "Chai", UnitPrice: 123m);
 var product = _db.Products.FindByProductName("Chai");
 Assert.Equal(123m, product.UnitPrice);
 </pre>
-Request URI: GET Products?$filter=ProductName+eq+%27Chai%27
+Request URI: GET Products?$filter=ProductName+eq+%27Chai%27  
 Request URI: **MERGE Products(1)**  
 Request content:  
 <pre>
@@ -40,8 +40,8 @@ product = _db.Products.FindByProductName("Test2");
 Assert.Null(product);
 </pre>
 Request URI: **GET Products(1)**  
-Request URI: **PUT Products(1)**
-Request content:
+Request URI: **PUT Products(1)**  
+Request content:  
 <pre>
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
   &lt;title /&gt;
