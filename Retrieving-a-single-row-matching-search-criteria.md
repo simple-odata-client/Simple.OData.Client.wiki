@@ -5,14 +5,14 @@ Simple.Data method **Find** is used to retrieve all data that satisfy search cri
 var product = _db.Products.Find(_db.Products.ProductName == "Chai");
 Assert.Equal("Chai", product.ProductName);
 </pre>
-Request URI: **Products?$filter=ProductName+eq+%27Chai%27**
+Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**
 ***
 ### Find a product with the given category and supplier
 <pre>
 var product = _db.Products.Find(_db.Products.CategoryID == 1 && _db.Products.SupplierID == 1);
 Assert.Equal("Chai", product.ProductName);
 </pre>
-Request URI: **Products?$filter=CategoryID+eq+1+and+SupplierID+eq+1**
+Request URI: **GET Products?$filter=CategoryID+eq+1+and+SupplierID+eq+1**
 ***
 See also:  
 [[Retrieving data]]  
