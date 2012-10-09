@@ -5,14 +5,14 @@ Simple.Data method **FindBy** is used to retrieve all data that satisfy search c
 var product = _db.Products.FindAllByProductName("Chai");
 Assert.Equal("Chai", product.ProductName);
 </pre>
-Request URI: **Products?$filter=ProductName+eq+%27Chai%27**
+Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**
 ***
 ### Find a product with the given category and supplier
 <pre>
 var product = _db.Products.FindByCategoryIDAndSupplierID(1,1);
 Assert.Equal("Chai", product.ProductName);
 </pre>
-Request URI: **Products?$filter=CategoryID+eq+1+and+SupplierID+eq+1**
+Request URI: **GET Products?$filter=CategoryID+eq+1+and+SupplierID+eq+1**
 ***
 See also:  
 [[Retrieving data]]  
