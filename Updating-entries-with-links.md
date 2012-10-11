@@ -1,4 +1,4 @@
-Simple.Data method **Update** is used to create new entries in OData collections.
+Simple.Data method **Update** is used to update entries in OData collections.
 ***
 ### Update a product and link a category
 <pre>
