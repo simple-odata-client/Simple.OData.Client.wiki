@@ -15,6 +15,7 @@ Request content:
 <pre>
 &lt;uri xmlns=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot;&gt;Categories(10)&lt;/uri&gt;</pre>
 ***
+
 ### Link a product to a different category  
 <pre>
 var category = _db.Categories.Insert(CategoryName: "Test1");
@@ -30,6 +31,7 @@ Request content:
 <pre>
 &lt;uri xmlns=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot;&gt;Categories(11)&lt;/uri&gt;</pre>
 ***
+
 ### Unlink a product from a category  
 <pre>
 var category = _db.Categories.Insert(CategoryName: "Test6");
