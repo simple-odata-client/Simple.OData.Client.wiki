@@ -92,5 +92,6 @@ Request content:
 ***
 See also:  
 [[Adding entries]]  
+[[Linking and unlinking entries]]  
 [[Modifying data]]  
 Simple.Data documentation for [Insert](http://simplefx.org/simpledata/docs/pages/Modify/AddingData.html)
