@@ -59,5 +59,6 @@ Request URI: **DELETE Products(78)/$links/Category**
 ***
 See also:  
 [[Updating entries]]  
+[[Linking and unlinking entries]]  
 [[Modifying data]]  
 Simple.Data documentation for [Update](http://simplefx.org/simpledata/docs/pages/Modify/UpdatingData.html)
