@@ -29,7 +29,7 @@ Request URI: **PUT Products(80)/$links/Category**
 Request content:  
 <pre>
 &lt;uri xmlns=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot;&gt;Categories(11)&lt;/uri&gt;</pre>
-***
+***  
 ### Unlink a product from a category  
 <pre>
 var category = _db.Categories.Insert(CategoryName: "Test6");
