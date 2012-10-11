@@ -46,6 +46,26 @@ Assert.Null(product.CategoryID);
 </pre>
 Request URI: **DELETE Products(81)/$links/Category**  
 ***
+### Link a category to multiple products    
+<pre>
+var category = _db.Categories.Insert(CategoryName: "Test3");
+var product1 = _db.Products.Insert(ProductName: "Test4", UnitPrice: 21m, CategoryID: 1);
+var product2 = _db.Products.Insert(ProductName: "Test5", UnitPrice: 22m, CategoryID: 1);
+_db.Categories.UpdateByCategoryName(CategoryName: "Test3", Products: new[] { product1, product2 });
+category = _db.Category.WithProducts().FindByCategoryName("Test3");
+Assert.Equal(2, category.Products.Count);
+</pre>
+Request URI: **POST Categories(13)/$links/Products**  
+Request content:
+<pre>
+&lt;uri xmlns=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot;&gt;Products(82)&lt;/uri&gt;
+</pre>
+Request URI: **POST Categories(13)/$links/Products**  
+Request content:
+<pre>
+&lt;uri xmlns=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot;&gt;Products(83)&lt;/uri&gt;
+</pre>
+***
 See also:  
 [[Adding entries with links]]  
 [[Updating entries with links]]  
