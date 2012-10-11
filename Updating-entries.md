@@ -1,4 +1,4 @@
-Simple.Data method **Update** is used to create new entries in OData collections.
+Simple.Data method **Update** is used to update entries in OData collections.
 
 OData supports updates only by resource key, so in case the entry is identified by non-key properties, the adapter first issue HTTP GET request to retrieve entry's key value and then invokes HTTP DELETE request with the key value.
 
