@@ -77,4 +77,4 @@ See also:
 [[Adding entries with links]]  
 [[Updating entries with links]]  
 [[Modifying data]]  
-Simple.Data documentation for [Update](http://simplefx.org/simpledata/docs/pages/Modify/UpdatingData.html)
+[OData batch processing](http://www.odata.org/documentation/batch)
