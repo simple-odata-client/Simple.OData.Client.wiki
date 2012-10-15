@@ -126,3 +126,84 @@ Content-Length: 496
 --batch_77b3aa21-b11a-4307-b0df-36a5c566667e--
 </pre>
 ***
+### Insert an entry and then create a link between entries in a batch  
+<pre>
+dynamic category;
+using (var tx = _db.BeginTransaction())
+{
+    category = tx.Categories.Insert(CategoryName: "Test15");
+    tx.Products.Insert(ProductName: "Test16", UnitPrice: 18m, Category: category);
+    tx.Commit();
+}
+category = _db.Categories.FindByCategoryName("Test15");
+var product = _db.Products.WithCategory().FindByProductName("Test16");
+Assert.Equal(category.CategoryName, product.Category.CategoryName);
+</pre>
+Request URI: **POST /$batch**  
+Request content:  
+<pre>
+--batch_6c440ee2-34a4-41a6-b891-331a5b54ee29
+Content-Type: multipart/mixed; boundary=changeset_98134adc-dba3-419d-b44f-256fd4849c25
+
+--changeset_98134adc-dba3-419d-b44f-256fd4849c25
+Content-Type: application/http
+Content-Transfer-Encoding:binary
+
+POST http://nrkdt58341/Temporary_Listen_Addresses/SimpleODataTestService2/Categories HTTP/1.1
+Content-ID: 1
+Content-Type: application/atom+xml;type=entry
+Content-Length: 441
+
+&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
+  &lt;title /&gt;
+  &lt;updated&gt;2012-10-15T15:09:14.9040000Z&lt;/updated&gt;
+  &lt;author&gt;
+    &lt;name /&gt;
+  &lt;/author&gt;
+  &lt;id /&gt;
+  &lt;content type=&quot;application/xml&quot;&gt;
+    &lt;m:properties&gt;
+      &lt;d:CategoryName&gt;Test15&lt;/d:CategoryName&gt;
+    &lt;/m:properties&gt;
+  &lt;/content&gt;
+&lt;/entry&gt;
+--changeset_98134adc-dba3-419d-b44f-256fd4849c25
+Content-Type: application/http
+Content-Transfer-Encoding:binary
+
+POST http://nrkdt58341/Temporary_Listen_Addresses/SimpleODataTestService2/Products HTTP/1.1
+Content-ID: 2
+Content-Type: application/atom+xml;type=entry
+Content-Length: 497
+
+&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
+  &lt;title /&gt;
+  &lt;updated&gt;2012-10-15T15:09:15.0160000Z&lt;/updated&gt;
+  &lt;author&gt;
+    &lt;name /&gt;
+  &lt;/author&gt;
+  &lt;id /&gt;
+  &lt;content type=&quot;application/xml&quot;&gt;
+    &lt;m:properties&gt;
+      &lt;d:ProductName&gt;Test16&lt;/d:ProductName&gt;
+      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;18&lt;/d:UnitPrice&gt;
+    &lt;/m:properties&gt;
+  &lt;/content&gt;
+&lt;/entry&gt;
+--changeset_98134adc-dba3-419d-b44f-256fd4849c25
+Content-Type: application/http
+Content-Transfer-Encoding:binary
+
+PUT $2/$links/Category HTTP/1.1
+Content-ID: 3
+Content-Type: application/xml
+Content-Length: 84
+
+&lt;uri xmlns=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot;&gt;$1&lt;/uri&gt;
+--changeset_98134adc-dba3-419d-b44f-256fd4849c25--
+--batch_6c440ee2-34a4-41a6-b891-331a5b54ee29--
+</pre>
+***
+See also:  
+[[Modifying data]]  
+[OData batch processing](http://www.odata.org/documentation/batch)  
