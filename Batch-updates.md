@@ -126,7 +126,7 @@ Content-Length: 496
 --batch_77b3aa21-b11a-4307-b0df-36a5c566667e--
 </pre>
 ***
-### Insert an entry and then create a link between entries in a batch  
+### Insert multiple entries and create a link between them in single a batch  
 <pre>
 dynamic category;
 using (var tx = _db.BeginTransaction())
