@@ -57,3 +57,72 @@ Assert.Null(product);
 </pre>
 No HTTP request is sent  
 ***
+### Insert multiple entries in a batch  
+<pre>
+using (var tx = _db.BeginTransaction())
+{
+    tx.Products.Insert(ProductName: "Test3", UnitPrice: 21m);
+    tx.Products.Insert(ProductName: "Test4", UnitPrice: 22m);
+    tx.Commit();
+}
+var product = _db.Products.FindByProductName("Test3");
+Assert.Equal(21m, product.UnitPrice);
+product = _db.Products.FindByProductName("Test4");
+Assert.Equal(22m, product.UnitPrice);
+</pre>
+Request URI: **POST /$batch**  
+Request content:  
+<pre>
+--batch_77b3aa21-b11a-4307-b0df-36a5c566667e
+Content-Type: multipart/mixed; boundary=changeset_f4b2eee4-7345-4344-b592-be7b7348e53a
+
+--changeset_f4b2eee4-7345-4344-b592-be7b7348e53a
+Content-Type: application/http
+Content-Transfer-Encoding:binary
+
+POST http://nrkdt58341/Temporary_Listen_Addresses/SimpleODataTestService2/Products HTTP/1.1
+Content-ID: 1
+Content-Type: application/atom+xml;type=entry
+Content-Length: 496
+
+&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
+  &lt;title /&gt;
+  &lt;updated&gt;2012-10-15T15:03:45.3000000Z&lt;/updated&gt;
+  &lt;author&gt;
+    &lt;name /&gt;
+  &lt;/author&gt;
+  &lt;id /&gt;
+  &lt;content type=&quot;application/xml&quot;&gt;
+    &lt;m:properties&gt;
+      &lt;d:ProductName&gt;Test3&lt;/d:ProductName&gt;
+      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;21&lt;/d:UnitPrice&gt;
+    &lt;/m:properties&gt;
+  &lt;/content&gt;
+&lt;/entry&gt;
+--changeset_f4b2eee4-7345-4344-b592-be7b7348e53a
+Content-Type: application/http
+Content-Transfer-Encoding:binary
+
+POST http://nrkdt58341/Temporary_Listen_Addresses/SimpleODataTestService2/Products HTTP/1.1
+Content-ID: 2
+Content-Type: application/atom+xml;type=entry
+Content-Length: 496
+
+&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
+  &lt;title /&gt;
+  &lt;updated&gt;2012-10-15T15:03:45.3660000Z&lt;/updated&gt;
+  &lt;author&gt;
+    &lt;name /&gt;
+  &lt;/author&gt;
+  &lt;id /&gt;
+  &lt;content type=&quot;application/xml&quot;&gt;
+    &lt;m:properties&gt;
+      &lt;d:ProductName&gt;Test4&lt;/d:ProductName&gt;
+      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;22&lt;/d:UnitPrice&gt;
+    &lt;/m:properties&gt;
+  &lt;/content&gt;
+&lt;/entry&gt;
+--changeset_f4b2eee4-7345-4344-b592-be7b7348e53a--
+--batch_77b3aa21-b11a-4307-b0df-36a5c566667e--
+</pre>
+***
