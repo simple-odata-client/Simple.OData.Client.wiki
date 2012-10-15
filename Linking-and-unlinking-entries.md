@@ -55,15 +55,22 @@ _db.Categories.UpdateByCategoryName(CategoryName: "Test3", Products: new[] { pro
 category = _db.Category.WithProducts().FindByCategoryName("Test3");
 Assert.Equal(2, category.Products.Count);
 </pre>
-Request URI: **POST Categories(13)/$links/Products**  
+Request URI: **MERGE Categories(13)/$links/Products**  
 Request content:
 <pre>
-&lt;uri xmlns=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot;&gt;Products(82)&lt;/uri&gt;
-</pre>
-Request URI: **POST Categories(13)/$links/Products**  
-Request content:
-<pre>
-&lt;uri xmlns=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot;&gt;Products(83)&lt;/uri&gt;
+&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
+  &lt;title /&gt;
+  &lt;updated&gt;2012-10-15T14:45:21.7200000Z&lt;/updated&gt;
+  &lt;author&gt;
+    &lt;name /&gt;
+  &lt;/author&gt;
+  &lt;id /&gt;
+  &lt;content type=&quot;application/xml&quot;&gt;
+    &lt;m:properties /&gt;
+  &lt;/content&gt;
+  &lt;link rel=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/related/Products&quot; type=&quot;application/atom+xml;type=Entry&quot; title=&quot;Products&quot; href=&quot;Products(110)&quot; /&gt;
+  &lt;link rel=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/related/Products&quot; type=&quot;application/atom+xml;type=Entry&quot; title=&quot;Products&quot; href=&quot;Products(111)&quot; /&gt;
+&lt;/entry&gt;
 </pre>
 ***
 See also:  
