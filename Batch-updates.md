@@ -1,0 +1,45 @@
+To optimize network communication OData protocol supports sending multiple updates in batches. This is not the same as wrapping updates in transactions (the underlying OData service provider may not even support transactions, and OData client would be completely unaware of this fact), however Simple.Data transactional features provide the closest match to batch updates. So if you use Simple.Data OData adaptenr and want to pack OData updates in single HTTP request, use Simple.Data transactions but be aware that this operation has no direct relationship to database transactions and their ACID principles.
+***
+### Insert a single entry in a batch  
+<pre>
+using (var tx = _db.BeginTransaction())
+{
+    tx.Products.Insert(ProductName: "Test1", UnitPrice: 21m);
+    tx.Commit();
+}
+var product = _db.Products.FindByProductName("Test1");
+Assert.True(product.ProductID > 0);
+</pre>
+Request URI: **POST /$batch**  
+Request content:  
+<pre>
+--batch_6799b226-8c57-4bd6-b8b0-700f83cd0b71
+Content-Type: multipart/mixed; boundary=changeset_2a9a9ccb-5d0c-4f77-bd95-82bf6c0c0848
+
+--changeset_2a9a9ccb-5d0c-4f77-bd95-82bf6c0c0848
+Content-Type: application/http
+Content-Transfer-Encoding:binary
+
+POST http://nrkdt58341/Temporary_Listen_Addresses/SimpleODataTestService2/Products HTTP/1.1
+Content-ID: 1
+Content-Type: application/atom+xml;type=entry
+Content-Length: 496
+
+&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
+  &lt;title /&gt;
+  &lt;updated&gt;2012-10-15T14:57:35.5030000Z&lt;/updated&gt;
+  &lt;author&gt;
+    &lt;name /&gt;
+  &lt;/author&gt;
+  &lt;id /&gt;
+  &lt;content type=&quot;application/xml&quot;&gt;
+    &lt;m:properties&gt;
+      &lt;d:ProductName&gt;Test1&lt;/d:ProductName&gt;
+      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;21&lt;/d:UnitPrice&gt;
+    &lt;/m:properties&gt;
+  &lt;/content&gt;
+&lt;/entry&gt;
+--changeset_2a9a9ccb-5d0c-4f77-bd95-82bf6c0c0848--
+--batch_6799b226-8c57-4bd6-b8b0-700f83cd0b71--
+</pre>
+***
