@@ -77,4 +77,3 @@ See also:
 [[Adding entries with links]]  
 [[Updating entries with links]]  
 [[Modifying data]]  
-[OData batch processing](http://www.odata.org/documentation/batch)
