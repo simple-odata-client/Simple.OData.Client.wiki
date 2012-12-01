@@ -2,7 +2,7 @@ Simple.Data method **FindAll** is used to retrieve all data that satisfy search 
 ***
 ### Find all products with product category 1
 <pre>
-IEnumerable&lt;dynamic&gt; products = _db.Products.FindAll(_db.Products.ProductName.CategoryID == 1);
+IEnumerable&lt;dynamic&gt; products = _db.Products.FindAll(_db.Products.CategoryID == 1);
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=CategoryID+eq+1**
