@@ -5,8 +5,8 @@ The easiest way to start using Simple.Data OData provider is to install it's Nug
 You will see output similar to this:
 
 <pre>Attempting to resolve dependency 'Simple.Data.Core (≥ 0.18.1.0)'.
-Successfully installed 'Simple.Data.OData 0.6.1'.
-Successfully added 'Simple.Data.OData 0.6.1' to SimpleODataTest.</pre>
+Successfully installed 'Simple.Data.OData 0.10.0'.
+Successfully added 'Simple.Data.OData 0.10.0' to SimpleODataTest.</pre>
 
 In the source file where you will be using OData provider import namespaces:
 
