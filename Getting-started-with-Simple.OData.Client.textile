@@ -17,7 +17,9 @@ Create an instance of ODataClient by passing an OData service URL:
 
 Now you can access data from the OData server:
 
-<pre>var packages = client.FindEntries("Packages");
+<pre>var packages = client
+    .From("Packages)
+    .FindEntries();
 foreach (var package in packages)
 {
     Console.WriteLine(package["Title"]);
