@@ -25,7 +25,7 @@ var orderDetails = client
     .Get(10248, 11);
 Assert.Equal(10248, orderDetails["OrderID"]);
 </pre>
-Request URI: **GET Order_Details(OrderID%3d1%2cProductID%3d1)**
+Request URI: **GET OrderDetails(OrderID%3d1%2cProductID%3d1)**
 ***
 See also:  
 [[Retrieving data]]  
