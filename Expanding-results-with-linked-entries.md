@@ -9,7 +9,7 @@ var category = client
     .Expand("Products")
     .FindEntry();
 Assert.Equal("Beverages", category["CategoryName"]);
-Assert.True((category.Products as IDictionary<string, object>).Count > 0);
+Assert.True((category.Products as IDictionary&lt;string, object&gt;).Count &gt; 0);
 </pre>
 Request URI: **GET Categories?$filter=CategoryName+eq+%27Beverages%27&$expand=Products&$top=1**
 ***
@@ -20,7 +20,7 @@ var categories = client
     .Expand("Products")
     .FindEntries();
 Assert.True(categories.Count &gt; 0);
-Assert.True((categories[0]["Products"] as as IDictionary<string, object>).Count > 0);
+Assert.True((categories[0]["Products"] as IDictionary&lt;string, object&gt;).Count &gt; 0);
 </pre>
 Request URI: **GET Categories?expand=Products**
 ***
@@ -30,8 +30,8 @@ var products = client
     .From("Products")
     .Expand("Category")
     .FindEntries();
-Assert.True(products.Count > 0);
-Assert.Equal("Beverages", (products[0]["Category"] as IDictionary<string, object>).CategoryName);
+Assert.True(products.Count &gt; 0);
+Assert.Equal("Beverages", (products[0]["Category"] as IDictionary&lt;string, object&gt;).CategoryName);
 </pre>
 Request URI: **GET Products?$expand=Category**
 ***
@@ -43,7 +43,7 @@ var customer = client
     .Expand("Orders")
     .FindEntry();
 Assert.Equal("ALFKI", customer["CustomerID"]);
-Assert.True(customer.Orders.Count > 0);
+Assert.True(customer.Orders.Count &gt; 0);
 </pre>
 Request URI: **GET Customers(%27ALFKI%27)?$expand=Orders**
 ***
@@ -54,8 +54,8 @@ var employees = client
     .Expand("Subordinates")
     .FindEntries();
 Assert.True(employees.Count > 0);
-Assert.True((employees[0]["Subordinates"] as IDictionary<string, object>).Count == 0);
-Assert.True((employees[0]["Subordinates"] as IDictionary<string, object>).Count > 0);
+Assert.True((employees[0]["Subordinates"] as IDictionary&lt;string, object&gt;).Count == 0);
+Assert.True((employees[0]["Subordinates"] as IDictionary&lt;string, object&gt;).Count &gt; 0);
 </pre>
 Request URI: **GET Employees?$expand=Subordinates**
 ***
