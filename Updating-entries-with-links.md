@@ -1,13 +1,27 @@
-Simple.Data method **Update** is used to update entries in OData collections.
-***
 ### Update a product and link a category
 <pre>
-var category = _db.Categories.Insert(CategoryName: "Test1");
-var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m, CategoryID: 1);
-_db.Products.UpdateByProductName(ProductName: "Test2", UnitPrice: 19m, Category: category);
-product = _db.Products.FindByProductName("Test2");
-Assert.Equal(19m, product.UnitPrice);
-Assert.Equal(category.CategoryID, product.CategoryID);
+using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
+var category = client
+    .From("Categories")
+    InsertEntry(new Entry() 
+    { 
+        { "CategoryName", "Test1" },
+    });
+var products = client
+    .From("Products")
+    InsertEntry(new Entry() 
+    { 
+        { "ProductName", "Test2" },
+        { "UnitPrice", 18m },
+        { "CategoryID", 1 },
+    });
+client
+    .From("Products")
+    .UpdateEntry(product, new Entry() 
+    { 
+        { "UnitPrice", 19m },
+        { "Category", category },
+    });
 </pre>
 Request URI: **MERGE Products(78)**  
 Request content:  
@@ -61,4 +75,3 @@ See also:
 [[Updating entries]]  
 [[Linking and unlinking entries]]  
 [[Modifying data]]  
-Simple.Data documentation for [Update](http://simplefx.org/simpledata/docs/pages/Modify/UpdatingData.html)
