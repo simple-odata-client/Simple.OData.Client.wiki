@@ -1,17 +1,15 @@
-The easiest way to start using Simple.Data OData provider is to install it's Nuget package. In Visual Studio open Package Manager console and type the following:
+The easiest way to start using Simple.OData.Client is to install it's Nuget package. In Visual Studio open Package Manager console and type the following:
 
-<pre>Install-Package Simple.Data.OData</pre>
+<pre>Install-Package Simple.OData.Client</pre>
 
 You will see output similar to this:
 
-<pre>Attempting to resolve dependency 'Simple.Data.Core (≥ 0.18.1.0)'.
-Successfully installed 'Simple.Data.OData 0.10.0'.
-Successfully added 'Simple.Data.OData 0.10.0' to SimpleODataTest.</pre>
+<pre>Successfully installed 'Simple.OData.Client 0.10.0'.
+Successfully added 'Simple.OData.Client 0.10.0' to SimpleODataTest.</pre>
 
 In the source file where you will be using OData provider import namespaces:
 
-<pre>using Simple.Data;
-using Simple.Data.OData;</pre>
+<pre>using Simple.OData.Client;</pre>
 
 Create an instance of dynamic database object that will be used to communication with OData feed:
 
@@ -26,4 +24,3 @@ Console.WriteLine(package.Title);</pre>
 See also:
 [[Retrieving data]]
 [[Modifying data]]
-[[Request authentication]]
