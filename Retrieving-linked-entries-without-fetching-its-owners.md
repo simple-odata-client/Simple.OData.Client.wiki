@@ -17,8 +17,7 @@ Request URI: **GET Products?$filter=Category%2fCategoryName+eq+%27Beverages%27**
 var x = ODataFilter.Expression;
 var employees = client
     .From("Employees")
-    .NavigateTo("Superior")
-    .Filter(x.FirstName == "Andrew" && x.LastName == "Fuller")
+    .Filter(x.Superior.FirstName == "Andrew" && x.Superior.LastName == "Fuller")
     .FindEntries();
 Assert.NotEmpty(employees);
 </pre>
@@ -28,9 +27,9 @@ Request URI: **GET Employees?$filter=Superior/FirstName+eq+%27Nancy%27 and Super
 <pre>
 var x = ODataFilter.Expression;
 var orders = client
-    .From("Orders")
-    .NavigateTo("Employees")
+    .From("Employees")
     .Filter(x.FirstName == "Andrew" && x.LastName == "Fuller")
+    .NavigateTo("Orders")
     .FindEntries();
 Assert.NotEmpty(orders);
 </pre>
