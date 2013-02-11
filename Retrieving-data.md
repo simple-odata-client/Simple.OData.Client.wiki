@@ -1,6 +1,5 @@
 [[Retrieving all data from a collection]]  
 [[Retrieving data matching search criteria]]  
-[[Retrieving data matching search criteria specified in a method name]]  
 [[Retrieving a single row matching search criteria]]  
 [[Retrieving a single row matching search criteria specified in a method name]]  
 [[Retrieving a single row by key]]  
