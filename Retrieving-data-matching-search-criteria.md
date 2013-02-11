@@ -32,7 +32,7 @@ Assert.Equal(1, count);
 </pre>
 Request URI: **GET Products/$count?$filter=ProductName+eq+%27Chai%27**
 ***
-### Find all products with the given name and return its count and the first row
+### Find all products with the given name and return its count together with results
 <pre>
 Promise&lt;int&gt; count;
 var x = ODataFilter.Expression;
