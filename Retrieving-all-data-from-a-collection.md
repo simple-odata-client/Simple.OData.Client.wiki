@@ -1,5 +1,3 @@
-**ODataClient.All** is used to retrieve all data from a collection.
-***
 ### Retrieve all products
 <pre>
 var products = _client
