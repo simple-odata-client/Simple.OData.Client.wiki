@@ -1,14 +1,17 @@
-Simple.Data method **Update** is used to update entries in OData collections.
-
-OData supports updates only by resource key, so in case the entry is identified by non-key properties, the adapter first issue HTTP GET request to retrieve entry's key value and then invokes HTTP DELETE request with the key value.
+OData supports updates only by resource key, so in case the entry is identified by non-key properties, the client application should first retrieve entry's key value and only then invoke Update request with the key value.
 
 OData adapter tries to optimize request payload and wherever possible sends MERGE command with only the changed data instead of PUT with the whole entry content.
 ***
-### Update a single field of a product identified by name
+### Update a product
 <pre>
-_db.Products.UpdateByProductName(ProductName: "Chai", UnitPrice: 123m);
-var product = _db.Products.FindByProductName("Chai");
-Assert.Equal(123m, product.UnitPrice);
+using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
+var key = new Entry() { { "ProductID", 1 } };
+client
+    .From("Products")
+    .UpdateEntry(key, new Entry() 
+    { 
+        { "UnitPrice", 123m },
+    });
 </pre>
 Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**  
 Request URI: **MERGE Products(1)**  
@@ -29,43 +32,6 @@ Request content:
 &lt;/entry&gt;
 </pre>
 ***
-### Update a product identified by the whole object
-<pre>
-var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m);
-product = _db.Products.FindByProductName("Test2");
-Assert.NotNull(product);
-_db.Products.Delete(product);
-product = _db.Products.FindByProductName("Test2");
-Assert.Null(product);
-</pre>
-Request URI: **PUT Products(1)**  
-Request content:  
-<pre>
-&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
-  &lt;title /&gt;
-  &lt;updated&gt;2012-10-09T14:19:08.0280000Z&lt;/updated&gt;
-  &lt;author&gt;
-    &lt;name /&gt;
-  &lt;/author&gt;
-  &lt;id /&gt;
-  &lt;content type=&quot;application/xml&quot;&gt;
-    &lt;m:properties&gt;
-      &lt;d:SupplierID m:type=&quot;Edm.Int32&quot;&gt;1&lt;/d:SupplierID&gt;
-      &lt;d:CategoryID m:type=&quot;Edm.Int32&quot;&gt;1&lt;/d:CategoryID&gt;
-      &lt;d:ProductName&gt;Chai&lt;/d:ProductName&gt;
-      &lt;d:EnglishName&gt;Dharamsala Tea&lt;/d:EnglishName&gt;
-      &lt;d:QuantityPerUnit&gt;10 boxes x 20 bags&lt;/d:QuantityPerUnit&gt;
-      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;123&lt;/d:UnitPrice&gt;
-      &lt;d:UnitsInStock m:type=&quot;Edm.Int16&quot;&gt;39&lt;/d:UnitsInStock&gt;
-      &lt;d:UnitsOnOrder m:type=&quot;Edm.Int16&quot;&gt;0&lt;/d:UnitsOnOrder&gt;
-      &lt;d:ReorderLevel m:type=&quot;Edm.Int16&quot;&gt;10&lt;/d:ReorderLevel&gt;
-      &lt;d:Discontinued m:type=&quot;Edm.Boolean&quot;&gt;false&lt;/d:Discontinued&gt;
-    &lt;/m:properties&gt;
-  &lt;/content&gt;
-&lt;/entry&gt;
-</pre>
-***
 See also:  
 [[Updating entries with links]]  
 [[Modifying data]]  
-Simple.Data documentation for [Update](http://simplefx.org/simpledata/docs/pages/Modify/UpdatingData.html)
