@@ -11,4 +11,4 @@
 
 ***
 See also:  
-[[Getting started with Simple.Data OData provider]]  
+[[Getting started with Simple.OData.Client]]  
