@@ -2,79 +2,93 @@ In addition to expanding results with associated data it's possible to navigate 
 ***
 ### Find all products associated with a category with the given name
 <pre>
-IEnumerable&lt;dynamic&gt; products = _db.Products
-    .FindAll(_db.Products.Category.CategoryName == "Beverages");
+var x = ODataFilter.Expression;
+var products = client
+    .From("Categories")
+    .Filter(x.CategoryName == "Beverages")
+    .NavigateTo("Products")
+    .FindEntries();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=Category%2fCategoryName+eq+%27Beverages%27**
 ***
 ### Find all employees for a superior with ghe given name
 <pre>
-IEnumerable&lt;dynamic&gt; employees = _db.Employees
-    .FindAll(_db.Employees.Superior.FirstName == "Andrew" && _db.Employees.Superior.LastName == "Fuller");
+var x = ODataFilter.Expression;
+var employees = client
+    .From("Employees")
+    .NavigateTo("Superior")
+    .Filter(x.FirstName == "Andrew" && x.LastName == "Fuller")
+    .FindEntries();
 Assert.NotEmpty(employees);
 </pre>
 Request URI: **GET Employees?$filter=Superior/FirstName+eq+%27Nancy%27 and Superior/LastName+eq+%27Davolio%27**
 ***
 ### Find all orders for an employee with the given name
 <pre>
-IEnumerable&lt;dynamic&gt; orders = _db.Orders
-    .FindAll(_db.Orders.Employee.FirstName == "Andrew" && _db.Orders.Employee.LastName == "Fuller");
+var x = ODataFilter.Expression;
+var orders = client
+    .From("Orders")
+    .NavigateTo("Employees")
+    .Filter(x.FirstName == "Andrew" && x.LastName == "Fuller")
+    .FindEntries();
 Assert.NotEmpty(orders);
 </pre>
 Request URI: **GET Orders?$filter=Employee/FirstName+eq+%27Andrew%27 and Employee/LastName+eq+%27Fuller%27**
 ***
 ### Find all orders for a customer identified by key
 <pre>
-IEnumerable&lt;dynamic&gt; orders = _db.Customers
-    .Orders
-    .FindAll(_db.Customers.CustomerID == "ALFKI");
+var orders = client
+    .From("Customer")
+    .Key("ALFKI")
+    .NavigateTo("Orders")
+    .FindEntries();
 Assert.NotEmpty(orders);
 </pre>
 Request URI: **GET Customers('ALFKI')/Orders**
 ***
 ### Find all order details for an order identified by key
 <pre>
-IEnumerable&lt;dynamic&gt; orderDetails = _db.Orders
-    .OrderDetails
-    .FindAll(_db.Orders.OrderID == 10952);
+var orderDetails = client
+    .From("Orders")
+    .Key(10952)
+    .NavigateTo("OrderDetails")
+    .FindEntries();
 Assert.NotEmpty(orderDetails);
 </pre>
 Request URI: **GET Orders(10952)/OrderDetails**
 ***
 ### Find all employee's subordinates
 <pre>
-IEnumerable&lt;dynamic&gt; subordinates = _db.Employees
-    .Subordinates
-    .FindAll(_db.Employees.EmployeeID == 2);
+var subordinates = client
+    .From("Employees")
+    .Key(2)
+    .NavigateTo("Subordinates")
+    .FindEntries();
 Assert.NotEmpty(subordinates);
 </pre>
 Request URI: **GET Employees(1)/Subordinates**
 ***
 ### Find a superior for an employee identified by key
 <pre>
-var superior = _db.Employees
-    .Superior
-    .Get(1);
+var superior = client
+    .From("Employees")
+    .Key(1)
+    .NavigateTo("Superior")
+    .FindEntry();
 Assert.NotNull(superior);
 </pre>
 Request URI: **GET Employees(1)/Superior**
 ***
 ### Find a superior for an employee identified by EmployeeID
 <pre>
-var superior = _db.Employees
-    .Superior
-    .Find(_db.Employees.EmployeeID == 1);
+var x = ODataFilter.Expression;
+var superior = client
+    .From("Employees")
+    .Filter(x.EmployeeID == 1)
+    .NavigateTo("Superior")
+    .FindEntry();
 Assert.Equal(2, superior.EmployeeID);
-</pre>
-Request URI: **GET Employees(1)/Superior**
-***
-### Find all superiors (result will contain a single row) for an employee identified by EmployeeID
-<pre>
-IEnumerable&lt;dynamic&gt; superiors = _db.Employees
-    .Superior
-    .FindAll(_db.Employees.EmployeeID == 1);
-Assert.NotEmpty(superiors);
 </pre>
 Request URI: **GET Employees(1)/Superior**
 ***
