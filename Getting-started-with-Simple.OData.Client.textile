@@ -11,14 +11,17 @@ In the source file where you will be using OData provider import namespaces:
 
 <pre>using Simple.OData.Client;</pre>
 
-Create an instance of dynamic database object that will be used to communication with OData feed:
+Create an instance of ODataClient by passing an OData service URL:
 
-<pre>dynamic db = Database.Opener.Open("http://packages.nuget.org/v1/FeedService.svc/");</pre>
+<pre>var client = new ODataClient("http://packages.nuget.org/v1/FeedService.svc/");</pre>
 
-Now you can start retrieving data from the OData server using Simple.Data syntax:
+Now you can access data from the OData server:
 
-<pre>var package = db.Packages.FindByTitle("Simple.Data.OData");
-Console.WriteLine(package.Title);</pre>
+<pre>var packages = client.FindEntries("Packages");
+foreach (var package in packages)
+{
+    Console.WriteLine(package["Title"]);</pre>
+}
 
 ***
 See also:
