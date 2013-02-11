@@ -1,7 +1,9 @@
 ### Insert a product with associated category specified by CategoryID
 <pre>
 using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
-var category = client.InsertEntry("Categories", new Entry() 
+var category = client
+    .From("Categories")
+    .InsertEntry(new Entry() 
     { 
         { "CategoryName", "Test3" }, 
     }, true);
@@ -38,7 +40,9 @@ Request content:
 ### Insert a product with associated category specified by category object
 <pre>
 using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
-var category = client.InsertEntry("Categories", new Entry() 
+var category = client
+    .From("Categories")
+    .InsertEntry(new Entry() 
     { 
         { "CategoryName", "Test5" }, 
     }, true);
