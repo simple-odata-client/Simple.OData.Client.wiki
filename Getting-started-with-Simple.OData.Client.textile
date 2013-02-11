@@ -20,8 +20,8 @@ Now you can access data from the OData server:
 <pre>var packages = client.FindEntries("Packages");
 foreach (var package in packages)
 {
-    Console.WriteLine(package["Title"]);</pre>
-}
+    Console.WriteLine(package["Title"]);
+}</pre>
 
 ***
 See also:
