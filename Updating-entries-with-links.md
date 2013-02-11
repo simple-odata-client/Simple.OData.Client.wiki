@@ -43,14 +43,24 @@ Request content:
 </pre>
 ***
 ### Update a product and unlink a category  
-At the present time OData protocol does not support updating entry properties and clearing it's links in a single HTTP request (it is however possible to set links within a single HTTP request as shown in the first example). But Simple.Data OData adapter detects this condition and issues two separate requests (POST followed by DELETE).
+At the present time OData protocol does not support updating entry properties and clearing it's links in a single HTTP request (it is however possible to set links within a single HTTP request as shown in the first example). But Simple.OData.Client detects this condition and issues two separate requests (POST followed by DELETE).
 <pre>
-var category = _db.Categories.Insert(CategoryName: "Test1");
-var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m, CategoryID: 1);
-_db.Products.UpdateByProductName(ProductName: "Test2", UnitPrice: 19m, Category: null);
-product = _db.Products.FindByProductName("Test2");
-Assert.Equal(19m, product.UnitPrice);
-Assert.Null(product.CategoryID);
+using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
+var products = client
+    .From("Products")
+    InsertEntry(new Entry() 
+    { 
+        { "ProductName", "Test2" },
+        { "UnitPrice", 18m },
+        { "CategoryID", 1 },
+    });
+client
+    .From("Products")
+    .UpdateEntry(product, new Entry() 
+    { 
+        { "UnitPrice", 19m },
+        { "Category", null },
+    });
 </pre>
 Request URI: **MERGE Products(78)**  
 Request content:  
