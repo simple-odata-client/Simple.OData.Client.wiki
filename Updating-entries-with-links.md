@@ -2,24 +2,25 @@
 <pre>
 var category = client
     .For("Categories")
-    InsertEntry(new Entry() 
+    .InsertEntry(new 
     { 
-        { "CategoryName", "Test1" },
+        CategoryName = "Test1",
     });
 var products = client
-    .From("Products")
-    InsertEntry(new Entry() 
+    .For("Products")
+    .InsertEntry(new 
     { 
-        { "ProductName", "Test2" },
-        { "UnitPrice", 18m },
-        { "CategoryID", 1 },
+        ProductName = "Test2",
+        UnitPrice = 18m,
+        CategoryID = 1,
     });
 client
-    .From("Products")
-    .UpdateEntry(product, new Entry() 
+    .For("Products")
+    .Key(product)
+    .UpdateEntry(new 
     { 
-        { "UnitPrice", 19m },
-        { "Category", category },
+        UnitPrice = 19m,
+        Category = category,
     });
 </pre>
 Request URI: **MERGE Products(78)**  
@@ -44,21 +45,21 @@ Request content:
 ### Update a product and unlink a category  
 At the present time OData protocol does not support updating entry properties and clearing it's links in a single HTTP request (it is however possible to set links within a single HTTP request as shown in the first example). But Simple.OData.Client detects this condition and issues two separate requests (POST followed by DELETE).
 <pre>
-using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
 var products = client
-    .From("Products")
-    InsertEntry(new Entry() 
+    .For("Products")
+    .InsertEntry(new
     { 
-        { "ProductName", "Test2" },
-        { "UnitPrice", 18m },
-        { "CategoryID", 1 },
+        ProductName = "Test2",
+        UnitPrice = 18m,
+        CategoryID = 1,
     });
 client
-    .From("Products")
-    .UpdateEntry(product, new Entry() 
+    .For("Products")
+    .Key(product)
+    .UpdateEntry(new 
     { 
-        { "UnitPrice", 19m },
-        { "Category", null },
+        UnitPrice = 19m,
+        Category = null,
     });
 </pre>
 Request URI: **MERGE Products(78)**  
