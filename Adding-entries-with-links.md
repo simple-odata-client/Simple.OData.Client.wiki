@@ -1,18 +1,17 @@
 ### Insert a product with associated category specified by CategoryID
 <pre>
-using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
 var category = client
     .From("Categories")
-    .InsertEntry(new Entry() 
+    .InsertEntry(new
     { 
-        { "CategoryName", "Test3" }, 
-    }, true);
-var product = client.InsertEntry("Products", new Entry() 
+        CategoryName = "Test3"
+    });
+var product = client.InsertEntry("Products", new
     { 
-        { "ProductName", "Test4" }, 
-        { "UnitPrice", 18m },
-        { "CategoryID", category["CategoryID] },
-    }, true);
+        ProductName = "Test4", 
+        UnitPrice =18m,
+        CategoryID = category["CategoryID],
+    });
 Assert.Equal("Test4", product["ProductName"]);
 Assert.Equal(category["CategoryID"], product["CategoryID"]);
 </pre>
@@ -41,17 +40,17 @@ Request content:
 <pre>
 using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
 var category = client
-    .From("Categories")
-    .InsertEntry(new Entry() 
+    .For("Categories")
+    .InsertEntry(new 
     { 
-        { "CategoryName", "Test5" }, 
-    }, true);
-var product = client.InsertEntry("Products", new Entry() 
+        CategoryName = "Test5"
+    });
+var product = client.InsertEntry("Products", new
     { 
-        { "ProductName", "Test6" }, 
-        { "UnitPrice", 18m },
-        { "Category", category },
-    }, true);
+        ProductName = "Test6", 
+        UnitPrice = 18m,
+        Category = category,
+    });
 Assert.Equal("Test6", product["ProductName"]);
 Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
