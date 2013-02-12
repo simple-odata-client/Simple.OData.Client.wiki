@@ -11,7 +11,7 @@ In the source file where you will be using OData provider import namespaces:
 
 <pre>using Simple.OData.Client;</pre>
 
-Create an instance of ODataClient by passing an OData service URL:
+Now you can access data from the OData server using either basic or fluent API.
 
 <pre>var client = new ODataClient("http://packages.nuget.org/v1/FeedService.svc/");</pre>
 
