@@ -44,7 +44,7 @@ client
     }
     .UpdateEntry();
 </pre>
-Request URI: **N/A** (separate PUT/MERGE request for each entry matching search criteria  
+Request URI: **N/A** (separate PUT/MERGE request for each entry matching search criteria)  
 ***
 See also:  
 [[Updating entries with links]]  
