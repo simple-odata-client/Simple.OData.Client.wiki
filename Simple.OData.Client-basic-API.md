@@ -29,11 +29,10 @@ Manage relationships:
 
 <pre>public void LinkEntry(string collection, IDictionary&lt;string, object&gt; entryKey, string linkName, IDictionary&lt;string, object&gt; linkedEntryKey);
 public void UnlinkEntry(string collection, IDictionary&lt;string, object&gt; entryKey, string linkName);</pre>
-public IEnumerable&lt;IEnumerable&lt;IEnumerable&lt;KeyValuePair&lt;string, object&gt;&gt;&gt;&gt; 
 
 Execute functions:
 
-<pre>ExecuteFunction(string functionName, IDictionary&lt;string, object&gt; parameters);</pre>
+<pre>public IEnumerable&lt;IEnumerable&lt;IEnumerable&lt;KeyValuePair&lt;string, object&gt;&gt;&gt;&gt;  ExecuteFunction(string functionName, IDictionary&lt;string, object&gt; parameters);</pre>
 ***
 See also:  
 [[Simple.OData.Client fluent API]]  
