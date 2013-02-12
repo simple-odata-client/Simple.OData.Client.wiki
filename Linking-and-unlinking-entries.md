@@ -62,12 +62,23 @@ Request URI: **DELETE Products(81)/$links/Category**
 ***
 ### Link a category to multiple products    
 <pre>
-var category = _db.Categories.Insert(CategoryName: "Test3");
-var product1 = _db.Products.Insert(ProductName: "Test4", UnitPrice: 21m, CategoryID: 1);
-var product2 = _db.Products.Insert(ProductName: "Test5", UnitPrice: 22m, CategoryID: 1);
-_db.Categories.UpdateByCategoryName(CategoryName: "Test3", Products: new[] { product1, product2 });
-category = _db.Category.WithProducts().FindByCategoryName("Test3");
-Assert.Equal(2, category.Products.Count);
+var category = client
+    .For("Categories")
+    .Set(new { CategoryName = "Test3" })
+    .InsertEntry();
+var product1 = client
+    .For("Products")
+    .Set(new { ProductName = "Test4", UnitPrice = 21m, CategoryID = 1 })
+    .InsertEntry();
+var product2 = client
+    .For("Products")
+    .Set(new { ProductName = "Test5", UnitPrice = 22m, CategoryID = 1 })
+    .InsertEntry();
+
+client
+    .For("Categories")
+    .Key(category)
+    .LinkEntry("Products", new[] { product1, product2 });
 </pre>
 Request URI: **MERGE Categories(13)/$links/Products**  
 Request content:
