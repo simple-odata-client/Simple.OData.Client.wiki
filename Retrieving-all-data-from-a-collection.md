@@ -1,7 +1,7 @@
 ### Retrieve all products
 <pre>
 var products = _client
-    .From("Products")
+    .For("Products")
     .FindEntries();
 Assert.NotEmpty(products);
 </pre>
@@ -10,7 +10,7 @@ Request URI: **GET Products**
 ### Retrieve product total count
 <pre>
 var count = _client
-    .From("Products")
+    .For("Products")
     .Count()
     .FindScalar();
 Assert.True(count > 0);
@@ -21,7 +21,7 @@ Request URI: **GET Products/$count**
 <pre>
 Promise&lt;int&gt; count;
 var products = _client
-    .From("Products")
+    .For("Products")
     .FindEntries(true, out count);
 Assert.NotEmpty(products);
 Assert.True(count > 1);
