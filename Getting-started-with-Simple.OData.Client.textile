@@ -27,5 +27,7 @@ foreach (var package in packages)
 
 ***
 See also:
-[[Retrieving data]]
-[[Modifying data]]
+[[Simple.OData.Client basic API]] 
+[[Simple.OData.Client fluent API]] 
+[[Retrieving data]]  
+[[Modifying data]]  
