@@ -3,7 +3,7 @@ Every OData collection must define a key that consists of a single or multiple p
 ### Lookup a row by single numeric key
 <pre>
 var product = client
-    .From("Products")
+    .For("Products")
     .Key(1);
 Assert.Equal("Chai", product["ProductName"]);
 </pre>
@@ -12,7 +12,7 @@ Request URI: **GET Products(1)**
 ### Lookup a row by single string key
 <pre>
 var customer = client
-    .From("Customers")
+    .For("Customers")
     .Key("ALFKI");
 Assert.Equal("ALFKI", customer["CustomerID"]);
 </pre>
@@ -21,7 +21,7 @@ Request URI: **GET Customers(%27ALFKI%27)**
 ### Lookup a row by compound key
 <pre>
 var orderDetails = client
-    .From("OrderDetails")
+    .For("OrderDetails")
     .Get(10248, 11);
 Assert.Equal(10248, orderDetails["OrderID"]);
 </pre>
