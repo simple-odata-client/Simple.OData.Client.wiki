@@ -25,7 +25,7 @@ foreach (var package in packages)
 }</pre>
 
 <pre>
-1
+var packages = client.FindEntries("Packages?$filter=Title eq 'Simple.OData.Client'");
 2
 3
 </pre>
