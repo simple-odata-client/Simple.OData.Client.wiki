@@ -1,13 +1,12 @@
 ### Insert a product
 <pre>
-using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
 var product = client
-    .From("Products")
-    .InsertEntry(new Entry() 
+    .For("Products")
+    .InsertEntry(new 
     { 
-        { "ProductName", "Test1" }, 
-        { "UnitPrice", 18m } 
-    }, true);
+        ProductName = "Test1", 
+        UnitPrice = 18m,
+    });
 Assert.Equal("Test1", product["ProductName"]);
 </pre>
 Request URI: **POST Products**  
@@ -33,12 +32,12 @@ Request content:
 <pre>
 using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
 var product = client
-    .From("Products")
-    .InsertEntry(new Entry()
+    .For("Products")
+    .InsertEntry(new 
     { 
-        { "ProductName", "Test1" }, 
-        { "UnitPrice", 18m } 
-    }, true);
+        ProductName = "Test1", 
+        UnitPrice = 18m,
+    });
 Assert.True((int)product["ProductID"] &gt; 0);
 </pre>
 Request URI: **POST Products**  
