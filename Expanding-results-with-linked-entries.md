@@ -4,7 +4,7 @@ Using **Expand** clause it's possible to expand results with associated data. Ex
 <pre>
 var x = ODataFilter.Expression;
 var category = client
-    .From("Categories")
+    .For("Categories")
     .Filter(x.CategoryName == "Beverages")
     .Expand("Products")
     .FindEntry();
@@ -16,7 +16,7 @@ Request URI: **GET Categories?$filter=CategoryName+eq+%27Beverages%27&$expand=Pr
 ### Find all categories expanded with associated products (one-to-many relationship expansion)
 <pre>
 var categories = client
-    .From("Categories")
+    .For("Categories")
     .Expand("Products")
     .FindEntries();
 Assert.True(categories.Count &gt; 0);
@@ -27,7 +27,7 @@ Request URI: **GET Categories?expand=Products**
 ### Find all products expanded with linked categories (many-to-one relationship expansion)
 <pre>
 var products = client
-    .From("Products")
+    .For("Products")
     .Expand("Category")
     .FindEntries();
 Assert.True(products.Count &gt; 0);
@@ -38,7 +38,7 @@ Request URI: **GET Products?$expand=Category**
 ### Get a customer by key, expand with associated orders
 <pre>
 var customer = client
-    .From("Customer")
+    .For("Customer")
     .Get("ALFKI")
     .Expand("Orders")
     .FindEntry();
@@ -50,7 +50,7 @@ Request URI: **GET Customers(%27ALFKI%27)?$expand=Orders**
 ### Find all employees, expand with associated subordinates
 <pre>
 var employees = client
-    .From("Employees")
+    .For("Employees")
     .Expand("Subordinates")
     .FindEntries();
 Assert.True(employees.Count > 0);
@@ -63,7 +63,7 @@ Request URI: **GET Employees?$expand=Subordinates**
 <pre>
 var x = ODataFilter.Expression;
 var employee = client
-    .From("Employees")
+    .For("Employees")
     .Filter(x.FirstName == "Nancy" && x.LastName == "Davolio")
     .Expand("Superior")
     .FindEntries();
