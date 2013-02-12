@@ -1,14 +1,18 @@
-Simple.Data method **Update** is used to manage links between entries in OData collections.
-***
 ### Link a product to a category  
 <pre>
-var category = _db.Categories.Insert(CategoryName: "Test1");
-var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m);
-_db.Products.UpdateByProductName(ProductName: "Test2", Category: category);
-product = _db.Products.FindByProductName("Test2");
-Assert.Equal(category.CategoryID, product.CategoryID);
-category = _db.Category.WithProducts().FindByCategoryName("Test1");
-Assert.True(category.Products.Count == 1);
+var category = client
+    .For("Categories")
+    .Set(new { CategoryName = "Test1" })
+    .InsertEntry();
+var product = client
+    .For("Products")
+    .Set(new { ProductName = "Test2" })
+    .InsertEntry();
+
+client
+    .For("Products")
+    .Key(product)
+    .LinkEntry("Category", category);
 </pre>
 Request URI: **PUT Products(79)/$links/Category**  
 Request content:  
@@ -18,13 +22,19 @@ Request content:
 ***
 ### Link a product to a different category  
 <pre>
-var category = _db.Categories.Insert(CategoryName: "Test1");
-var product = _db.Products.Insert(ProductName: "Test2", UnitPrice: 18m, CategoryID : 1);
-_db.Products.UpdateByProductName(ProductName: "Test2", Category: category);
-product = _db.Products.FindByProductName("Test2");
-Assert.Equal(category.CategoryID, product.CategoryID);
-category = _db.Category.WithProducts().FindByCategoryName("Test1");
-Assert.True(category.Products.Count == 1);
+var category = client
+    .For("Categories")
+    .Set(new { CategoryName = "Test1" })
+    .InsertEntry();
+var product = client
+    .For("Products")
+    .Set(new { ProductName = "Test2", CategoryID = 1 })
+    .InsertEntry();
+
+client
+    .For("Products")
+    .Key(product)
+    .LinkEntry("Category", category);
 </pre>
 Request URI: **PUT Products(80)/$links/Category**  
 Request content:  
@@ -34,15 +44,19 @@ Request content:
 ***
 ### Unlink a product from a category  
 <pre>
-var category = _db.Categories.Insert(CategoryName: "Test6");
-var product = _db.Products.Insert(ProductName: "Test7", UnitPrice: 18m, Category: category);
-product = _db.Products.FindByProductName("Test7");
-_db.Products.UpdateByProductName(ProductName: "Test7", Category: category);
-product = _db.Products.FindByProductName("Test7");
-Assert.Equal(category.CategoryID, product.CategoryID);
-_db.Products.UpdateByProductName(ProductName: "Test7", Category: null);
-product = _db.Products.FindByProductName("Test7");
-Assert.Null(product.CategoryID);
+var category = client
+    .For("Categories")
+    .Set(new { CategoryName = "Test6" })
+    .InsertEntry();
+var product = client
+    .For("Products")
+    .Set(new { ProductName = "Test7", Category = category })
+    .InsertEntry();
+
+client
+    .For("Products")
+    .Key(product)
+    .UnlinkEntry("Category");
 </pre>
 Request URI: **DELETE Products(81)/$links/Category**  
 ***
