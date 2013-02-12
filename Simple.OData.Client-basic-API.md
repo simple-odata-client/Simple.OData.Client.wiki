@@ -36,3 +36,4 @@ Execute functions:
 ***
 See also:  
 [[Simple.OData.Client fluent API]]  
+[[Getting started with Simple.OData.Client]]  
