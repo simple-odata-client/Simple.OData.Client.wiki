@@ -9,14 +9,13 @@ Successfully added 'Simple.OData.Client 0.10.0' to SimpleODataTest.</pre>
 
 In the source file where you will be using OData provider import namespaces:
 
-<pre>using Simple.OData.Client;</pre>
+<pre>using Simple.OData.Client;
+2</pre>
 
 Create an instance of ODataClient by passing an OData service URL:
 
-<pre>var client = new ODataClient("http://packages.nuget.org/v1/FeedService.svc/");</pre>
-aaa
-<pre>Successfully installed 'Simple.OData.Client 0.10.0'.
-Successfully added 'Simple.OData.Client 0.10.0' to SimpleODataTest.</pre>
+<pre>var client = new ODataClient("http://packages.nuget.org/v1/FeedService.svc/");
+2</pre>
 ***
 See also:
 [[Simple.OData.Client basic API]] 
