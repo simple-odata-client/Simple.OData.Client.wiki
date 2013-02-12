@@ -4,7 +4,7 @@
 [[Updating entries with links]]  
 [[Deleting entries]]  
 [[Linking and unlinking entries]]  
-[[Batch updates]]  
+[[Batch requests]]  
 
 ***
 See also:  
