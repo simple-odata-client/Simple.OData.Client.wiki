@@ -23,6 +23,7 @@ Example of basic API syntax:
 2
 3
 </pre>
+afsd
 <pre>var packages = client.FindEntries("Packages?$filter=Title eq 'Simple.OData.Client'");
 foreach (var package in packages)
 {
@@ -35,6 +36,7 @@ Example of fluent API syntax:
 2
 3
 </pre>
+dafdaf
 <pre>var x = ODataFilter.Expression;
 var packages = client
     .For("Packages)
