@@ -4,7 +4,7 @@ In addition to expanding results with associated data it's possible to navigate 
 <pre>
 var x = ODataFilter.Expression;
 var products = client
-    .From("Categories")
+    .For("Categories")
     .Filter(x.CategoryName == "Beverages")
     .NavigateTo("Products")
     .FindEntries();
@@ -16,7 +16,7 @@ Request URI: **GET Products?$filter=Category%2fCategoryName+eq+%27Beverages%27**
 <pre>
 var x = ODataFilter.Expression;
 var employees = client
-    .From("Employees")
+    .For("Employees")
     .Filter(x.Superior.FirstName == "Andrew" && x.Superior.LastName == "Fuller")
     .FindEntries();
 Assert.NotEmpty(employees);
@@ -27,7 +27,7 @@ Request URI: **GET Employees?$filter=Superior/FirstName+eq+%27Nancy%27 and Super
 <pre>
 var x = ODataFilter.Expression;
 var orders = client
-    .From("Employees")
+    .For("Employees")
     .Filter(x.FirstName == "Andrew" && x.LastName == "Fuller")
     .NavigateTo("Orders")
     .FindEntries();
@@ -38,7 +38,7 @@ Request URI: **GET Orders?$filter=Employee/FirstName+eq+%27Andrew%27 and Employe
 ### Find all orders for a customer identified by key
 <pre>
 var orders = client
-    .From("Customer")
+    .For("Customer")
     .Key("ALFKI")
     .NavigateTo("Orders")
     .FindEntries();
@@ -49,7 +49,7 @@ Request URI: **GET Customers('ALFKI')/Orders**
 ### Find all order details for an order identified by key
 <pre>
 var orderDetails = client
-    .From("Orders")
+    .For("Orders")
     .Key(10952)
     .NavigateTo("OrderDetails")
     .FindEntries();
@@ -60,7 +60,7 @@ Request URI: **GET Orders(10952)/OrderDetails**
 ### Find all employee's subordinates
 <pre>
 var subordinates = client
-    .From("Employees")
+    .For("Employees")
     .Key(2)
     .NavigateTo("Subordinates")
     .FindEntries();
@@ -71,7 +71,7 @@ Request URI: **GET Employees(1)/Subordinates**
 ### Find a superior for an employee identified by key
 <pre>
 var superior = client
-    .From("Employees")
+    .For("Employees")
     .Key(1)
     .NavigateTo("Superior")
     .FindEntry();
@@ -83,7 +83,7 @@ Request URI: **GET Employees(1)/Superior**
 <pre>
 var x = ODataFilter.Expression;
 var superior = client
-    .From("Employees")
+    .For("Employees")
     .Filter(x.EmployeeID == 1)
     .NavigateTo("Superior")
     .FindEntry();
