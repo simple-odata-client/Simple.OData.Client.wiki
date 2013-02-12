@@ -64,21 +64,7 @@ client
 </pre>
 Request URI: **MERGE Products(78)**  
 Request content:  
-<pre>
-<entry xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://www.w3.org/2005/Atom">
-  <title />
-  <updated>2012-10-11T17:11:57.3670000Z</updated>
-  <author>
-    <name />
-  </author>
-  <id />
-  <content type="application/xml">
-    <m:properties>
-      <d:UnitPrice m:type="Edm.Decimal">19</d:UnitPrice>
-    </m:properties>
-  </content>
-</entry>
-</pre>
+<pre>&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;<br/>  &lt;title /&gt;<br/>  &lt;updated&gt;2012-10-11T17:11:57.3670000Z&lt;/updated&gt;<br/>  &lt;author&gt;<br/>    &lt;name /&gt;<br/>  &lt;/author&gt;<br/>  &lt;id /&gt;<br/>  &lt;content type=&quot;application/xml&quot;&gt;<br/>    &lt;m:properties&gt;<br/>      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;19&lt;/d:UnitPrice&gt;<br/>    &lt;/m:properties&gt;<br/>  &lt;/content&gt;<br/>&lt;/entry&gt;<br/></pre>
 Request URI: **DELETE Products(78)/$links/Category**  
 ***
 See also:  
