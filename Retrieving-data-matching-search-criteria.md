@@ -2,7 +2,7 @@
 <pre>
 var x = ODataFilter.Expression;
 var products = _client
-    .From("Products")
+    .For("Products")
     .Filter(x.CategoryID == 1)
     .FindEntries();
 Assert.NotEmpty(products);
@@ -13,7 +13,7 @@ Request URI: **GET Products?$filter=CategoryID+eq+1**
 <pre>
 var x = ODataFilter.Expression;
 var products = _client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName.Length() == 4)
     .FindEntries();
 Assert.NotEmpty(products);
@@ -24,7 +24,7 @@ Request URI: **GET Products?$filter=length(ProductName)+eq+4**
 <pre>
 var x = ODataFilter.Expression;
 var count = _client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName == "Chai")
     .Count()
     .FindScalar();
@@ -37,7 +37,7 @@ Request URI: **GET Products/$count?$filter=ProductName+eq+%27Chai%27**
 Promise&lt;int&gt; count;
 var x = ODataFilter.Expression;
 var products = _client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName == "Chai")
     .FindEntries(true, out count);
 Assert.NotEmpty(products);
