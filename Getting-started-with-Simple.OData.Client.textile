@@ -17,14 +17,14 @@ Create an instance of ODataClient by passing an OData service URL:
 
 Now you can access data from the OData server using either basic or fluent API.
 
-Example of basic API syntax:
+Example of basic API syntax:  
 <pre>var packages = client.FindEntries("Packages?$filter=Title eq 'Simple.OData.Client'");
 foreach (var package in packages)
 {
     Console.WriteLine(package["Title"]);
 }</pre>
 
-Example of fluent API syntax:
+Example of fluent API syntax:  
 <pre>
 var x = ODataFilter.Expression;
 var packages = client
