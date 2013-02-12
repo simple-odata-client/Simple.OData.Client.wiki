@@ -24,6 +24,12 @@ foreach (var package in packages)
     Console.WriteLine(package["Title"]);
 }</pre>
 
+<pre>
+1
+2
+3
+</pre>
+
 Example of fluent API syntax:  
 <pre>
 var x = ODataFilter.Expression;
