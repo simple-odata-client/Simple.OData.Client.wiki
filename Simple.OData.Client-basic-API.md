@@ -17,5 +17,5 @@ public void LinkEntry(string collection, IDictionary&lt;string, object&gt; entry
 public void UnlinkEntry(string collection, IDictionary&lt;string, object&gt; entryKey, string linkName);
 public IEnumerable&lt;IEnumerable&lt;IEnumerable&lt;KeyValuePair&lt;string, object&gt;&gt;&gt;&gt; ExecuteFunction(string functionName, IDictionary&lt;string, object&gt; parameters);</pre>
 ***
-See also:
+See also:  
 [[Simple.OData.Client fluent API]]  
