@@ -16,6 +16,7 @@ Create an instance of ODataClient by passing an OData service URL:
 <pre>var client = new ODataClient("http://packages.nuget.org/v1/FeedService.svc/");</pre>
 
 Now you can access data from the OData server using either basic or fluent API.
+Example of basic API syntax:
 
 <pre>var packages = client.FindEntries("Packages?$filter=Title eq 'Simple.OData.Client'");
 foreach (var package in packages)
