@@ -27,3 +27,9 @@ Here is a definition of **ICommand** interface:
     IClientWithCommand Function(string functionName);
     IClientWithCommand Parameters(IDictionary&lt;string, object&gt; parameters);
 }</pre>
+
+Refer to pages describing data retrieval and modification for examples of using **Simple.OData.Client** fluent API.
+***
+See also:  
+[[Simple.OData.Client basic API]]  
+[[Getting started with Simple.OData.Client]]  
