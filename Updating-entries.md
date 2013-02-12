@@ -5,7 +5,7 @@ OData adapter tries to optimize request payload and wherever possible sends MERG
 ### Update a product by key
 <pre>
 client
-    .From("Products")
+    .For("Products")
     .Key(1)
     .Set(new
     { 
