@@ -26,6 +26,4 @@ Here is a definition of **ICommand** interface:
     IClientWithCommand Set(IDictionary&lt;string, object&gt; value);
     IClientWithCommand Function(string functionName);
     IClientWithCommand Parameters(IDictionary&lt;string, object&gt; parameters);
-    bool FilterIsKey { get; }
-    IDictionary&lt;string, object&gt; FilterAsKey { get; }
 }</pre>
