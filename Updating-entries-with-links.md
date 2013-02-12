@@ -1,8 +1,7 @@
 ### Update a product and link a category
 <pre>
-using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
 var category = client
-    .From("Categories")
+    .For("Categories")
     InsertEntry(new Entry() 
     { 
         { "CategoryName", "Test1" },
