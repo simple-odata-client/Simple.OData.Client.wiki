@@ -2,16 +2,16 @@ OData supports updates only by resource key, so in case the entry is identified 
 
 OData adapter tries to optimize request payload and wherever possible sends MERGE command with only the changed data instead of PUT with the whole entry content.
 ***
-### Update a product
+### Update a product by key
 <pre>
-using Entry = System.Collections.Generic.Dictionary&lt;string, object&gt;;
-var key = new Entry() { { "ProductID", 1 } };
 client
     .From("Products")
-    .UpdateEntry(key, new Entry() 
+    .Key(1)
+    .Set(new
     { 
-        { "UnitPrice", 123m },
-    });
+        UnitPrice = 123m,
+    }
+    .UpdateEntry();
 </pre>
 Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**  
 Request URI: **MERGE Products(1)**  
