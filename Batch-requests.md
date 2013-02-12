@@ -1,6 +1,6 @@
 To optimize network communication OData protocol supports sending multiple updates in batches. This is not the same as wrapping updates in transactions (the underlying OData service provider may not even support transactions, and OData client would be completely unaware of this fact), however it's a very efficient method of sending multiple update requests in a single HTTP POST request. **Simple.OData.Client** has a special class **ODataBatch** to wrap multiple operations in a batch.
 ***
-### Insert a single entry in a batch and commit  
+### Insert a single entry in a batch and complete the batch  
 <pre>
 using (var batch = new ODataBatch(serviceUri))
 {
@@ -42,30 +42,26 @@ Content-Length: 496
 --batch_6799b226-8c57-4bd6-b8b0-700f83cd0b71--
 </pre>
 ***
-### Insert a single entry in a batch and rollback  
+### Insert a single entry in a batch and cancel the batch  
 <pre>
-using (var tx = _db.BeginTransaction())
+using (var batch = new ODataBatch(serviceUri))
 {
-    tx.Products.Insert(ProductName: "Test2", UnitPrice: 21m);
-    tx.Rollback();
+    var client = new ODataClient(batch);
+    client.InsertEntry("Products", new  { ProductName = "Test1", UnitPrice = 21m }, false);
+    batch.Cancel();
 }
-var product = _db.Products.FindByProductName("Test2");
-Assert.Null(product);
 </pre>
 No HTTP request is sent  
 ***
 ### Insert multiple entries in a batch  
 <pre>
-using (var tx = _db.BeginTransaction())
+using (var batch = new ODataBatch(serviceUri))
 {
-    tx.Products.Insert(ProductName: "Test3", UnitPrice: 21m);
-    tx.Products.Insert(ProductName: "Test4", UnitPrice: 22m);
-    tx.Commit();
+    var client = new ODataClient(batch);
+    client.InsertEntry("Products", new  { ProductName = "Test3", UnitPrice = 21m }, false);
+    client.InsertEntry("Products", new  { ProductName = "Test4", UnitPrice = 22m }, false);
+    batch.Complete();
 }
-var product = _db.Products.FindByProductName("Test3");
-Assert.Equal(21m, product.UnitPrice);
-product = _db.Products.FindByProductName("Test4");
-Assert.Equal(22m, product.UnitPrice);
 </pre>
 Request URI: **POST /$batch**  
 Request content:  
@@ -125,16 +121,13 @@ Content-Length: 496
 ***
 ### Insert multiple entries and create a link between them in single a batch  
 <pre>
-dynamic category;
-using (var tx = _db.BeginTransaction())
+using (var batch = new ODataBatch(serviceUri))
 {
-    category = tx.Categories.Insert(CategoryName: "Test15");
-    tx.Products.Insert(ProductName: "Test16", UnitPrice: 18m, Category: category);
-    tx.Commit();
+    var client = new ODataClient(batch);
+    category = client.InsertEntry("Categories", new  { CategoryName = "Test15" });
+    client.InsertEntry("Products", new  { ProductName = "Test16", UnitPrice = 18m, Category = category });
+    batch.Complete();
 }
-category = _db.Categories.FindByCategoryName("Test15");
-var product = _db.Products.WithCategory().FindByProductName("Test16");
-Assert.Equal(category.CategoryName, product.Category.CategoryName);
 </pre>
 Request URI: **POST /$batch**  
 Request content:  
