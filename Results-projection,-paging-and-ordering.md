@@ -3,7 +3,7 @@ Simple.OData.Client supports all stanard OData query modifiers that can be used 
 ### Retrieve ProductID for all products
 <pre>
 var products = client
-    .From("Products")
+    .For("Products")
     .Select("ProductID")
     .FindEntries();
 Assert.True(products.First()["ProductID"] > 0);
@@ -14,7 +14,7 @@ Request URI: **GET Products?$select=ProductID**
 ### Retrieve only the first row from the Products collection
 <pre>
 var products = client
-    .From("Products")
+    .For("Products")
     .Top(1)
     .FindEntries();
 Assert.Equal(1, products.Count());
@@ -24,7 +24,7 @@ Request URI: **GET Products?$top=1**
 ### Retrieve all except the first row from the Products collection
 <pre>
 var products = client
-    .From("Products")
+    .For("Products")
     .Skip(1)
     .FindEntries();
 Assert.Equal(76, products.Count());
@@ -34,7 +34,7 @@ Request URI: **GET Products?$skip=1**
 ### Skip two and retrieve one row from the Products collection
 <pre>
 var products = client
-    .From("Products")
+    .For("Products")
     .Skip(2)
     .Top(1)
     .FindEntries();
@@ -45,7 +45,7 @@ Request URI: **GET Products?$skip=2&$top=1**
 ### Retrieve all products ordered by product name
 <pre>
 var products = client
-    .From("Products")
+    .For("Products")
     .OrderBy("ProductName")
     .FindEntries();
 Assert.Equal("Alice Mutton", products.First()["ProductName"]);
@@ -55,7 +55,7 @@ Request URI: **GET Products?$orderby=ProductName**
 ### Retrieve all products ordered descending by product name
 <pre>
 var products = client
-    .From("Products")
+    .For("Products")
     .OrderByDescending("ProductName")
     .FindEntries();
 Assert.Equal("Zaanse koeken", products.First()["ProductName"]);
@@ -65,7 +65,7 @@ Request URI: **GET Products?$orderby=ProductName%20desc**
 ### Retrieve product names in descending order
 <pre>
 var products = client
-    .From("Products")
+    .For("Products")
     .OrderByDescending("ProductName")
     .Select("ProductName")
     .FindEntries();
