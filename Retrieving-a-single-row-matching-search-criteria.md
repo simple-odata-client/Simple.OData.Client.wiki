@@ -2,7 +2,7 @@
 <pre>
 var x = ODataFilter.Expression;
 var products = _client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName == "Chai")
     .FindEntry();
 Assert.Equal("Chai", product["ProductName"]);
@@ -13,7 +13,7 @@ Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**
 <pre>
 var x = ODataFilter.Expression;
 var products = _client
-    .From("Products")
+    .For("Products")
     .Filter(x.CategoryID == 1 && x.SupplierID == 1)
     .FindEntry();
 Assert.Equal("Chai", product["ProductName"]);
