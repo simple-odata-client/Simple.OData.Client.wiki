@@ -1,16 +1,13 @@
-To optimize network communication OData protocol supports sending multiple updates in batches. This is not the same as wrapping updates in transactions (the underlying OData service provider may not even support transactions, and OData client would be completely unaware of this fact), however Simple.Data transactional features provide the closest match to batch updates. So if you use Simple.Data OData adaptenr and want to pack OData updates in single HTTP request, use Simple.Data transactions but be aware that this operation has no direct relationship to database transactions and their ACID principles.
-
-Use **Commit** to send a generated OData batch to the server, otherwise use **Rollback** to cancel the current batch.
+To optimize network communication OData protocol supports sending multiple updates in batches. This is not the same as wrapping updates in transactions (the underlying OData service provider may not even support transactions, and OData client would be completely unaware of this fact), however it's a very efficient method of sending multiple update requests in a single HTTP POST request. **Simple.OData.Client** has a special class **ODataBatch** to wrap multiple operations in a batch.
 ***
 ### Insert a single entry in a batch and commit  
 <pre>
-using (var tx = _db.BeginTransaction())
+using (var batch = new ODataBatch(serviceUri))
 {
-    tx.Products.Insert(ProductName: "Test1", UnitPrice: 21m);
-    tx.Commit();
+    var client = new ODataClient(batch);
+    client.InsertEntry("Products", new  { ProductName = "Test1", UnitPrice = 21m }, false);
+    batch.Complete();
 }
-var product = _db.Products.FindByProductName("Test1");
-Assert.True(product.ProductID > 0);
 </pre>
 Request URI: **POST /$batch**  
 Request content:  
