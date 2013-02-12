@@ -4,7 +4,7 @@ OData protocol supports standard functions that can be included in search criter
 <pre>
 var x = ODataFilter.Expression;
 var product = client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName.ToLower() == "chai")
     .FindEntry();
 Assert.Equal("Chai", product["ProductName"]);
@@ -15,7 +15,7 @@ Request URI: **GET Products?$filter=tolower(ProductName)+eq+%27chai%27**
 <pre>
 var x = ODataFilter.Expression;
 var products = client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName.Length() == 4)
     .FindEntries();
 Assert.NotEmpty(products);
@@ -26,7 +26,7 @@ Request URI: **GET Products?$filter=length(ProductName)+eq+4**
 <pre>
 var x = ODataFilter.Expression;
 var products = client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName.StartsWith("Ch") == true)
     .FindEntries();
 Assert.NotEmpty(products);
@@ -37,7 +37,7 @@ Request URI: **GET Products?$filter=startswith(ProductName%2c%27Ch%27)+eq+true**
 <pre>
 var x = ODataFilter.Expression;
 var products = client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName.Contains("ai") == true)
     .FindEntries();
 Assert.NotEmpty(products);
@@ -48,7 +48,7 @@ Request URI: **GET Products?$filter=substringof(%27ai%27%2cProductName)+eq+true*
 <pre>
 var x = ODataFilter.Expression;
 var products = client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName.Contains("ai") == false)
     .FindEntries();
 Assert.NotEmpty(products);
@@ -59,7 +59,7 @@ Request URI: **GET Products?$filter=substringof(%27ai%27%2cProductName)+eq+false
 <pre>
 var x = ODataFilter.Expression;
 var products = client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName.IndexOf("ai") == 2)
     .FindEntries();
 Assert.NotEmpty(products);
@@ -70,7 +70,7 @@ Request URI: **GET Products?$filter=indexof(ProductName%2c%27ai%27)+eq+2**
 <pre>
 var x = ODataFilter.Expression;
 var products = client
-    .From("Products")
+    .For("Products")
     .Filter(x.ProductName.Substring(1) == "hai")
     .FindEntries();
 Assert.NotEmpty(products);
