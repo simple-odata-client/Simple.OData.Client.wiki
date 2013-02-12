@@ -1,4 +1,4 @@
-OData supports updates only by resource key, so in case the entry is identified by non-key properties, the client application should first retrieve entry's key value and only then invoke Update request with the key value.
+OData supports updates only by resource key, so in case the entry is identified by non-key properties or multiple entries should be updated, corresponding entry keys should first be retrieved on a client side and only then Update request can be invoked for each key value. Simple.OData.Client simplifies non-key and multiple entry updates by supporting passing an OData filter expression to an update operation. Bear in mind however that filter-based updates will typicall result in execution of multiple OData requests.
 
 OData adapter tries to optimize request payload and wherever possible sends MERGE command with only the changed data instead of PUT with the whole entry content.
 ***
@@ -31,6 +31,20 @@ Request content:
   &lt;/content&gt;
 &lt;/entry&gt;
 </pre>
+***
+### Update multiple products
+<pre>
+var x = ODataFilter.Expression;
+client
+    .For("Products")
+    .Filter(x.ProductName.Length() == 4)
+    .Set(new
+    { 
+        UnitPrice = 123m,
+    }
+    .UpdateEntry();
+</pre>
+Request URI: **N/A** (separate PUT/MERGE request for each entry matching search criteria  
 ***
 See also:  
 [[Updating entries with links]]  
