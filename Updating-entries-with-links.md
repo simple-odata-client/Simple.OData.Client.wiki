@@ -1,27 +1,83 @@
 ### Update a product and link a category
+_Untyped syntax_
 <pre>
 var category = client
     .For("Categories")
-    .InsertEntry(new 
+    .Set(new 
     { 
         CategoryName = "Test1",
-    });
+    })
+    .InsertEntry();
 var products = client
     .For("Products")
-    .InsertEntry(new 
+    .Set(new 
     { 
         ProductName = "Test2",
         UnitPrice = 18m,
         CategoryID = 1,
-    });
+    })
+    .InsertEntry();
 client
     .For("Products")
     .Key(product)
-    .UpdateEntry(new 
+    .Set(new 
     { 
         UnitPrice = 19m,
         Category = category,
-    });
+    })
+    .UpdateEntry();
+</pre>
+_Typed syntax_
+<pre>
+var category = client
+    .For&lt;Categories&gt;()
+    .Set(new 
+    { 
+        CategoryName = "Test1",
+    })
+    .InsertEntry();
+var products = client
+    .For&lt;Products&gt;()
+    .Set(new 
+    { 
+        ProductName = "Test2",
+        UnitPrice = 18m,
+        CategoryID = 1,
+    })
+    .InsertEntry();
+client
+    .For&lt;Products&gt;()
+    .Key(product)
+    .Set(new 
+    { 
+        UnitPrice = 19m,
+        Category = category,
+    })
+    .UpdateEntry();
+</pre>
+_Dynamic syntax_
+<pre>
+var category = client
+    .For(x.Categories)
+    .Set(
+        x.CategoryName = "Test1",
+    )
+    .InsertEntry();
+var products = client
+    .For(x.Products)
+    .Set(
+        x.ProductName = "Test2",
+        x.UnitPrice = 18m,
+        x.CategoryID = 1
+    )
+    .InsertEntry();
+client
+    .For(x.Products)
+    .Key(product)
+    .Set(
+        x.UnitPrice = 19m,
+        x.Category = category,
+    );
 </pre>
 Request URI: **MERGE Products(78)**  
 Request content:  
@@ -44,6 +100,45 @@ Request content:
 ***
 ### Update a product and unlink a category  
 At the present time OData protocol does not support updating entry properties and clearing it's links in a single HTTP request (it is however possible to set links within a single HTTP request as shown in the first example). But Simple.OData.Client detects this condition and issues two separate requests (POST followed by DELETE).
+_Typed syntax_
+<pre>
+var products = client
+    .For("Products")
+    .InsertEntry(new
+    { 
+        ProductName = "Test2",
+        UnitPrice = 18m,
+        CategoryID = 1,
+    });
+client
+    .For("Products")
+    .Key(product)
+    .UpdateEntry(new 
+    { 
+        UnitPrice = 19m,
+        Category = null,
+    });
+</pre>
+_Typed syntax_
+<pre>
+var products = client
+    .For("Products")
+    .InsertEntry(new
+    { 
+        ProductName = "Test2",
+        UnitPrice = 18m,
+        CategoryID = 1,
+    });
+client
+    .For("Products")
+    .Key(product)
+    .UpdateEntry(new 
+    { 
+        UnitPrice = 19m,
+        Category = null,
+    });
+</pre>
+_Typed syntax_
 <pre>
 var products = client
     .For("Products")
