@@ -221,7 +221,7 @@ _Untyped syntax_
 <pre>
 var superior = client
     .For("Employees")
-    .Filter("Employees(1)/Superior")
+    .Filter("EmployeeID+eq+1")
     .NavigateTo("Superior")
     .FindEntry();
 Assert.Equal(2, superior.EmployeeID);
