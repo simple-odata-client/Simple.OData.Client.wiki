@@ -109,7 +109,6 @@ Assert.Equal(1, count);
 </pre>
 _Dynamic syntax_
 <pre>
-var x = ODataDynamic.Expression;
 Promise&lt;int&gt; count;
 var x = ODataFilter.Expression;
 var products = _client
