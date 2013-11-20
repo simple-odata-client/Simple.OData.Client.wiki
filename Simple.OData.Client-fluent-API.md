@@ -1,32 +1,21 @@
-**Simple.OData.Client** has two APIs that can be used to retrieve and modify OData resources: basic and fluent. Each of APIs provides full set of OData protocol operations, so choice of the API depends on client application design and personal developer's preferences. Fluent API consists of methods that can be chained to form parts of OData HTTP request. These methods are defined on an interface **ICommand** that is accessed from an **ODataClient** instance by calling **For**(&lt;collectionName&gt;). Each fluent method has return value of **IClientWithCommand** which is derived from **ICommand** and therefore can be used for further method chaining.
+**Simple.OData.Client** has two APIs that can be used to retrieve and modify OData resources: basic and fluent. Each of APIs provides full set of OData protocol operations, so choice of the API depends on client application design and personal developer's preferences. Fluent API consists of methods that can be chained to form parts of OData HTTP request. These methods are defined on a generic interface **IFluentClient&lt;T&gt;** that is accessed from an **ODataClient** instance by calling **For**(_collectionName_) or **For**&lt;_CollectionType_&gt;(). Each fluent method except for those sending OData command to server has return value of **IFluentClient** that can be used for further method chaining.
 
-Here is a definition of **ICommand** interface:
+Here is a list of fluent commands defined in **IFluentClient** interface:
 
-<pre>public interface ICommand
-{
-    IClientWithCommand For(string collectionName);
-    IClientWithCommand As(string derivedCollectionName);
-    IClientWithCommand Key(params object[] entryKey);
-    IClientWithCommand Key(IEnumerable&lt;object&gt; entryKey);
-    IClientWithCommand Key(IDictionary&lt;string, object&gt; entryKey);
-    IClientWithCommand Filter(string filter);
-    IClientWithCommand Filter(FilterExpression expression);
-    IClientWithCommand Skip(int count);
-    IClientWithCommand Top(int count);
-    IClientWithCommand Expand(IEnumerable&lt;string&gt; associations);
-    IClientWithCommand Expand(params string[] associations);
-    IClientWithCommand Select(IEnumerable&lt;string&gt; columns);
-    IClientWithCommand Select(params string[] columns);
-    IClientWithCommand OrderBy(IEnumerable&lt;KeyValuePair&lt;string, bool&gt;&gt; columns);
-    IClientWithCommand OrderBy(params string[] columns);
-    IClientWithCommand OrderByDescending(params string[] columns);
-    IClientWithCommand Count();
-    IClientWithCommand NavigateTo(string linkName);
-    IClientWithCommand Set(object value);
-    IClientWithCommand Set(IDictionary&lt;string, object&gt; value);
-    IClientWithCommand Function(string functionName);
-    IClientWithCommand Parameters(IDictionary&lt;string, object&gt; parameters);
-}</pre>
+**As** - casts **IFluentClient&lt;T1&gt;** to **IFluentClient&lt;T2&gt;**, used when navigating between related entities  
+**Key** - used for lookup by unique resource key  
+**Filter** - sets the query condition 
+**Skip** - sets the number of entries to skip
+**Top** - sets the number of entries to retrieve  
+**Expand** - used to expand related entities  
+**Select** - specifies which resource properties to retrieve  
+**OrderBy** - sets the entry retrieval order  
+**ThenBy** - appends to retrieval order  
+**OrderByDescending** - sets the descending entry retrieval order  
+**ThenByDescending** - appends to descending retrieval order  
+**Count** - requests the number of entries that satisfy the request condition  
+**NavigateTo** - navigates to a related entity  
+**Set** - assigns a new entity value  
 
 Refer to pages describing data retrieval and modification for examples of using **Simple.OData.Client** fluent API.
 ***
