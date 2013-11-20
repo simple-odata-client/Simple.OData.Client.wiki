@@ -66,7 +66,7 @@ _Untyped syntax_
 var x = ODataFilter.Expression;
 var orders = client
     .For("Employees")
-    .Filter("Employee/FirstName+eq+%27Andrew%27 and Employee/LastName+eq+%27Fuller%27")
+    .Filter("FirstName+eq+%27Andrew%27 and LastName+eq+%27Fuller%27")
     .NavigateTo("Orders")
     .FindEntries();
 Assert.NotEmpty(orders);
