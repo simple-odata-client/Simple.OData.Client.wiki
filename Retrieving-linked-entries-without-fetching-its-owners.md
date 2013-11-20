@@ -5,7 +5,7 @@ _Untyped syntax_
 <pre>
 var products = client
     .For("Categories")
-    .Filter("Category%2fCategoryName+eq+%27Beverages%27")
+    .Filter("CategoryName+eq+%27Beverages%27")
     .NavigateTo("Products")
     .FindEntries();
 Assert.NotEmpty(products);
