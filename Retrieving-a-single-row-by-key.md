@@ -19,6 +19,7 @@ Assert.Equal("Chai", product.ProductName);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 var product = client
     .For(x.Products)
     .Key(1)
@@ -46,6 +47,7 @@ Assert.Equal("ALFKI", customer.CustomerID);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 var customer = client
     .For(x.Customers)
     .Key("ALFKI")
@@ -73,6 +75,7 @@ Assert.Equal(10248, orderDetails.OrderID);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 var orderDetails = client
     .For(x.OrderDetails)
     .Key(10248, 11)
