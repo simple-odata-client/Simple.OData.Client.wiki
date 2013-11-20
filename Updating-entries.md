@@ -3,6 +3,7 @@ OData supports updates only by resource key, so in case the entry is identified 
 OData adapter tries to optimize request payload and wherever possible sends MERGE command with only the changed data instead of PUT with the whole entry content.
 ***
 ### Update a product by key
+_Untyped syntax_
 <pre>
 client
     .For("Products")
@@ -10,8 +11,29 @@ client
     .Set(new
     { 
         UnitPrice = 123m,
-    }
+    })
     .UpdateEntry();
+</pre>
+_Typed syntax_
+<pre>
+client
+    .For&lt;Products&gt;()
+    .Key(1)
+    .Set(new
+    { 
+        UnitPrice = 123m,
+    })
+    .UpdateEntry();
+</pre>
+_Dynamic syntax_
+<pre>
+var x = ODataFilter.Expression;
+client
+    .For(x.Products)
+    .Key(1)
+    .Set(
+        x.UnitPrice = 123m
+    ).UpdateEntry();
 </pre>
 Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**  
 Request URI: **MERGE Products(1)**  
@@ -33,15 +55,37 @@ Request content:
 </pre>
 ***
 ### Update multiple products
+_Untyped syntax_
 <pre>
-var x = ODataFilter.Expression;
 client
     .For("Products")
-    .Filter(x.ProductName.Length() == 4)
+    .Filter("length(ProductName)+eq+4")
     .Set(new
     { 
         UnitPrice = 123m,
-    }
+    })
+    .UpdateEntry();
+</pre>
+_Untyped syntax_
+<pre>
+client
+    .For&lt;Products&gt;()
+    .Filter(x =&gt; x.ProductName.Length() == 4)
+    .Set(new
+    { 
+        UnitPrice = 123m,
+    })
+    .UpdateEntry();
+</pre>
+_Dynamic syntax_
+<pre>
+var x = ODataFilter.Expression;
+client
+    .For(x.Products)
+    .Filter(x.ProductName.Length() == 4)
+    .Set(
+        x.UnitPrice = 123m,
+    )
     .UpdateEntry();
 </pre>
 Request URI: **N/A** (separate PUT/MERGE request for each entry matching search criteria)  
