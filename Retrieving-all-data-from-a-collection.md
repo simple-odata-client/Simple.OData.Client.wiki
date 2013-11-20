@@ -1,9 +1,21 @@
 ### Retrieve all products
 <pre>
+// Untyped syntax
 var products = _client
     .For("Products")
     .FindEntries();
 Assert.NotEmpty(products);
+
+// Typed syntax
+var products = _client
+    .For&lt;Products&gt;()
+    .FindEntries();
+
+// Dynamic syntax
+var x = ODataDynamic.Expression;
+var products = _client
+    .For(x =&gt; x.Products)
+    .FindEntries();
 </pre>
 Request URI: **GET Products**
 ***
