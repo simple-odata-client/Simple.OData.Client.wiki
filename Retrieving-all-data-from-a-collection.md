@@ -72,8 +72,8 @@ Assert.True(count > 1);
 </pre>
 _Dynamic syntax_
 <pre>
-var x = ODataDynamic.Expression;
 Promise&lt;int&gt; count;
+var x = ODataDynamic.Expression;
 var products = _client
     .For(x =&gt; x.Products)
     .FindEntries(true, out count);
