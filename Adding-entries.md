@@ -31,7 +31,7 @@ var product = client
     .Set(
         x.ProductName = "Test1", 
         x.UnitPrice = 18m
-    })
+    )
     .InsertEntry();
 Assert.Equal("Test1", product.ProductName);
 </pre>
