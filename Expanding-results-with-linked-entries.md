@@ -55,6 +55,7 @@ Assert.True(categories.First().Products.Count() &gt; 0);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 IEnumerable&lt;dynamic&gt; categories = client
     .For(x.Categories)
     .Expand(x.Products)
@@ -85,6 +86,7 @@ Assert.Equal("Beverages", products.First().Category.CategoryName);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 IEnumerable&lt;dynamic&gt; products = client
     .For(x.Products)
     .Expand(x.Category)
@@ -117,6 +119,7 @@ Assert.True(customer.Orders.Count() &gt; 0);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 var customer = client
     .For(x.Customers)
     .Get("ALFKI")
@@ -150,6 +153,7 @@ Assert.True(employees.First().Subordinates.Count() &gt; 0);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 IEnumerable&lt;dynamic&gt; employees = client
     .For(x.Employees)
     .Expand(x.Subordinates)
