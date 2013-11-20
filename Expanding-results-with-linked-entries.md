@@ -5,7 +5,7 @@ _Untyped syntax_
 <pre>
 var category = client
     .For("Categories")
-    .Filter(x.CategoryName == "Beverages")
+    .Filter("CategoryName+eq+%27Beverages%27")
     .Expand("Products")
     .FindEntry();
 Assert.Equal("Beverages", category["CategoryName"]);
@@ -169,7 +169,7 @@ _Untyped syntax_
 <pre>
 var employee = client
     .For("Employees")
-    .Filter(x.FirstName == "Nancy" && x.LastName == "Davolio")
+    .Filter("(FirstName+eq+%27Nancy%27+and+LastName+eq+%27Davolio%27)")
     .Expand("Superior")
     .FindEntries();
 Assert.NotNull(employee);
