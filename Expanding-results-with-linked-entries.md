@@ -79,7 +79,7 @@ _Typed syntax_
 <pre>
 var products = client
     .For&lt;Products&gt;()
-    .Expand&lt;Category&gt;()
+    .Expand(x =&gt; x.Category)
     .FindEntries();
 Assert.True(products.Count() &gt; 0);
 Assert.Equal("Beverages", products.First().Category.CategoryName);
@@ -112,7 +112,7 @@ _Typed syntax_
 var customer = client
     .For&lt;Customers&gt;()
     .Get("ALFKI")
-    .For&lt;Orders&gt;()
+    .Expand&lt;Orders&gt;()
     .FindEntry();
 Assert.Equal("ALFKI", customer.CustomerID);
 Assert.True(customer.Orders.Count() &gt; 0);
@@ -145,7 +145,7 @@ _Typed syntax_
 <pre>
 var employees = client
     .For&lt;Employees&gt;()
-    .Expand&lt;Subordinates&gt;()
+    .Expand(x =&gt; x.Subordinates)
     .FindEntries();
 Assert.True(employees.Count() > 0);
 Assert.True(employees.First().Subordinates.Count() == 0);
@@ -180,7 +180,7 @@ _Typed syntax_
 var employee = client
     .For&lt;Employees&gt;()
     .Filter(x =&gt; x.FirstName == "Nancy" && x.LastName == "Davolio")
-    .Expand&lt;Superior&gt;()
+    .Expand(x =&gt; x.Superior)
     .FindEntries();
 Assert.NotNull(employee);
 Assert.NotNull(employee.Superior);
