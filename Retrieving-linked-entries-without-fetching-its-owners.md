@@ -5,7 +5,7 @@ _Untyped syntax_
 <pre>
 var products = client
     .For("Categories")
-    .Filter(x.CategoryName == "Beverages")
+    .Filter("Category%2fCategoryName+eq+%27Beverages%27")
     .NavigateTo("Products")
     .FindEntries();
 Assert.NotEmpty(products);
@@ -15,7 +15,7 @@ _Typed syntax_
 var products = client
     .For&lt;Categories&gt;()
     .Filter(x =&gt; x.CategoryName == "Beverages")
-    .NavigateTo("Products")
+    .NavigateTo&lt;Products&gt;()
     .FindEntries();
 Assert.NotEmpty(products);
 </pre>
@@ -25,19 +25,19 @@ var x = ODataFilter.Expression;
 var products = client
     .For("Categories")
     .Filter(x.CategoryName == "Beverages")
-    .NavigateTo("Products")
+    .NavigateTo(x.Products)
     .FindEntries();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=Category%2fCategoryName+eq+%27Beverages%27**
 ***
-### Find all employees for a superior with ghe given name
+### Find all employees for a superior with the given name
 _Untyped syntax_
 <pre>
 var x = ODataFilter.Expression;
 var employees = client
     .For("Employees")
-    .Filter(x.Superior.FirstName == "Andrew" && x.Superior.LastName == "Fuller")
+    .Filter("Superior/FirstName+eq+%27Nancy%27 and Superior/LastName+eq+%27Davolio%27")
     .FindEntries();
 Assert.NotEmpty(employees);
 </pre>
@@ -66,7 +66,7 @@ _Untyped syntax_
 var x = ODataFilter.Expression;
 var orders = client
     .For("Employees")
-    .Filter(x.FirstName == "Andrew" && x.LastName == "Fuller")
+    .Filter("Employee/FirstName+eq+%27Andrew%27 and Employee/LastName+eq+%27Fuller%27")
     .NavigateTo("Orders")
     .FindEntries();
 Assert.NotEmpty(orders);
@@ -221,7 +221,7 @@ _Untyped syntax_
 <pre>
 var superior = client
     .For("Employees")
-    .Filter(x.EmployeeID == 1)
+    .Filter("Employees(1)/Superior")
     .NavigateTo("Superior")
     .FindEntry();
 Assert.Equal(2, superior.EmployeeID);
