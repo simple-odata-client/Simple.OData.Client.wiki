@@ -7,7 +7,9 @@ var category = client
     { 
         CategoryName = "Test3"
     });
-var product = client.InsertEntry("Products", new
+var product = client
+    .For("Products")
+    .Set(new
     { 
         ProductName = "Test4", 
         UnitPrice =18m,
@@ -30,7 +32,7 @@ var product = client
     .Set(new
     { 
         ProductName = "Test4", 
-        UnitPrice =18m,
+        UnitPrice = 18m,
         CategoryID = category.CategoryID,
     })
     .InsertEntry();
@@ -106,13 +108,15 @@ var category = client
     { 
         CategoryName = "Test5"
     });
-var product = client.InsertEntry("Products", new
+var product = client
+    .For&lt;Products&gt;()
+    .Set(new
     { 
         ProductName = "Test6", 
         UnitPrice = 18m,
         Category = category,
     });
-Assert.Equal("Test6", product["ProductName"]);
+Assert.Equal("Test6", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
 _Dynamic syntax_
