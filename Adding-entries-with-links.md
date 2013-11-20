@@ -41,6 +41,7 @@ Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 var category = client
     .For(x.Categories)
     .Set(
@@ -121,6 +122,7 @@ Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 var category = client
     .For(x.Categories)
     .Set(
