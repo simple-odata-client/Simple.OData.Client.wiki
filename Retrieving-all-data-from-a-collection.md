@@ -72,6 +72,7 @@ Assert.True(count > 1);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 Promise&lt;int&gt; count;
 var products = _client
     .For(x =&gt; x.Products)
