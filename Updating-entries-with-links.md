@@ -57,6 +57,7 @@ client
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 var category = client
     .For(x.Categories)
     .Set(
@@ -100,62 +101,67 @@ Request content:
 ***
 ### Update a product and unlink a category  
 At the present time OData protocol does not support updating entry properties and clearing it's links in a single HTTP request (it is however possible to set links within a single HTTP request as shown in the first example). But Simple.OData.Client detects this condition and issues two separate requests (POST followed by DELETE).
-_Typed syntax_
+_Untyped syntax_
 <pre>
 var products = client
     .For("Products")
-    .InsertEntry(new
+    .Set(new
     { 
         ProductName = "Test2",
         UnitPrice = 18m,
         CategoryID = 1,
-    });
+    })
+    .InsertEntry();
 client
     .For("Products")
     .Key(product)
-    .UpdateEntry(new 
+    .Set(new 
     { 
         UnitPrice = 19m,
         Category = null,
-    });
+    })
+    .UpdateEntry();
 </pre>
 _Typed syntax_
 <pre>
 var products = client
-    .For("Products")
-    .InsertEntry(new
+    .For&lt;Products&gt;()
+    .Set(new
     { 
         ProductName = "Test2",
         UnitPrice = 18m,
         CategoryID = 1,
-    });
+    })
+    .InsertEntry();
 client
-    .For("Products")
+    .For&lt;Products&gt;()
     .Key(product)
-    .UpdateEntry(new 
+    .Set(new 
     { 
         UnitPrice = 19m,
         Category = null,
-    });
+    })
+    .UpdateEntry();
 </pre>
-_Typed syntax_
+_Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 var products = client
-    .For("Products")
-    .InsertEntry(new
-    { 
-        ProductName = "Test2",
-        UnitPrice = 18m,
-        CategoryID = 1,
-    });
+    .For(x.Products)
+    .Set(
+        x.ProductName = "Test2",
+        x.UnitPrice = 18m,
+        x.CategoryID = 1,
+    )
+    .InsertEntry();
 client
-    .For("Products")
+    .For(x.Products)
     .Key(product)
-    .UpdateEntry(new 
-    { 
-        UnitPrice = 19m,
-        Category = null,
-    });
+    .Set(
+        x.UnitPrice = 19m,
+        x.Category = null,
+    )
+    .UpdateEntry();
 </pre>
 Request URI: **MERGE Products(78)**  
 Request content:  
