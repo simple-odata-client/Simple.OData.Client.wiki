@@ -33,7 +33,8 @@ client
     .Key(1)
     .Set(
         x.UnitPrice = 123m
-    ).UpdateEntry();
+    )
+    .UpdateEntry();
 </pre>
 Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**  
 Request URI: **MERGE Products(1)**  
