@@ -80,6 +80,7 @@ Assert.True((int)product["ProductID"] &gt; 0);
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataDynamic.Expression;
 var product = client
     .For(x.Products)
     .Set(
