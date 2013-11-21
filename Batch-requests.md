@@ -1,11 +1,40 @@
 To optimize network communication OData protocol supports sending multiple updates in batches. This is not the same as wrapping updates in transactions (the underlying OData service provider may not even support transactions, and OData client would be completely unaware of this fact), however it's a very efficient method of sending multiple update requests in a single HTTP POST request. **Simple.OData.Client** has a special class **ODataBatch** to wrap multiple operations in a batch.
 ***
 ### Insert a single entry in a batch and complete the batch  
+_Untyped syntax_
 <pre>
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client.InsertEntry("Products", new  { ProductName = "Test1", UnitPrice = 21m }, false);
+    client
+        .For("Products")
+        .Set(new  { ProductName = "Test1", UnitPrice = 21m })
+        .InsertEntry(false);
+    batch.Complete();
+}
+</pre>
+_Typed syntax_
+<pre>
+using (var batch = new ODataBatch(serviceUri))
+{
+    var client = new ODataClient(batch);
+    client
+        .For&lt;Products&gt;()
+        .Set(new  { ProductName = "Test1", UnitPrice = 21m })
+        .InsertEntry(false);
+    batch.Complete();
+}
+</pre>
+_Dynamic syntax_
+<pre>
+var x = ODataFilter.Expression;
+using (var batch = new ODataBatch(serviceUri))
+{
+    var client = new ODataClient(batch);
+    client
+        .For(x.Products)
+        .Set(x.ProductName = "Test1", x.UnitPrice = 21m)
+        .InsertEntry(false);
     batch.Complete();
 }
 </pre>
@@ -43,23 +72,91 @@ Content-Length: 496
 </pre>
 ***
 ### Insert a single entry in a batch and cancel the batch  
+_Untyped syntax_
 <pre>
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client.InsertEntry("Products", new  { ProductName = "Test1", UnitPrice = 21m }, false);
+    client
+        .For("Products)
+        .Set(new  { ProductName = "Test1", UnitPrice = 21m })
+        .InsertEntry(false);
+    batch.Cancel();
+}
+</pre>
+_Typed syntax_
+<pre>
+using (var batch = new ODataBatch(serviceUri))
+{
+    var client = new ODataClient(batch);
+    client
+        .For&lt;Products&gt;()
+        .Set(new  { ProductName = "Test1", UnitPrice = 21m })
+        .InsertEntry(false);
+    batch.Cancel();
+}
+</pre>
+_Dynamic syntax_
+<pre>
+using (var batch = new ODataBatch(serviceUri))
+{
+    var client = new ODataClient(batch);
+    client
+        .For(x.Products)
+        .Set(new  { ProductName = "Test1", UnitPrice = 21m })
+        .InsertEntry(false);
     batch.Cancel();
 }
 </pre>
 No HTTP request is sent  
 ***
 ### Insert multiple entries in a batch  
+_Untyped syntax_
 <pre>
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client.InsertEntry("Products", new  { ProductName = "Test3", UnitPrice = 21m }, false);
-    client.InsertEntry("Products", new  { ProductName = "Test4", UnitPrice = 22m }, false);
+    client
+        .For("Products)
+        .Set(new { ProductName = "Test3", UnitPrice = 21m })
+        .InsertEntry(false);
+    client
+        .For("Products")
+        .Set(new { ProductName = "Test4", UnitPrice = 22m })
+        .InsertEntry(false);
+    batch.Complete();
+}
+</pre>
+_Typed syntax_
+<pre>
+using (var batch = new ODataBatch(serviceUri))
+{
+    var client = new ODataClient(batch);
+    client
+        .For&lt;Products&gt;
+        .Set(new { ProductName = "Test3", UnitPrice = 21m })
+        .InsertEntry(false);
+    client
+        .For&lt;Products&gt;
+        .Set(new { ProductName = "Test4", UnitPrice = 22m })
+        .InsertEntry(false);
+    batch.Complete();
+}
+</pre>
+_Dynamic syntax_
+<pre>
+var x = ODataDynamic.Expression;
+using (var batch = new ODataBatch(serviceUri))
+{
+    var client = new ODataClient(batch);
+    client
+        .For(x.Products)
+        .Set(x.ProductName = "Test3", x.UnitPrice = 21m)
+        .InsertEntry(false);
+    client
+        .For(x.Products)
+        .Set(x.ProductName = "Test4", x.UnitPrice = 22m)
+        .InsertEntry(false);
     batch.Complete();
 }
 </pre>
@@ -120,12 +217,52 @@ Content-Length: 496
 </pre>
 ***
 ### Insert multiple entries and create a link between them in single a batch  
+_Untyped syntax_
 <pre>
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    category = client.InsertEntry("Categories", new  { CategoryName = "Test15" });
-    client.InsertEntry("Products", new  { ProductName = "Test16", UnitPrice = 18m, Category = category });
+    category = client
+        .For("Categories")
+        .Set(new { CategoryName = "Test15" })
+        .InsertEntry();
+    client
+        .For("Products")
+        .Set(new { ProductName = "Test16", UnitPrice = 18m, Category = category })
+        .InsertEntry();
+    batch.Complete();
+}
+</pre>
+_Typed syntax_
+<pre>
+using (var batch = new ODataBatch(serviceUri))
+{
+    var client = new ODataClient(batch);
+    category = client
+        .For&lt;Categories&gt;()
+        .Set(new { CategoryName = "Test15" })
+        .InsertEntry();
+    client
+        .For&lt;Products&gt;()
+        .Set(new { ProductName = "Test16", UnitPrice = 18m, Category = category })
+        .InsertEntry();
+    batch.Complete();
+}
+</pre>
+_Dynamic syntax_
+<pre>
+var x = ODataDynamic.Expression;
+using (var batch = new ODataBatch(serviceUri))
+{
+    var client = new ODataClient(batch);
+    category = client
+        .For(x.Categories)
+        .Set(x.CategoryName = "Test15")
+        .InsertEntry();
+    client
+        .For(x.Products)
+        .Set(x.ProductName = "Test16", x.UnitPrice = 18m, x.Category = category)
+        .InsertEntry();
     batch.Complete();
 }
 </pre>
