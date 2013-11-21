@@ -37,7 +37,7 @@ _Typed syntax_
 <pre>
 client
     .For&lt;Products&gt;()
-    .Filter(x.ProductName.Length() == 4)
+    .Filter(x =&gt; x.ProductName.Length() == 4)
     .DeleteEntries();
 </pre>
 _Dynamic syntax_
