@@ -30,7 +30,7 @@ _Untyped syntax_
 <pre>
 client
     .For("Products")
-    .Filter(x.ProductName.Length() == 4)
+    .Filter("length(ProductName)+eq+4")
     .DeleteEntries();
 </pre>
 _Typed syntax_
