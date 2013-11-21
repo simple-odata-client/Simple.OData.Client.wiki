@@ -33,6 +33,7 @@ client
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataFilter.Expression;
 var category = client
     .For(x.Categories)
     .Set(x.CategoryName = "Test1")
@@ -88,6 +89,7 @@ client
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataFilter.Expression;
 var category = client
     .For(x.Categories)
     .Set(x.CategoryName = "Test1")
@@ -143,6 +145,7 @@ client
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataFilter.Expression;
 var category = client
     .For(x.Categories)
     .Set(x.CategoryName = "Test6")
@@ -202,6 +205,7 @@ client
 </pre>
 _Dynamic syntax_
 <pre>
+var x = ODataFilter.Expression;
 var category = client
     .For(x.Categories)
     .Set(x.CategoryName = "Test3")
