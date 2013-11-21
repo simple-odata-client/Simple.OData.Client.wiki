@@ -3,18 +3,12 @@ _Untyped syntax_
 <pre>
 var category = client
     .For("Categories")
-    .InsertEntry(new
-    { 
-        CategoryName = "Test3"
-    });
+    .Set(new { CategoryName = "Test3" })
+    .InsertEntry();
 var product = client
     .For("Products")
-    .Set(new
-    { 
-        ProductName = "Test4", 
-        UnitPrice =18m,
-        CategoryID = category["CategoryID],
-    });
+    .Set(new { ProductName = "Test4", UnitPrice =18m, CategoryID = category["CategoryID] })
+    .InsertEntry();
 Assert.Equal("Test4", product["ProductName"]);
 Assert.Equal(category["CategoryID"], product["CategoryID"]);
 </pre>
@@ -22,19 +16,11 @@ _Typed syntax_
 <pre>
 var category = client
     .For&lt;Categories&gt;()
-    .Set(new
-    { 
-        CategoryName = "Test3"
-    })
+    .Set(new { CategoryName = "Test3" })
     .InsertEntry();
 var product = client
     .For&lt;Products&gt;()
-    .Set(new
-    { 
-        ProductName = "Test4", 
-        UnitPrice = 18m,
-        CategoryID = category.CategoryID,
-    })
+    .Set(new { ProductName = "Test4", UnitPrice = 18m, CategoryID = category.CategoryID })
     .InsertEntry();
 Assert.Equal("Test4", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
@@ -44,17 +30,12 @@ _Dynamic syntax_
 var x = ODataDynamic.Expression;
 var category = client
     .For(x.Categories)
-    .Set(
-        x.CategoryName = "Test3"
-    )
+    .Set(x.CategoryName = "Test3")
     .InsertEntry();
 var product = client
     .For(x.Products)
-    .Set(
-        x.ProductName = "Test4", 
-        x.UnitPrice =18m,
-        x.CategoryID = category.CategoryID,
-    );
+    .Set(x.ProductName = "Test4", x.UnitPrice =18m, x.CategoryID = category.CategoryID)
+    .InsertEntry();
 Assert.Equal("Test4", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
@@ -84,19 +65,11 @@ _Untyped syntax_
 <pre>
 var category = client
     .For("Categories")
-    .Set(new 
-    { 
-        CategoryName = "Test5"
-    })
+    .Set(new { CategoryName = "Test5" })
     .InsertEntry();
 var product = client
     .For("Products")
-    .Set(new
-    { 
-        ProductName = "Test6", 
-        UnitPrice = 18m,
-        Category = category,
-    })
+    .Set(new { ProductName = "Test6", UnitPrice = 18m, Category = category })
     .InsertEntry();
 Assert.Equal("Test6", product["ProductName"]);
 Assert.Equal(category.CategoryID, product.CategoryID);
@@ -105,18 +78,12 @@ _Typed syntax_
 <pre>
 var category = client
     .For&lt;Categories&gt;()
-    .InsertEntry(new 
-    { 
-        CategoryName = "Test5"
-    });
+    .Set(new { CategoryName = "Test5" })
+    .InsertEntry();
 var product = client
     .For&lt;Products&gt;()
-    .Set(new
-    { 
-        ProductName = "Test6", 
-        UnitPrice = 18m,
-        Category = category,
-    });
+    .Set(new { ProductName = "Test6", UnitPrice = 18m, Category = category })
+    .InsertEntry();
 Assert.Equal("Test6", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
@@ -125,17 +92,12 @@ _Dynamic syntax_
 var x = ODataDynamic.Expression;
 var category = client
     .For(x.Categories)
-    .Set(
-        x.CategoryName = "Test5"
-    )
+    .Set(x.CategoryName = "Test5")
     .InsertEntry();
 var product = client
     .For(x.Products)
-    .Set(
-        x.ProductName = "Test6", 
-        x.UnitPrice = 18m,
-        x.Category = category,
-    );
+    .Set(x.ProductName = "Test6", x.UnitPrice = 18m, x.Category = category)
+    .InsertEntry();
 Assert.Equal("Test6", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
