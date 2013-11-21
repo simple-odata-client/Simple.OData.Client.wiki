@@ -3,56 +3,32 @@ _Untyped syntax_
 <pre>
 var category = client
     .For("Categories")
-    .Set(new 
-    { 
-        CategoryName = "Test1",
-    })
+    .Set(new { CategoryName = "Test1" })
     .InsertEntry();
 var products = client
     .For("Products")
-    .Set(new 
-    { 
-        ProductName = "Test2",
-        UnitPrice = 18m,
-        CategoryID = 1,
-    })
+    .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
     .InsertEntry();
 client
     .For("Products")
     .Key(product)
-    .Set(new 
-    { 
-        UnitPrice = 19m,
-        Category = category,
-    })
+    .Set(new { UnitPrice = 19m, Category = category })
     .UpdateEntry();
 </pre>
 _Typed syntax_
 <pre>
 var category = client
     .For&lt;Categories&gt;()
-    .Set(new 
-    { 
-        CategoryName = "Test1",
-    })
+    .Set(new { CategoryName = "Test1" })
     .InsertEntry();
 var products = client
     .For&lt;Products&gt;()
-    .Set(new 
-    { 
-        ProductName = "Test2",
-        UnitPrice = 18m,
-        CategoryID = 1,
-    })
+    .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
     .InsertEntry();
 client
     .For&lt;Products&gt;()
     .Key(product)
-    .Set(new 
-    { 
-        UnitPrice = 19m,
-        Category = category,
-    })
+    .Set(new { UnitPrice = 19m, Category = category })
     .UpdateEntry();
 </pre>
 _Dynamic syntax_
@@ -60,25 +36,17 @@ _Dynamic syntax_
 var x = ODataDynamic.Expression;
 var category = client
     .For(x.Categories)
-    .Set(
-        x.CategoryName = "Test1",
-    )
+    .Set(x.CategoryName = "Test1")
     .InsertEntry();
 var products = client
     .For(x.Products)
-    .Set(
-        x.ProductName = "Test2",
-        x.UnitPrice = 18m,
-        x.CategoryID = 1
-    )
+    .Set(x.ProductName = "Test2", x.UnitPrice = 18m, x.CategoryID = 1)
     .InsertEntry();
 client
     .For(x.Products)
     .Key(product)
-    .Set(
-        x.UnitPrice = 19m,
-        x.Category = category,
-    );
+    .Set(x.UnitPrice = 19m, x.Category = category)
+    .UpdateEntry();
 </pre>
 Request URI: **MERGE Products(78)**  
 Request content:  
@@ -105,42 +73,24 @@ _Untyped syntax_
 <pre>
 var products = client
     .For("Products")
-    .Set(new
-    { 
-        ProductName = "Test2",
-        UnitPrice = 18m,
-        CategoryID = 1,
-    })
+    .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
     .InsertEntry();
 client
     .For("Products")
     .Key(product)
-    .Set(new 
-    { 
-        UnitPrice = 19m,
-        Category = null,
-    })
+    .Set(new { UnitPrice = 19m, Category = null })
     .UpdateEntry();
 </pre>
 _Typed syntax_
 <pre>
 var products = client
     .For&lt;Products&gt;()
-    .Set(new
-    { 
-        ProductName = "Test2",
-        UnitPrice = 18m,
-        CategoryID = 1,
-    })
+    .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
     .InsertEntry();
 client
     .For&lt;Products&gt;()
     .Key(product)
-    .Set(new 
-    { 
-        UnitPrice = 19m,
-        Category = null,
-    })
+    .Set(new { UnitPrice = 19m, Category = null })
     .UpdateEntry();
 </pre>
 _Dynamic syntax_
@@ -148,19 +98,12 @@ _Dynamic syntax_
 var x = ODataDynamic.Expression;
 var products = client
     .For(x.Products)
-    .Set(
-        x.ProductName = "Test2",
-        x.UnitPrice = 18m,
-        x.CategoryID = 1,
-    )
+    .Set(x.ProductName = "Test2", x.UnitPrice = 18m, x.CategoryID = 1)
     .InsertEntry();
 client
     .For(x.Products)
     .Key(product)
-    .Set(
-        x.UnitPrice = 19m,
-        x.Category = null,
-    )
+    .Set(x.UnitPrice = 19m, x.Category = null)
     .UpdateEntry();
 </pre>
 Request URI: **MERGE Products(78)**  
