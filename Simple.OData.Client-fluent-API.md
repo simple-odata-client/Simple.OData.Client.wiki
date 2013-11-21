@@ -15,7 +15,7 @@ Here is a list of fluent commands defined in **IFluentClient** interface:
 **ThenByDescending** - appends to descending retrieval order  
 **Count** - requests the number of entries that satisfy the request condition  
 **NavigateTo** - navigates to a related entity  
-**Set** - assigns a new entity value  
+**Set** - assigns a value to en entry, used in inserts and updates  
 
 Refer to pages describing data retrieval and modification for examples of using **Simple.OData.Client** fluent API.
 ***
