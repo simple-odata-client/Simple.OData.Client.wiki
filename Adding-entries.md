@@ -3,11 +3,7 @@ _Untyped syntax_
 <pre>
 var product = client
     .For("Products")
-    .Set(new 
-    { 
-        ProductName = "Test1", 
-        UnitPrice = 18m,
-    })
+    .Set(new { ProductName = "Test1", UnitPrice = 18m })
     .InsertEntry());
 Assert.Equal("Test1", product["ProductName"]);
 </pre>
@@ -15,11 +11,7 @@ _Typed syntax_
 <pre>
 var product = client
     .For&lt;Products&gt;()
-    .Set(new 
-    { 
-        ProductName = "Test1", 
-        UnitPrice = 18m,
-    })
+    .Set(new { ProductName = "Test1", UnitPrice = 18m })
     .InsertEntry());
 Assert.Equal("Test1", product.ProductName);
 </pre>
@@ -28,10 +20,7 @@ _Dynamic syntax_
 var x = ODataDynamic.Expression;
 var product = client
     .For(x.Products)
-    .Set(
-        x.ProductName = "Test1", 
-        x.UnitPrice = 18m
-    )
+    .Set(x.ProductName = "Test1", x.UnitPrice = 18m)
     .InsertEntry();
 Assert.Equal("Test1", product.ProductName);
 </pre>
