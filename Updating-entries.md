@@ -8,10 +8,7 @@ _Untyped syntax_
 client
     .For("Products")
     .Key(1)
-    .Set(new
-    { 
-        UnitPrice = 123m,
-    })
+    .Set(new { UnitPrice = 123m })
     .UpdateEntry();
 </pre>
 _Typed syntax_
@@ -19,10 +16,7 @@ _Typed syntax_
 client
     .For&lt;Products&gt;()
     .Key(1)
-    .Set(new
-    { 
-        UnitPrice = 123m,
-    })
+    .Set(new { UnitPrice = 123m })
     .UpdateEntry();
 </pre>
 _Dynamic syntax_
@@ -31,9 +25,7 @@ var x = ODataFilter.Expression;
 client
     .For(x.Products)
     .Key(1)
-    .Set(
-        x.UnitPrice = 123m
-    )
+    .Set(x.UnitPrice = 123m)
     .UpdateEntry();
 </pre>
 Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**  
@@ -61,10 +53,7 @@ _Untyped syntax_
 client
     .For("Products")
     .Filter("length(ProductName)+eq+4")
-    .Set(new
-    { 
-        UnitPrice = 123m,
-    })
+    .Set(new { UnitPrice = 123m })
     .UpdateEntry();
 </pre>
 _Untyped syntax_
@@ -72,10 +61,7 @@ _Untyped syntax_
 client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.Length() == 4)
-    .Set(new
-    { 
-        UnitPrice = 123m,
-    })
+    .Set(new { UnitPrice = 123m })
     .UpdateEntry();
 </pre>
 _Dynamic syntax_
@@ -84,9 +70,7 @@ var x = ODataFilter.Expression;
 client
     .For(x.Products)
     .Filter(x.ProductName.Length() == 4)
-    .Set(
-        x.UnitPrice = 123m,
-    )
+    .Set(x.UnitPrice = 123m)
     .UpdateEntry();
 </pre>
 Request URI: **N/A** (separate PUT/MERGE request for each entry matching search criteria)  
