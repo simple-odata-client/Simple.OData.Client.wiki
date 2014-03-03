@@ -4,8 +4,8 @@ Here is a list of fluent commands defined in **IFluentClient** interface:
 
 **As** - casts **IFluentClient&lt;T1&gt;** to **IFluentClient&lt;T2&gt;**, used when navigating between related entities  
 **Key** - used for lookup by unique resource key  
-**Filter** - sets the query condition 
-**Skip** - sets the number of entries to skip
+**Filter** - sets the query condition  
+**Skip** - sets the number of entries to skip  
 **Top** - sets the number of entries to retrieve  
 **Expand** - used to expand related entities  
 **Select** - specifies which resource properties to retrieve  
