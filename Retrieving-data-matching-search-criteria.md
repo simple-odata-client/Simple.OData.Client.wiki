@@ -1,27 +1,27 @@
-### Find all products with product category 1
+### Find all products with product category equal to 1
 _Untyped syntax_
 <pre>
-var products = _client
+var products = await _client
     .For("Products")
     .Filter("CategoryID+eq+1")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Typed syntax_
 <pre>
-var products = _client
+var products = await _client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.CategoryID == 1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataDynamic.Expression;
-var products = _client
+var products = await _client
     .For(x.Products))
     .Filter(x.CategoryID == 1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=CategoryID+eq+1**
@@ -29,27 +29,27 @@ Request URI: **GET Products?$filter=CategoryID+eq+1**
 ### Find all products with the length of name equal to 4
 _Untyped syntax_
 <pre>
-var products = _client
+var products = await _client
     .For("Products")
     .Filter("length(ProductName)+eq+4")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Typed syntax_
 <pre>
-var products = _client
+var products = await _client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.Length() == 4)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-var products = _client
+var products = await _client
     .For(x.Products)
     .Filter(x.ProductName.Length() == 4)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=length(ProductName)+eq+4**
@@ -58,30 +58,30 @@ Request URI: **GET Products?$filter=length(ProductName)+eq+4**
 _Untyped syntax_
 <pre>
 var x = ODataFilter.Expression;
-var count = _client
+var count = await _client
     .For("Products")
     .Filter("ProductName+eq+%27Chai%27")
     .Count()
-    .FindScalar();
+    .FindScalarAsync();
 Assert.Equal(1, count);
 </pre>
 _Typed syntax_
 <pre>
-var count = _client
+var count = await _client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName == "Chai")
     .Count()
-    .FindScalar();
+    .FindScalarAsync();
 Assert.Equal(1, count);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-var count = _client
+var count = await _client
     .For(x.Products)
     .Filter(x.ProductName == "Chai")
     .Count()
-    .FindScalar();
+    .FindScalarAsync();
 Assert.Equal(1, count);
 </pre>
 Request URI: **GET Products/$count?$filter=ProductName+eq+%27Chai%27**
@@ -90,20 +90,20 @@ Request URI: **GET Products/$count?$filter=ProductName+eq+%27Chai%27**
 _Untyped syntax_
 <pre>
 Promise&lt;int&gt; count;
-var products = _client
+var products = await _client
     .For("Products")
     .Filter("ProductName+eq+%27Chai%27")
-    .FindEntries(true, out count);
+    .FindEntriesAsync(true, out count);
 Assert.NotEmpty(products);
 Assert.Equal(1, count);
 </pre>
 _Typed syntax_
 <pre>
 Promise&lt;int&gt; count;
-var products = _client
+var products = await _client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName == "Chai")
-    .FindEntries(true, out count);
+    .FindEntriesAsync(true, out count);
 Assert.NotEmpty(products);
 Assert.Equal(1, count);
 </pre>
@@ -111,10 +111,10 @@ _Dynamic syntax_
 <pre>
 Promise&lt;int&gt; count;
 var x = ODataFilter.Expression;
-var products = _client
+var products = await _client
     .For(x.Products)
     .Filter(x.ProductName == "Chai")
-    .FindEntries(true, out count);
+    .FindEntriesAsync(true, out count);
 Assert.NotEmpty(products);
 Assert.Equal(1, count);
 </pre>
