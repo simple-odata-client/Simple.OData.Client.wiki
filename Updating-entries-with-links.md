@@ -1,52 +1,52 @@
 ### Update a product and link a category
 _Untyped syntax_
 <pre>
-var category = client
+var category = await client
     .For("Categories")
     .Set(new { CategoryName = "Test1" })
-    .InsertEntry();
-var products = client
+    .InsertEntryAsync();
+var products = await client
     .For("Products")
     .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
-    .InsertEntry();
-client
+    .InsertEntryAsync();
+await client
     .For("Products")
     .Key(product)
     .Set(new { UnitPrice = 19m, Category = category })
-    .UpdateEntry();
+    .UpdateEntryAsync();
 </pre>
 _Typed syntax_
 <pre>
-var category = client
+var category = await client
     .For&lt;Categories&gt;()
     .Set(new { CategoryName = "Test1" })
-    .InsertEntry();
-var products = client
+    .InsertEntryAsync();
+var products = await client
     .For&lt;Products&gt;()
     .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
-    .InsertEntry();
-client
+    .InsertEntryAsync();
+await client
     .For&lt;Products&gt;()
     .Key(product)
     .Set(new { UnitPrice = 19m, Category = category })
-    .UpdateEntry();
+    .UpdateEntryAsync();
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataDynamic.Expression;
-var category = client
+var category = await client
     .For(x.Categories)
     .Set(x.CategoryName = "Test1")
-    .InsertEntry();
-var products = client
+    .InsertEntryAsync();
+var products = await client
     .For(x.Products)
     .Set(x.ProductName = "Test2", x.UnitPrice = 18m, x.CategoryID = 1)
-    .InsertEntry();
-client
+    .InsertEntryAsync();
+await client
     .For(x.Products)
     .Key(product)
     .Set(x.UnitPrice = 19m, x.Category = category)
-    .UpdateEntry();
+    .UpdateEntryAsync();
 </pre>
 Request URI: **MERGE Products(78)**  
 Request content:  
@@ -71,40 +71,40 @@ Request content:
 At the present time OData protocol does not support updating entry properties and clearing it's links in a single HTTP request (it is however possible to set links within a single HTTP request as shown in the first example). But Simple.OData.Client detects this condition and issues two separate requests (POST followed by DELETE).
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
-    .InsertEntry();
-client
+    .InsertEntryAsync();
+await client
     .For("Products")
     .Key(product)
     .Set(new { UnitPrice = 19m, Category = null })
-    .UpdateEntry();
+    .UpdateEntryAsync();
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
-    .InsertEntry();
-client
+    .InsertEntryAsync();
+await client
     .For&lt;Products&gt;()
     .Key(product)
     .Set(new { UnitPrice = 19m, Category = null })
-    .UpdateEntry();
+    .UpdateEntryAsync();
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataDynamic.Expression;
-var products = client
+var products = await client
     .For(x.Products)
     .Set(x.ProductName = "Test2", x.UnitPrice = 18m, x.CategoryID = 1)
-    .InsertEntry();
-client
+    .InsertEntryAsync();
+await client
     .For(x.Products)
     .Key(product)
     .Set(x.UnitPrice = 19m, x.Category = null)
-    .UpdateEntry();
+    .UpdateEntryAsync();
 </pre>
 Request URI: **MERGE Products(78)**  
 Request content:  
