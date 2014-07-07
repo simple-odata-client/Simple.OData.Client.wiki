@@ -3,50 +3,50 @@ OData supports deletions only by resource key, so in case the entry is identifie
 ### Delete a product by key
 _Untyped syntax_
 <pre>
-client
+await client
     .For("Products")
     .Key(1)
-    .DeleteEntry();
+    .DeleteEntryAsync();
 </pre>
 _Typed syntax_
 <pre>
-client
+await client
     .For&lt;Products&gt;()
     .Key(1)
-    .DeleteEntry();
+    .DeleteEntryAsync();
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-client
+await client
     .For(x.Products)
     .Key(1)
-    .DeleteEntry();
+    .DeleteEntryAsync();
 </pre>
 Request URI: **DELETE Products(1)**
 ***
 ### Delete multiple products
 _Untyped syntax_
 <pre>
-client
+await client
     .For("Products")
     .Filter("length(ProductName)+eq+4")
-    .DeleteEntries();
+    .DeleteEntriesAsync();
 </pre>
 _Typed syntax_
 <pre>
-client
+await client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.Length() == 4)
-    .DeleteEntries();
+    .DeleteEntriesAsync();
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-client
+await client
     .For(x.Product)
     .Filter(x.ProductName.Length() == 4)
-    .DeleteEntries();
+    .DeleteEntriesAsync();
 </pre>
 Request URI: **N/A** (separate **DELETE** request for each entry matching search criteria)  
 ***
