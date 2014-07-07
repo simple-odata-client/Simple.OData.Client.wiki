@@ -3,27 +3,27 @@ OData protocol supports standard functions that can be included in search criter
 ### Find a product with the given name coverted to a lowercase format
 _Untyped syntax_
 <pre>
-var product = client
+var product = await client
     .For("Products")
     .Filter("tolower(ProductName)+eq+%27chai%27")
-    .FindEntry();
+    .FindEntryAsync();
 Assert.Equal("Chai", product["ProductName"]);
 </pre>
 _Typed syntax_
 <pre>
-var product = client
+var product = await client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.ToLower() == "chai")
-    .FindEntry();
+    .FindEntryAsync();
 Assert.Equal("Chai", product.ProductName);
 </pre>
 _Dynamic syntax_
 </pre>
 var x = ODataFilter.Expression;
-var product = client
+var product = await client
     .For(x.Products)
     .Filter(x.ProductName.ToLower() == "chai")
-    .FindEntry();
+    .FindEntryAsync();
 Assert.Equal("Chai", product.ProductName);
 </pre>
 Request URI: **GET Products?$filter=tolower(ProductName)+eq+%27chai%27**
@@ -31,28 +31,28 @@ Request URI: **GET Products?$filter=tolower(ProductName)+eq+%27chai%27**
 ### Find products with the length of name equal to 4
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Filter("length(ProductName)+eq+4")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Typed syntax_
 <pre>
 var x = ODataFilter.Expression;
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.Length() == 4)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-var products = client
+var products = await client
     .For(x.Products)
     .Filter(x.ProductName.Length() == 4)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=length(ProductName)+eq+4**
@@ -60,27 +60,27 @@ Request URI: **GET Products?$filter=length(ProductName)+eq+4**
 ### Find products with the name starting with the given string
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Filter("startswith(ProductName%2c%27Ch%27)+eq+true")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.StartsWith("Ch") == true)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-var products = client
+var products = await client
     .For(x.Products)
     .Filter(x.ProductName.StartsWith("Ch") == true)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=startswith(ProductName%2c%27Ch%27)+eq+true**
@@ -88,27 +88,27 @@ Request URI: **GET Products?$filter=startswith(ProductName%2c%27Ch%27)+eq+true**
 ### Find products with the name containing the given string
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Filter("substringof(%27ai%27%2cProductName)+eq+true")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.Contains("ai") == true)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-var products = client
+var products = await client
     .For(x.Products)
     .Filter(x.ProductName.Contains("ai") == true)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=substringof(%27ai%27%2cProductName)+eq+true**
@@ -116,27 +116,27 @@ Request URI: **GET Products?$filter=substringof(%27ai%27%2cProductName)+eq+true*
 ### Find products with the name not containing the given string
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Filter("substringof(%27ai%27%2cProductName)+eq+false")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.Contains("ai") == false)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-var products = client
+var products = await client
     .For(x.Products)
     .Filter(x.ProductName.Contains("ai") == false)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=substringof(%27ai%27%2cProductName)+eq+false**
@@ -144,27 +144,27 @@ Request URI: **GET Products?$filter=substringof(%27ai%27%2cProductName)+eq+false
 ### Find products with the name containing the given string at the specified position
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Filter("indexof(ProductName%2c%27ai%27)+eq+2")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.IndexOf("ai") == 2)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-var products = client
+var products = await client
     .For(x.Products)
     .Filter(x.ProductName.IndexOf("ai") == 2)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=indexof(ProductName%2c%27ai%27)+eq+2**
@@ -172,27 +172,27 @@ Request URI: **GET Products?$filter=indexof(ProductName%2c%27ai%27)+eq+2**
 ### Alternative syntax for finding products with the name containing the given string at the specified position
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Filter("substring(ProductName%2c1)+eq+%27hai%27")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.Substring(1) == "hai")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataFilter.Expression;
-var products = client
+var products = await client
     .For(x.Products)
     .Filter(x.ProductName.Substring(1) == "hai")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.NotEmpty(products);
 </pre>
 Request URI: **GET Products?$filter=substring(ProductName%2c1)+eq+%27hai%27**
