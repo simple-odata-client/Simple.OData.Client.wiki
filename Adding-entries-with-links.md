@@ -1,41 +1,41 @@
 ### Insert a product with associated category specified by CategoryID
 _Untyped syntax_
 <pre>
-var category = client
+var category = await client
     .For("Categories")
     .Set(new { CategoryName = "Test3" })
-    .InsertEntry();
-var product = client
+    .InsertEntryAsync();
+var product = await client
     .For("Products")
     .Set(new { ProductName = "Test4", UnitPrice =18m, CategoryID = category["CategoryID] })
-    .InsertEntry();
+    .InsertEntryAsync();
 Assert.Equal("Test4", product["ProductName"]);
 Assert.Equal(category["CategoryID"], product["CategoryID"]);
 </pre>
 _Typed syntax_
 <pre>
-var category = client
+var category = await client
     .For&lt;Categories&gt;()
     .Set(new { CategoryName = "Test3" })
-    .InsertEntry();
-var product = client
+    .InsertEntryAsync();
+var product = await client
     .For&lt;Products&gt;()
     .Set(new { ProductName = "Test4", UnitPrice = 18m, CategoryID = category.CategoryID })
-    .InsertEntry();
+    .InsertEntryAsync();
 Assert.Equal("Test4", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataDynamic.Expression;
-var category = client
+var category = await client
     .For(x.Categories)
     .Set(x.CategoryName = "Test3")
-    .InsertEntry();
-var product = client
+    .InsertEntryAsync();
+var product = await client
     .For(x.Products)
     .Set(x.ProductName = "Test4", x.UnitPrice =18m, x.CategoryID = category.CategoryID)
-    .InsertEntry();
+    .InsertEntryAsync();
 Assert.Equal("Test4", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
@@ -63,14 +63,14 @@ Request content:
 ### Insert a product with associated category specified by category object
 _Untyped syntax_
 <pre>
-var category = client
+var category = await client
     .For("Categories")
     .Set(new { CategoryName = "Test5" })
-    .InsertEntry();
-var product = client
+    .InsertEntryAsync();
+var product = await client
     .For("Products")
     .Set(new { ProductName = "Test6", UnitPrice = 18m, Category = category })
-    .InsertEntry();
+    .InsertEntryAsync();
 Assert.Equal("Test6", product["ProductName"]);
 Assert.Equal(category.CategoryID, product.CategoryID);
 </pre>
