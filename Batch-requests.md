@@ -6,11 +6,11 @@ _Untyped syntax_
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client
+    await client
         .For("Products")
         .Set(new  { ProductName = "Test1", UnitPrice = 21m })
-        .InsertEntry(false);
-    batch.Complete();
+        .InsertEntryAsync(false);
+    await batch.CompleteAsync();
 }
 </pre>
 _Typed syntax_
@@ -18,11 +18,11 @@ _Typed syntax_
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client
+    await client
         .For&lt;Products&gt;()
         .Set(new  { ProductName = "Test1", UnitPrice = 21m })
-        .InsertEntry(false);
-    batch.Complete();
+        .InsertEntryAsync(false);
+    await batch.CompleteAsync();
 }
 </pre>
 _Dynamic syntax_
@@ -31,11 +31,11 @@ var x = ODataFilter.Expression;
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client
+    await client
         .For(x.Products)
         .Set(x.ProductName = "Test1", x.UnitPrice = 21m)
-        .InsertEntry(false);
-    batch.Complete();
+        .InsertEntryAsync(false);
+    await batch.Complete();
 }
 </pre>
 Request URI: **POST /$batch**  
@@ -77,11 +77,11 @@ _Untyped syntax_
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client
+    await client
         .For("Products)
         .Set(new  { ProductName = "Test1", UnitPrice = 21m })
-        .InsertEntry(false);
-    batch.Cancel();
+        .InsertEntryAsync(false);
+    await batch.CancelAsync();
 }
 </pre>
 _Typed syntax_
@@ -89,10 +89,10 @@ _Typed syntax_
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client
+    await client
         .For&lt;Products&gt;()
         .Set(new  { ProductName = "Test1", UnitPrice = 21m })
-        .InsertEntry(false);
+        .InsertEntryAsync(false);
     batch.Cancel();
 }
 </pre>
@@ -101,10 +101,10 @@ _Dynamic syntax_
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client
+    await client
         .For(x.Products)
         .Set(new  { ProductName = "Test1", UnitPrice = 21m })
-        .InsertEntry(false);
+        .InsertEntryAsync(false);
     batch.Cancel();
 }
 </pre>
@@ -116,14 +116,14 @@ _Untyped syntax_
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client
+    await client
         .For("Products)
         .Set(new { ProductName = "Test3", UnitPrice = 21m })
-        .InsertEntry(false);
-    client
+        .InsertEntryAsync(false);
+    await client
         .For("Products")
         .Set(new { ProductName = "Test4", UnitPrice = 22m })
-        .InsertEntry(false);
+        .InsertEntryAsync(false);
     batch.Complete();
 }
 </pre>
@@ -132,14 +132,14 @@ _Typed syntax_
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client
+    await client
         .For&lt;Products&gt;
         .Set(new { ProductName = "Test3", UnitPrice = 21m })
-        .InsertEntry(false);
-    client
+        .InsertEntryAsync(false);
+    await client
         .For&lt;Products&gt;
         .Set(new { ProductName = "Test4", UnitPrice = 22m })
-        .InsertEntry(false);
+        .InsertEntryAsync(false);
     batch.Complete();
 }
 </pre>
@@ -149,14 +149,14 @@ var x = ODataDynamic.Expression;
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    client
+    await client
         .For(x.Products)
         .Set(x.ProductName = "Test3", x.UnitPrice = 21m)
-        .InsertEntry(false);
-    client
+        .InsertEntryAsync(false);
+    await client
         .For(x.Products)
         .Set(x.ProductName = "Test4", x.UnitPrice = 22m)
-        .InsertEntry(false);
+        .InsertEntryAsync(false);
     batch.Complete();
 }
 </pre>
@@ -222,14 +222,14 @@ _Untyped syntax_
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    category = client
+    category = await client
         .For("Categories")
         .Set(new { CategoryName = "Test15" })
-        .InsertEntry();
-    client
+        .InsertEntryAsync();
+    await client
         .For("Products")
         .Set(new { ProductName = "Test16", UnitPrice = 18m, Category = category })
-        .InsertEntry();
+        .InsertEntryAsync();
     batch.Complete();
 }
 </pre>
@@ -238,14 +238,14 @@ _Typed syntax_
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    category = client
+    category = await client
         .For&lt;Categories&gt;()
         .Set(new { CategoryName = "Test15" })
-        .InsertEntry();
-    client
+        .InsertEntryAsync();
+    await client
         .For&lt;Products&gt;()
         .Set(new { ProductName = "Test16", UnitPrice = 18m, Category = category })
-        .InsertEntry();
+        .InsertEntryAsync();
     batch.Complete();
 }
 </pre>
@@ -255,14 +255,14 @@ var x = ODataDynamic.Expression;
 using (var batch = new ODataBatch(serviceUri))
 {
     var client = new ODataClient(batch);
-    category = client
+    category = await client
         .For(x.Categories)
         .Set(x.CategoryName = "Test15")
-        .InsertEntry();
-    client
+        .InsertEntryAsync();
+    await client
         .For(x.Products)
         .Set(x.ProductName = "Test16", x.UnitPrice = 18m, x.Category = category)
-        .InsertEntry();
+        .InsertEntryAsync();
     batch.Complete();
 }
 </pre>
