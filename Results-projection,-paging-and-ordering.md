@@ -3,27 +3,27 @@ Simple.OData.Client supports all stanard OData query modifiers that can be used 
 ### Retrieve ProductID for all products
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Select("ProductID")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.True(products.First()["ProductID"] > 0);
 Assert.False(products.First().ContainsKey("ProductName"));
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Select(x =&gt; x.ProductID)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.True(products.First().ProductID > 0);
 </pre>
 _Dynamic syntax_
 <pre>
-IEnumerable&lt;dynamic&gt; products = client
+IEnumerable&lt;dynamic&gt; products = await client
     .For(x.Products)
     .Select(x.ProductID)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.True(products.First().ProductID > 0);
 </pre>
 Request URI: **GET Products?$select=ProductID**
@@ -31,26 +31,26 @@ Request URI: **GET Products?$select=ProductID**
 ### Retrieve only the first row from the Products collection
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Top(1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal(1, products.Count());
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Top(1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal(1, products.Count());
 </pre>
 _Dynamic syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Top(1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal(1, products.Count());
 </pre>
 Request URI: **GET Products?$top=1**
@@ -58,26 +58,26 @@ Request URI: **GET Products?$top=1**
 ### Retrieve all except the first row from the Products collection
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Skip(1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal(76, products.Count());
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Skip(1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal(76, products.Count());
 </pre>
 _Dynamic syntax_
 <pre>
-var products = client
+var products = await client
     .For(x.Products)
     .Skip(1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal(76, products.Count());
 </pre>
 Request URI: **GET Products?$skip=1**
@@ -85,29 +85,29 @@ Request URI: **GET Products?$skip=1**
 ### Skip two and retrieve one row from the Products collection
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .Skip(2)
     .Top(1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal(1, products.Count());
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .Skip(2)
     .Top(1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal(1, products.Count());
 </pre>
 _Dynamic syntax_
 <pre>
-IEnumerable&lt;dynamic&gt; products = client
+IEnumerable&lt;dynamic&gt; products = await client
     .For(x.Products)
     .Skip(2)
     .Top(1)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal(1, products.Count());
 </pre>
 Request URI: **GET Products?$skip=2&$top=1**
@@ -115,26 +115,26 @@ Request URI: **GET Products?$skip=2&$top=1**
 ### Retrieve all products ordered by product name
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .OrderBy("ProductName")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal("Alice Mutton", products.First()["ProductName"]);
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .OrderBy(x =&gt; x.ProductName)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal("Alice Mutton", products.First().ProductName);
 </pre>
 _Dynamic syntax_
 <pre>
-IEnumerable&lt;dynamic&gt; products = client
+IEnumerable&lt;dynamic&gt; products = await client
     .For(x.Products)
     .OrderBy(x.ProductName)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal("Alice Mutton", products.First().ProductName);
 </pre>
 Request URI: **GET Products?$orderby=ProductName**
@@ -142,26 +142,26 @@ Request URI: **GET Products?$orderby=ProductName**
 ### Retrieve all products ordered descending by product name
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .OrderByDescending("ProductName")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal("Zaanse koeken", products.First()["ProductName"]);
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .OrderByDescending(x =&gt; x.ProductName)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal("Zaanse koeken", products.First().ProductName);
 </pre>
 _Dynamic syntax_
 <pre>
-IEnumerable&lt;dynamic&gt; products = client
+IEnumerable&lt;dynamic&gt; products = await client
     .For(x.Products)
     .OrderByDescending(x.ProductName)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal("Zaanse koeken", products.First().ProductName);
 </pre>
 Request URI: **GET Products?$orderby=ProductName%20desc**
@@ -169,29 +169,29 @@ Request URI: **GET Products?$orderby=ProductName%20desc**
 ### Retrieve product names in descending order
 _Untyped syntax_
 <pre>
-var products = client
+var products = await client
     .For("Products")
     .OrderByDescending("ProductName")
     .Select("ProductName")
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal("Zaanse koeken", products.First()["ProductName"]);
 </pre>
 _Typed syntax_
 <pre>
-var products = client
+var products = await client
     .For&lt;Products&gt;()
     .OrderByDescending(x =&gt; x.ProductName)
     .Select(x => x.ProductName)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal("Zaanse koeken", products.First().ProductName);
 </pre>
 _Dynamic syntax_
 <pre>
-IEnumerable&lt;dynamic&gt; products = client
+IEnumerable&lt;dynamic&gt; products = await client
     .For(x.Products)
     .OrderByDescending(x.ProductName)
     .Select(x.ProductName)
-    .FindEntries();
+    .FindEntriesAsync();
 Assert.Equal("Zaanse koeken", products.First().ProductName);
 </pre>
 Request URI: **GET Products?$orderby=ProductName%20desc&$select=ProductName**
