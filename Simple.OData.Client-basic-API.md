@@ -32,9 +32,9 @@ public async Task UnlinkEntryAsync(string collection, IDictionary&lt;string, obj
 
 Execute functions:
 
-<pre>public async Task&lt;IEnumerable&lt;IDictionary&lt;string, object&gt;&gt;&gt;  ExecuteFunctionAsync(string functionName, IDictionary&lt;string, object&gt; parameters);</pre>
-<pre>public async Task&lt;T&gt;  ExecuteFunctionAsScalarAsync(string functionName, IDictionary&lt;string, object&gt; parameters);</pre>
-<pre>public async Task&lt;T[]&gt;  ExecuteFunctionAsScalarAsync(string functionName, IDictionary&lt;string, object&gt; parameters);</pre>
+<pre>public async Task&lt;IEnumerable&lt;IDictionary&lt;string, object&gt;&gt;&gt;  ExecuteFunctionAsync(string functionName, IDictionary&lt;string, object&gt; parameters);
+public async Task&lt;T&gt;  ExecuteFunctionAsScalarAsync(string functionName, IDictionary&lt;string, object&gt; parameters);
+public async Task&lt;T[]&gt;  ExecuteFunctionAsScalarAsync(string functionName, IDictionary&lt;string, object&gt; parameters);</pre>
 ***
 See also:  
 [[Simple.OData.Client fluent API]]  
