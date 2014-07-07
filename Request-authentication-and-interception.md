@@ -8,8 +8,8 @@ public class ODataClientSettings
     public bool IncludeResourceTypeInEntryProperties { get; set; }
     public bool IgnoreResourceNotFoundException { get; set; }
 
-    public Action&lt;HttpWebRequest&gt; BeforeRequest { get; set; }
-    public Action&lt;HttpWebResponse&gt; AfterResponse { get; set; }
+    public Action&lt;HttpRequestMessage&gt; BeforeRequest { get; set; }
+    public Action&lt;HttpResponseMessage&gt; AfterResponse { get; set; }
 
     // constructor overloads omitted
 }
