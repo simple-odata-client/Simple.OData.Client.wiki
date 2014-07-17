@@ -49,6 +49,7 @@ foreach (var package in packages)
 }</pre>
 
 Note that the examples above refer to the OData collection as "Package" or "Packages". Simple.OData.Client has a built-in English word pluralizer that can handle both singular and plural forms.
+
 ***
 See also:
 [[Simple.OData.Client basic API]] 
