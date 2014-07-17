@@ -24,15 +24,27 @@ foreach (var package in packages)
     Console.WriteLine(package["Title"]);
 }</pre>
 
-Example of fluent API syntax:
+Example of dynamic fluent API syntax:
 
-<pre>var packages = await client
-    .For("Packages")
+<pre>var x = ODataFilter.Expression;
+IEnumerable&lt;dynamic&gt; packages = await client
+    .For(x.Packages)
     .Filter(x.Title == "Simple.OData.Client")
     .FindEntriesAsync();
 foreach (var package in packages)
 {
-    Console.WriteLine(package["Title"]);
+    Console.WriteLine(package.Title);
+}</pre>
+
+Example of typed fluent API syntax:
+
+<pre>var packages = await client
+    .For&lg;Packages&gt;()
+    .Filter(x => x.Title == "Simple.OData.Client")
+    .FindEntriesAsync();
+foreach (var package in packages)
+{
+    Console.WriteLine(package.Title);
 }</pre>
 ***
 See also:
