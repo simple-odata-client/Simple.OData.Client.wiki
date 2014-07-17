@@ -27,7 +27,7 @@ foreach (var package in packages)
 Example of dynamic fluent API syntax:
 
 <pre>var x = ODataFilter.Expression;
-IEnumerable&lt;dynamic&gt; packages = await client
+IEnumerable<dynamic> packages = await client
     .For(x.Packages)
     .Filter(x.Title == "Simple.OData.Client")
     .FindEntriesAsync();
@@ -36,16 +36,18 @@ foreach (var package in packages)
     Console.WriteLine(package.Title);
 }</pre>
 
-Example of typed fluent API syntax:
+Example of typed fluent API syntax (assuming there is a class Package defined):
 
 <pre>var packages = await client
-    .For&lg;Packages&gt;()
+    .For<Package>()
     .Filter(x => x.Title == "Simple.OData.Client")
     .FindEntriesAsync();
 foreach (var package in packages)
 {
     Console.WriteLine(package.Title);
 }</pre>
+
+Note that the examples above refer to the OData collection as "Package" or "Packages". Simple.OData.Client has a built-in English word pluralizer that can handle both singular and plural forms.
 ***
 See also:
 [[Simple.OData.Client basic API]] 
