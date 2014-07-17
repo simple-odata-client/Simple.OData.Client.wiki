@@ -26,9 +26,8 @@ foreach (var package in packages)
 
 Example of fluent API syntax:
 
-<pre>var x = await ODataFilter.Expression;
-var packages = client
-    .For("Packages)
+<pre>var packages = await client
+    .For("Packages")
     .Filter(x.Title == "Simple.OData.Client")
     .FindEntriesAsync();
 foreach (var package in packages)
