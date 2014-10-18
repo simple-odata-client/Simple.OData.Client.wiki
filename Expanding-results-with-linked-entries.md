@@ -16,7 +16,7 @@ _Typed syntax_
 var category = await client
     .For&lt;Categories&gt;()
     .Filter(x =&gt; x.CategoryName == "Beverages")
-    .Expand&lt;Products&gt;()
+    .Expand(x =&gt; x.Products)
     .FindEntryAsync();
 Assert.Equal("Beverages", category.CategoryName);
 Assert.True(category.Products.Count() &gt; 0);
