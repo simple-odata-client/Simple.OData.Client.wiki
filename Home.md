@@ -8,3 +8,4 @@ Simple.OData.Client is a multiplatform OData client library supporting .NET 4.x,
 [[Retrieving data]]  
 [[Modifying data]]  
 [[Request authentication and interception]]  
+[[Advanced OData tutorial]]
