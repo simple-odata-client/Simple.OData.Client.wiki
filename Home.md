@@ -9,6 +9,6 @@ Simple.OData.Client is a multiplatform OData client library supporting .NET 4.x,
 [[Modifying data]]  
 [[Request authentication and interception]]  
 [[Advanced OData tutorial]]  
-[[Using-Simple.OData.Client-with-Xamarin-iOS-and-Android-mobile-apps]]  
+[[Using Simple.OData.Client with Xamarin iOS and Android mobile apps]]  
 
 <a href='https://pledgie.com/campaigns/28109'><img alt='Click here to lend your support to: Simple.OData.Client and make a donation at pledgie.com !' src='https://pledgie.com/campaigns/28109.png?skin_name=chrome' border='0' ></a>
