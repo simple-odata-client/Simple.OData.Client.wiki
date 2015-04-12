@@ -83,7 +83,7 @@ var product = await client
     .FindEntryAsync();
 Assert.NotNull(product);
 </pre>
-Request URI: **GET Employees?$filter=isof%28Superior%2C%20%27NorthwindModel.Employees%27%29**
+Request URI: **GET Products?$filter=ProductID%20eq%20cast%281L%2C%20%27Edm.Int32%27%29**
 ***
 ### Cast an instance to an entity type.
 _Untyped syntax_
@@ -111,7 +111,7 @@ var employee = await _client
     .FindEntryAsync();
 Assert.NotNull(employee);
 </pre>
-Request URI: **GET Employees?$filter=isof%28Superior%2C%20%27NorthwindModel.Employees%27%29**
+Request URI: **GET Employees?$filter=cast%28%27NorthwindModel.Employees%27%29%20ne%20null**
 ***
 ### Cast a property to an entity type.
 _Untyped syntax_
@@ -139,7 +139,7 @@ var employee = await _client
     .FindEntryAsync();
 Assert.NotNull(employee);
 </pre>
-Request URI: **GET Employees?$filter=isof%28Superior%2C%20%27NorthwindModel.Employees%27%29**
+Request URI: **GET Employees?$filter=cast%28Superior%2C%20%27NorthwindModel.Employees%27%29%20ne%20null**
 ***
 See also:  
 [[Retrieving data]]  
