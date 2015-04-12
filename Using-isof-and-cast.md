@@ -28,6 +28,7 @@ var transport = await client
 Assert.Equal("Titanic", transport.ShipName);
 </pre>
 Request URI: **GET Transport?$filter=isof%28%27NorthwindModel.Ships%27%29**
-***See also:  
+***
+See also:  
 [[Retrieving data]]  
 [OData URI conventions](http://www.odata.org/documentation/uri-conventions)
