@@ -6,6 +6,7 @@
 [[Retrieving linked entries without fetching its owners]]  
 [[Including standard functions in search criteria]]  
 [[Results projection, paging and ordering]]  
+[[Using Any and All]]  
 [[Using isof and cast]]  
 
 ***
