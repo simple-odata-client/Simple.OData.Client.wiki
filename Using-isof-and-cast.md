@@ -19,7 +19,7 @@ var transport = await client
 Assert.Equal("Titanic", transport.ShipName);
 </pre>
 _Dynamic syntax_
-</pre>
+<pre>
 var x = ODataDynamic.Expression;
 var transport = await client
     .For(x.Transport)
