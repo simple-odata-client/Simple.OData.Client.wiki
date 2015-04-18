@@ -92,52 +92,53 @@ Content-Length: 496
 ### Insert multiple entries and create a link between them in single a batch  
 _Untyped syntax_
 <pre>
-using (var batch = new ODataBatch(serviceUri))
-{
-    var client = new ODataClient(batch);
-    category = await client
-        .For("Categories")
-        .Set(new { CategoryName = "Test15" })
-        .InsertEntryAsync();
-    await client
-        .For("Products")
-        .Set(new { ProductName = "Test16", UnitPrice = 18m, Category = category })
-        .InsertEntryAsync();
-    batch.Complete();
-}
+IDictionary&lt;string, object&gt; category = null;
+var batch = new ODataBatch(serviceUri);
+batch += async x =&gt; category = await x.InsertEntryAsync(
+        "Categories", 
+        new Entry() 
+        { 
+            { "CategoryName", "Test15" } 
+        });
+batch += c =&gt; c.InsertEntryAsync(
+        "Products", 
+        new Entry() 
+        { 
+            { "ProductName", "Test16" }, 
+            { "UnitPrice", 18m }, 
+            { "Category", category } 
+        }, 
+        false);
+await batch.ExecuteAsync();
 </pre>
 _Typed syntax_
 <pre>
-using (var batch = new ODataBatch(serviceUri))
-{
-    var client = new ODataClient(batch);
-    category = await client
-        .For&lt;Categories&gt;()
-        .Set(new { CategoryName = "Test15" })
-        .InsertEntryAsync();
-    await client
-        .For&lt;Products&gt;()
-        .Set(new { ProductName = "Test16", UnitPrice = 18m, Category = category })
-        .InsertEntryAsync();
-    batch.Complete();
-}
+var category = new Category() { CategoryName = "Test15" };
+var batch = new ODataBatch(serviceUri);
+batch += async c =&gt; await c
+    .For&lt;Category&gt;()
+    .Set(category)
+    .InsertEntryAsync();
+batch += c =&gt; c
+    .For&lt;Product&gt;()
+    .Set(new { ProductName = "Test16", UnitPrice = 18m, Category = category })
+    .InsertEntryAsync()
+await batch.ExecuteAsync();
 </pre>
 _Dynamic syntax_
 <pre>
 var x = ODataDynamic.Expression;
-using (var batch = new ODataBatch(serviceUri))
-{
-    var client = new ODataClient(batch);
-    category = await client
-        .For(x.Categories)
-        .Set(x.CategoryName = "Test15")
-        .InsertEntryAsync();
-    await client
-        .For(x.Products)
-        .Set(x.ProductName = "Test16", x.UnitPrice = 18m, x.Category = category)
-        .InsertEntryAsync();
-    batch.Complete();
-}
+var category = new Category() { CategoryName = "Test15" };
+var batch = new ODataBatch(serviceUri);
+batch += async c =&gt; await c
+    .For(x.Categories)
+    .Set(category)
+    .InsertEntryAsync();
+batch += c =&gt; c
+    .For(x.Products)
+    .Set(x.ProductName = "Test16", x.UnitPrice = 18m, x.Category = category)
+    .InsertEntryAsync();
+await batch.ExecuteAsync();
 </pre>
 Request URI: **POST /$batch**  
 Request content:  
