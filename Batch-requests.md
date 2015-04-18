@@ -4,8 +4,22 @@ To optimize network communication OData protocol supports sending multiple updat
 _Untyped syntax_
 <pre>
 var batch = new ODataBatch(serviceUri);
-batch += c =&gt; c.InsertEntryAsync("Products", new Entry() { { "ProductName", "Test1" }, { "UnitPrice", 21m } }, false);
-batch += c =&gt; c.InsertEntryAsync("Products", new Entry() { { "ProductName", "Test2" }, { "UnitPrice", 22m } }, false);
+batch += c =&gt; c.InsertEntryAsync(
+        "Products", 
+        new Entry() 
+        { 
+            { "ProductName", "Test1" }, 
+            { "UnitPrice", 21m } 
+        }, 
+        false);
+batch += c =&gt; c.InsertEntryAsync(
+        "Products", 
+        new Entry() 
+        { 
+            { "ProductName", "Test2" }, 
+            { "UnitPrice", 22m } 
+        }, 
+        false);
 await batch.ExecuteAsync();</pre>
 _Typed syntax_
 <pre>
@@ -89,7 +103,7 @@ Content-Length: 496
 --batch_77b3aa21-b11a-4307-b0df-36a5c566667e--
 </pre>
 ***
-### Insert multiple entries and create a link between them in single a batch  
+### Insert multiple entries and create a link between them in a batch  
 _Untyped syntax_
 <pre>
 IDictionary&lt;string, object&gt; category = null;
