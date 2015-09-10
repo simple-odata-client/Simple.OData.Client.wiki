@@ -54,15 +54,15 @@ await client
     .For("Products")
     .Filter("length(ProductName)+eq+4")
     .Set(new { UnitPrice = 123m })
-    .UpdateEntryAsync();
+    .UpdateEntriesAsync();
 </pre>
-_Untyped syntax_
+_Typed syntax_
 <pre>
 await client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName.Length() == 4)
     .Set(new { UnitPrice = 123m })
-    .UpdateEntryAsync();
+    .UpdateEntriesAsync();
 </pre>
 _Dynamic syntax_
 <pre>
@@ -71,7 +71,7 @@ await client
     .For(x.Products)
     .Filter(x.ProductName.Length() == 4)
     .Set(x.UnitPrice = 123m)
-    .UpdateEntryAsync();
+    .UpdateEntriesAsync();
 </pre>
 Request URI: **N/A** (separate PUT/MERGE request for each entry matching search criteria)  
 ***
