@@ -221,4 +221,4 @@ Content-Length: 84
 ***
 See also:  
 [[Modifying data]]  
-[OData batch processing](http://www.odata.org/documentation/batch)  
+[OData batch processing](http://www.odata.org/documentation/odata-version-3-0/batch-processing/)  
