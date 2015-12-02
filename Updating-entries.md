@@ -1,6 +1,6 @@
 OData supports updates only by resource key, so in case the entry is identified by non-key properties or multiple entries should be updated, corresponding entry keys should first be retrieved on a client side and only then Update request can be invoked for each key value. Simple.OData.Client simplifies non-key and multiple entry updates by supporting passing an OData filter expression to an update operation. Bear in mind however that filter-based updates will typicall result in execution of multiple OData requests.
 
-OData adapter tries to optimize request payload and wherever possible sends MERGE command with only the changed data instead of PUT with the whole entry content.
+OData adapter tries to optimize request payload and wherever possible sends PATCH command with only the changed data instead of PUT with the whole entry content.
 ***
 ### Update a product by key
 _Untyped syntax_
@@ -29,7 +29,7 @@ await client
     .UpdateEntryAsync();
 </pre>
 Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**  
-Request URI: **MERGE Products(1)**  
+Request URI: **PATCH Products(1)**  
 Request content:  
 <pre>
 &lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
@@ -73,7 +73,7 @@ await client
     .Set(x.UnitPrice = 123m)
     .UpdateEntriesAsync();
 </pre>
-Request URI: **N/A** (separate PUT/MERGE request for each entry matching search criteria)  
+Request URI: **N/A** (separate PUT/PATCH request for each entry matching search criteria)  
 ***
 See also:  
 [[Updating entries with links]]  
