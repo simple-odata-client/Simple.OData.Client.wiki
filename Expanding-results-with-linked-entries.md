@@ -101,7 +101,7 @@ _Untyped syntax_
 <pre>
 var customer = await client
     .For("Customers")
-    .Get("ALFKI")
+    .Key("ALFKI")
     .Expand("Orders")
     .FindEntryAsync();
 Assert.Equal("ALFKI", customer["CustomerID"]);
@@ -111,7 +111,7 @@ _Typed syntax_
 <pre>
 var customer = await client
     .For&lt;Customers&gt;()
-    .Get("ALFKI")
+    .Key("ALFKI")
     .Expand&lt;Orders&gt;()
     .FindEntryAsync();
 Assert.Equal("ALFKI", customer.CustomerID);
@@ -122,7 +122,7 @@ _Dynamic syntax_
 var x = ODataDynamic.Expression;
 var customer = await client
     .For(x.Customers)
-    .Get("ALFKI")
+    .Key("ALFKI")
     .Expand(x.Orders)
     .FindEntryAsync();
 Assert.Equal("ALFKI", customer.CustomerID);
