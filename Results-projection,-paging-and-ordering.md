@@ -1,4 +1,4 @@
-Simple.OData.Client supports all stanard OData query modifiers that can be used to control number of rows and columns fetched during the request execution.
+Simple.OData.Client supports all standard OData query modifiers that can be used to control number of rows and columns fetched during the request execution.
 ***
 ### Retrieve ProductID for all products
 _Untyped syntax_
