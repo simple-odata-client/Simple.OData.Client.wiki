@@ -99,13 +99,13 @@ Assert.Equal(1, count);
 </pre>
 _Typed syntax_
 <pre>
-Promise&lt;int&gt; count;
+var annotations = new ODataFeedAnnotations();
 var products = await _client
     .For&lt;Products&gt;()
     .Filter(x =&gt; x.ProductName == "Chai")
-    .FindEntriesAsync(true, out count);
+    .FindEntriesAsync(annotations);
 Assert.NotEmpty(products);
-Assert.Equal(1, count);
+Assert.Equal(1, annotations.Count);
 </pre>
 _Dynamic syntax_
 <pre>
