@@ -1,33 +1,43 @@
 The easiest way to start using Simple.OData.Client is to install it's Nuget package. In Visual Studio open Package Manager console and type the following:
 
-<pre>Install-Package Simple.OData.Client</pre>
+```
+Install-Package Simple.OData.Client
+```
 
 You will see output similar to this:
 
-<pre>Successfully installed 'Simple.OData.Client 3.0.0'.
-Successfully added 'Simple.OData.Client 3.0.0' to SimpleODataTest.</pre>
+```
+Successfully installed 'Simple.OData.Client 5.4.0'.
+Successfully added 'Simple.OData.Client 5.4.0' to SimpleODataTest.
+```
 
 In the source file where you will be using OData provider import namespaces:
-
-<pre>using Simple.OData.Client;</pre>
+```
+using Simple.OData.Client;
+```
 
 Create an instance of ODataClient by passing an OData service URL:
 
-<pre>var client = new ODataClient("http://packages.nuget.org/v1/FeedService.svc/");</pre>
+```csharp
+var client = new ODataClient("http://packages.nuget.org/v1/FeedService.svc/");
+```
 
 Now you can access data from the OData server using either basic or fluent API.
 Example of basic API syntax:
 
-<pre>var packages = await client
+```csharp
+var packages = await client
     .FindEntriesAsync("Packages?$filter=Title eq 'Simple.OData.Client'");
 foreach (var package in packages)
 {
     Console.WriteLine(package["Title"]);
-}</pre>
+}
+```
 
 Example of dynamic fluent API syntax:
 
-<pre>var x = ODataDynamic.Expression;
+```csharp
+var x = ODataDynamic.Expression;
 IEnumerable<dynamic> packages = await client
     .For(x.Packages)
     .Filter(x.Title == "Simple.OData.Client")
@@ -35,18 +45,21 @@ IEnumerable<dynamic> packages = await client
 foreach (var package in packages)
 {
     Console.WriteLine(package.Title);
-}</pre>
+}
+```
 
 Example of typed fluent API syntax (assuming there is a class Package defined):
 
-<pre>var packages = await client
+```csharp
+var packages = await client
     .For<Package>()
     .Filter(x => x.Title == "Simple.OData.Client")
     .FindEntriesAsync();
 foreach (var package in packages)
 {
     Console.WriteLine(package.Title);
-}</pre>
+}
+```
 
 Note that the examples above refer to the OData collection as "Package" or "Packages". Simple.OData.Client has a built-in English word pluralizer that can handle both singular and plural forms.
 
@@ -55,4 +68,4 @@ See also:
 [[Simple.OData.Client basic API]] 
 [[Simple.OData.Client fluent API]] 
 [[Retrieving data]]  
-[[Modifying data]]  
+[[Modifying data]]
