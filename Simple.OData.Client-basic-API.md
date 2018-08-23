@@ -2,39 +2,54 @@
 
 Retrieve data:
 
-<pre>public async Task&lt;IEnumerable&lt;IDictionary&lt;string, object&gt;&gt;&gt; FindEntriesAsync(string commandText);
-public async Task&lt;IEnumerable&lt;IDictionary&lt;string, object&gt;&gt;&gt; FindEntriesAsync(string commandText, bool scalarResult);
-public async Task&lt;IEnumerable&lt;IDictionary&lt;string, object&gt;&gt;&gt; FindEntriesAsync(string commandText, out int totalCount);
-public async Task&lt;IEnumerable&lt;IDictionary&lt;string, object&gt;&gt;&gt; FindEntriesAsync(string commandText, bool scalarResult, out int totalCount);
-public async Task&lt;IDictionary&lt;string, object&gt;&gt; FindEntryAsync(string commandText);
-public async Task&lt;object&gt; FindScalarAsync(string commandText);
-public async Task&lt;IDictionary&lt;string, object&gt;&gt; GetEntryAsync(string collection, params object[] entryKey);
-public async Task&lt;IDictionary&lt;string, object&gt;&gt; GetEntryAsync(string collection, IDictionary&lt;string, object&gt; entryKey);</pre>
+```csharp
+public async Task<IEnumerable<IDictionary<string, object>>> FindEntriesAsync(string commandText);
+public async Task<IEnumerable<IDictionary<string, object>>> FindEntriesAsync(string commandText, bool scalarResult);
+public async Task<IEnumerable<IDictionary<string, object>>> FindEntriesAsync(string commandText, out int totalCount);
+public async Task<IEnumerable<IDictionary<string, object>>> FindEntriesAsync(string commandText, bool scalarResult, out int totalCount);
+public async Task<IDictionary<string, object>> FindEntryAsync(string commandText);
+public async Task<object> FindScalarAsync(string commandText);
+public async Task<IDictionary<string, object>> GetEntryAsync(string collection, params object[] entryKey);
+public async Task<IDictionary<string, object>> GetEntryAsync(string collection, IDictionary<string, object> entryKey);
+```
 
 Insert data:
 
-<pre>public async Task&lt;IDictionary&lt;string, object&gt;&gt; InsertEntryAsync(string collection, IDictionary&lt;string, object&gt; entryData, bool resultRequired = true);</pre>
+```csharp
+public async Task<IDictionary<string, object>> InsertEntryAsync(string collection, IDictionary<string, object> entryData, bool resultRequired = true);
+```
 
 Update data:
 
-<pre>public async Task&lt;int&gt; UpdateEntriesAsync(string collection, string commandText, IDictionary&lt;string, object&gt; entryData);
-public async Task&lt;int&gt; UpdateEntryAsync(string collection, IDictionary&lt;string, object&gt; entryKey, IDictionary&lt;string, object&gt; entryData);</pre>
+
+```csharp
+public async Task<int> UpdateEntriesAsync(string collection, string commandText, IDictionary<string, object> entryData);
+public async Task<int> UpdateEntryAsync(string collection, IDictionary<string, object> entryKey, IDictionary<string, object> entryData);
+```
 
 Delete data:
 
-<pre>public async Task&lt;int&gt; DeleteEntriesAsync(string collection, string commandText);
-public async Task&lt;int&gt; DeleteEntryAsync(string collection, IDictionary&lt;string, object&gt; entryKey);</pre>
+```csharp
+public async Task<int> DeleteEntriesAsync(string collection, string commandText);
+public async Task<int> DeleteEntryAsync(string collection, IDictionary<string, object> entryKey);
+```
 
 Manage relationships:
 
-<pre>public async Task LinkEntryAsync(string collection, IDictionary&lt;string, object&gt; entryKey, string linkName, IDictionary&lt;string, object&gt; linkedEntryKey);
-public async Task UnlinkEntryAsync(string collection, IDictionary&lt;string, object&gt; entryKey, string linkName);</pre>
+```csharp
+public async Task LinkEntryAsync(string collection, IDictionary<string, object> entryKey, string linkName, IDictionary<string, object> linkedEntryKey);
+public async Task UnlinkEntryAsync(string collection, IDictionary<string, object> entryKey, string linkName);
+```
 
 Execute functions:
 
-<pre>public async Task&lt;IEnumerable&lt;IDictionary&lt;string, object&gt;&gt;&gt;  ExecuteFunctionAsync(string functionName, IDictionary&lt;string, object&gt; parameters);
-public async Task&lt;T&gt;  ExecuteFunctionAsScalarAsync(string functionName, IDictionary&lt;string, object&gt; parameters);
-public async Task&lt;T[]&gt;  ExecuteFunctionAsScalarAsync(string functionName, IDictionary&lt;string, object&gt; parameters);</pre>
+
+```csharp
+public async Task<IEnumerable<IDictionary<string, object>>>  ExecuteFunctionAsync(string functionName, IDictionary<string, object> parameters);
+public async Task<T>  ExecuteFunctionAsScalarAsync(string functionName, IDictionary<string, object> parameters);
+public async Task<T[]>  ExecuteFunctionAsScalarAsync(string functionName, IDictionary<string, object> parameters);
+```
+
 ***
 See also:  
 [[Simple.OData.Client fluent API]]  
