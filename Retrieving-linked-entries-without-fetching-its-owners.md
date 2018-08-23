@@ -1,26 +1,32 @@
 In addition to expanding results with associated data it's possible to navigate to linked entries directly, without fetching it's relationship principle. The relationship must be defined in OData service schema.
 ***
 ### Find all products associated with a category with the given name
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var products = await client
     .For("Categories")
     .Filter("CategoryName+eq+%27Beverages%27")
     .NavigateTo("Products")
     .FindEntriesAsync();
 Assert.NotEmpty(products);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var products = await client
-    .For&lt;Categories&gt;()
-    .Filter(x =&gt; x.CategoryName == "Beverages")
-    .NavigateTo&lt;Products&gt;()
+    .For<Categories>()
+    .Filter(x => x.CategoryName == "Beverages")
+    .NavigateTo<Products>()
     .FindEntriesAsync();
 Assert.NotEmpty(products);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var products = await client
     .For("Categories")
@@ -28,41 +34,52 @@ var products = await client
     .NavigateTo(x.Products)
     .FindEntriesAsync();
 Assert.NotEmpty(products);
-</pre>
+```
+
 Request URI: **GET Products?$filter=Category%2fCategoryName+eq+%27Beverages%27**
 ***
 ### Find all employees for a superior with the given name
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var employees = await client
     .For("Employees")
     .Filter("Superior/FirstName+eq+%27Nancy%27 and Superior/LastName+eq+%27Davolio%27")
     .FindEntriesAsync();
 Assert.NotEmpty(employees);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var employees = await client
-    .For&lt;Employees&gt;()
-    .Filter(x =&gt; x.Superior.FirstName == "Andrew" && x.Superior.LastName == "Fuller")
+    .For<Employees>()
+    .Filter(x => x.Superior.FirstName == "Andrew" && x.Superior.LastName == "Fuller")
     .FindEntriesAsync();
 Assert.NotEmpty(employees);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var employees = await client
     .For(x.Employees)
     .Filter(x.Superior.FirstName == "Andrew" && x.Superior.LastName == "Fuller")
     .FindEntriesAsync();
 Assert.NotEmpty(employees);
-</pre>
+```
+
 Request URI: **GET Employees?$filter=Superior/FirstName+eq+%27Nancy%27 and Superior/LastName+eq+%27Davolio%27**
 ***
+
 ### Find all orders for an employee with the given name
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var orders = await client
     .For("Employees")
@@ -70,18 +87,22 @@ var orders = await client
     .NavigateTo("Orders")
     .FindEntriesAsync();
 Assert.NotEmpty(orders);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var orders = await client
-    .For&lt;Employees&gt;()
-    .Filter(x =&gt; x.FirstName == "Andrew" && x.LastName == "Fuller")
-    .NavigateTo&lt;Orders&gt;()
+    .For<Employees>()
+    .Filter(x => x.FirstName == "Andrew" && x.LastName == "Fuller")
+    .NavigateTo<Orders>()
     .FindEntriesAsync();
 Assert.NotEmpty(orders);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var orders = await client
     .For(x.Employees)
@@ -89,30 +110,38 @@ var orders = await client
     .NavigateTo(x.Orders)
     .FindEntriesAsync();
 Assert.NotEmpty(orders);
-</pre>
+```
+
 Request URI: **GET Orders?$filter=Employee/FirstName+eq+%27Andrew%27 and Employee/LastName+eq+%27Fuller%27**
 ***
+
 ### Find all orders for a customer identified by key
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var orders = await client
     .For("Customer")
     .Key("ALFKI")
     .NavigateTo("Orders")
     .FindEntriesAsync();
 Assert.NotEmpty(orders);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var orders = await client
-    .For&lt;Customers&gt;()
+    .For<Customers>()
     .Key("ALFKI")
-    .NavigateTo&lt;Orders&gt;()
+    .NavigateTo<Orders>()
     .FindEntriesAsync();
 Assert.NotEmpty(orders);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var orders = await client
     .For(x.Customers)
@@ -120,30 +149,38 @@ var orders = await client
     .NavigateTo(x.Orders)
     .FindEntriesAsync();
 Assert.NotEmpty(orders);
-</pre>
+```
+
 Request URI: **GET Customers('ALFKI')/Orders**
 ***
+
 ### Find all order details for an order identified by key
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var orderDetails = await client
     .For("Orders")
     .Key(10952)
     .NavigateTo("OrderDetails")
     .FindEntriesAsync();
 Assert.NotEmpty(orderDetails);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var orderDetails = await client
-    .For&lt;Orders&gt;()
+    .For<Orders>()
     .Key(10952)
-    .NavigateTo&lt;OrderDetails&gt;()
+    .NavigateTo<OrderDetails>()
     .FindEntriesAsync();
 Assert.NotEmpty(orderDetails);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var orderDetails = await client
     .For(x.Orders)
@@ -151,30 +188,38 @@ var orderDetails = await client
     .NavigateTo(x.OrderDetails)
     .FindEntriesAsync();
 Assert.NotEmpty(orderDetails);
-</pre>
+```
+
 Request URI: **GET Orders(10952)/OrderDetails**
 ***
+
 ### Find all employee's subordinates
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var subordinates = await client
     .For("Employees")
     .Key(2)
     .NavigateTo("Subordinates")
     .FindEntriesAsync();
 Assert.NotEmpty(subordinates);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var subordinates = await client
-    .For&lt;Employees&gt;()
+    .For<Employees>()
     .Key(2)
-    .NavigateTo(x =&gt; x.Subordinates)
+    .NavigateTo(x => x.Subordinates)
     .FindEntriesAsync();
 Assert.NotEmpty(subordinates);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var subordinates = await client
     .For(x.Employees)
@@ -182,30 +227,38 @@ var subordinates = await client
     .NavigateTo(x.Subordinates)
     .FindEntriesAsync();
 Assert.NotEmpty(subordinates);
-</pre>
+```
+
 Request URI: **GET Employees(1)/Subordinates**
 ***
+
 ### Find a superior for an employee identified by key
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var superior = await client
     .For("Employees")
     .Key(1)
     .NavigateTo("Superior")
     .FindEntryAsync();
 Assert.NotNull(superior);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var superior = await client
-    .For&lt;Employees&gt;()
+    .For<Employees>()
     .Key(1)
-    .NavigateTo(x =&gt; x.Superior)
+    .NavigateTo(x => x.Superior)
     .FindEntryAsync();
 Assert.NotNull(superior);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var superior = await client
     .For(x.Employees)
@@ -213,30 +266,38 @@ var superior = await client
     .NavigateTo(x.Superior)
     .FindEntryAsync();
 Assert.NotNull(superior);
-</pre>
+```
+
 Request URI: **GET Employees(1)/Superior**
 ***
+
 ### Find a superior for an employee identified by EmployeeID
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var superior = await client
     .For("Employees")
     .Filter("EmployeeID+eq+1")
     .NavigateTo("Superior")
     .FindEntryAsync();
 Assert.Equal(2, superior.EmployeeID);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var superior = await client
-    .For&lt;Employees&gt;()
-    .Filter(x =&gt; x.EmployeeID == 1)
-    .NavigateTo(x =&gt; x.Superior)
+    .For<Employees>()
+    .Filter(x => x.EmployeeID == 1)
+    .NavigateTo(x => x.Superior)
     .FindEntryAsync();
 Assert.Equal(2, superior.EmployeeID);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 var superior = await client
     .For(x.Employees)
@@ -244,7 +305,8 @@ var superior = await client
     .NavigateTo(x.Superior)
     .FindEntryAsync();
 Assert.Equal(2, superior.EmployeeID);
-</pre>
+```
+
 Request URI: **GET Employees(1)/Superior**
 ***
 See also:  
