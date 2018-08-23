@@ -2,77 +2,95 @@ OData supports updates only by resource key, so in case the entry is identified 
 
 OData adapter tries to optimize request payload and wherever possible sends PATCH command with only the changed data instead of PUT with the whole entry content.
 ***
+
 ### Update a product by key
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 await client
     .For("Products")
     .Key(1)
     .Set(new { UnitPrice = 123m })
     .UpdateEntryAsync();
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 await client
-    .For&lt;Products&gt;()
+    .For<Products>()
     .Key(1)
     .Set(new { UnitPrice = 123m })
     .UpdateEntryAsync();
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 await client
     .For(x.Products)
     .Key(1)
     .Set(x.UnitPrice = 123m)
     .UpdateEntryAsync();
-</pre>
+```
+
 Request URI: **GET Products?$filter=ProductName+eq+%27Chai%27**  
 Request URI: **PATCH Products(1)**  
 Request content:  
-<pre>
-&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
-  &lt;title /&gt;
-  &lt;updated&gt;2012-10-09T12:58:16.7080000Z&lt;/updated&gt;
-  &lt;author&gt;
-    &lt;name /&gt;
-  &lt;/author&gt;
-  &lt;id /&gt;
-  &lt;content type=&quot;application/xml&quot;&gt;
-    &lt;m:properties&gt;
-      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;123&lt;/d:UnitPrice&gt;
-    &lt;/m:properties&gt;
-  &lt;/content&gt;
-&lt;/entry&gt;
-</pre>
+
+```xml
+<entry xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://www.w3.org/2005/Atom">
+  <title />
+  <updated>2012-10-09T12:58:16.7080000Z</updated>
+  <author>
+    <name />
+  </author>
+  <id />
+  <content type="application/xml">
+    <m:properties>
+      <d:UnitPrice m:type="Edm.Decimal">123</d:UnitPrice>
+    </m:properties>
+  </content>
+</entry>
+```
+
 ***
+
 ### Update multiple products
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 await client
     .For("Products")
     .Filter("length(ProductName)+eq+4")
     .Set(new { UnitPrice = 123m })
     .UpdateEntriesAsync();
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 await client
-    .For&lt;Products&gt;()
-    .Filter(x =&gt; x.ProductName.Length() == 4)
+    .For<Products>()
+    .Filter(x => x.ProductName.Length() == 4)
     .Set(new { UnitPrice = 123m })
     .UpdateEntriesAsync();
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataFilter.Expression;
 await client
     .For(x.Products)
     .Filter(x.ProductName.Length() == 4)
     .Set(x.UnitPrice = 123m)
     .UpdateEntriesAsync();
-</pre>
+```
+
 Request URI: **N/A** (separate PUT/PATCH request for each entry matching search criteria)  
 ***
 See also:  
