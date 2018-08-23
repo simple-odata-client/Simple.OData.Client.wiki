@@ -1,6 +1,8 @@
 ### Update a product and link a category
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var category = await client
     .For("Categories")
     .Set(new { CategoryName = "Test1" })
@@ -14,25 +16,29 @@ await client
     .Key(product)
     .Set(new { UnitPrice = 19m, Category = category })
     .UpdateEntryAsync();
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var category = await client
-    .For&lt;Categories&gt;()
+    .For<Categories>()
     .Set(new { CategoryName = "Test1" })
     .InsertEntryAsync();
 var products = await client
-    .For&lt;Products&gt;()
+    .For<Products>()
     .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
     .InsertEntryAsync();
 await client
-    .For&lt;Products&gt;()
+    .For<Products>()
     .Key(product)
     .Set(new { UnitPrice = 19m, Category = category })
     .UpdateEntryAsync();
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataDynamic.Expression;
 var category = await client
     .For(x.Categories)
@@ -47,30 +53,36 @@ await client
     .Key(product)
     .Set(x.UnitPrice = 19m, x.Category = category)
     .UpdateEntryAsync();
-</pre>
+```
 Request URI: **MERGE Products(78)**  
 Request content:  
-<pre>
-&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
-  &lt;title /&gt;
-  &lt;updated&gt;2012-10-09T14:49:36.0090000Z&lt;/updated&gt;
-  &lt;author&gt;
-    &lt;name /&gt;
-  &lt;/author&gt;
-  &lt;id /&gt;
-  &lt;content type=&quot;application/xml&quot;&gt;
-    &lt;m:properties&gt;
-      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;19&lt;/d:UnitPrice&gt;
-    &lt;/m:properties&gt;
-  &lt;/content&gt;
-  &lt;link rel=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/related/Category&quot; type=&quot;application/atom+xml;type=Entry&quot; title=&quot;Category&quot; href=&quot;Categories(9)&quot; /&gt;
-&lt;/entry&gt;
-</pre>
+
+```xml
+<entry xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://www.w3.org/2005/Atom">
+  <title />
+  <updated>2012-10-09T14:49:36.0090000Z</updated>
+  <author>
+    <name />
+  </author>
+  <id />
+  <content type="application/xml">
+    <m:properties>
+      <d:UnitPrice m:type="Edm.Decimal">19</d:UnitPrice>
+    </m:properties>
+  </content>
+  <link rel="http://schemas.microsoft.com/ado/2007/08/dataservices/related/Category" type="application/atom+xml;type=Entry" title="Category" href="Categories(9)" />
+</entry>
+```
+
 ***
-### Update a product and unlink a category  
+
+### Update a product and unlink a category
+
 At the present time OData protocol does not support updating entry properties and clearing it's links in a single HTTP request (it is however possible to set links within a single HTTP request as shown in the first example). But Simple.OData.Client detects this condition and issues two separate requests (POST followed by DELETE).
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var products = await client
     .For("Products")
     .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
@@ -80,21 +92,25 @@ await client
     .Key(product)
     .Set(new { UnitPrice = 19m, Category = null })
     .UpdateEntryAsync();
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var products = await client
-    .For&lt;Products&gt;()
+    .For<Products>()
     .Set(new { ProductName = "Test2", UnitPrice = 18m, CategoryID = 1 })
     .InsertEntryAsync();
 await client
-    .For&lt;Products&gt;()
+    .For<Products>()
     .Key(product)
     .Set(new { UnitPrice = 19m, Category = null })
     .UpdateEntryAsync();
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataDynamic.Expression;
 var products = await client
     .For(x.Products)
@@ -105,13 +121,46 @@ await client
     .Key(product)
     .Set(x.UnitPrice = 19m, x.Category = null)
     .UpdateEntryAsync();
-</pre>
+```
+
 Request URI: **MERGE Products(78)**  
 Request content:  
-<pre>&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;<br/>  &lt;title /&gt;<br/>  &lt;updated&gt;2012-10-11T17:11:57.3670000Z&lt;/updated&gt;<br/>  &lt;author&gt;<br/>    &lt;name /&gt;<br/>  &lt;/author&gt;<br/>  &lt;id /&gt;<br/>  &lt;content type=&quot;application/xml&quot;&gt;<br/>    &lt;m:properties&gt;<br/>      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;19&lt;/d:UnitPrice&gt;<br/>    &lt;/m:properties&gt;<br/>  &lt;/content&gt;<br/>&lt;/entry&gt;<br/></pre>
+
+```xml
+<entry
+    xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices"
+    xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+    xmlns="http://www.w3.org/2005/Atom">
+    <br/>
+    <title />
+    <br/>
+    <updated>2012-10-11T17:11:57.3670000Z</updated>
+    <br/>
+    <author>
+        <br/>
+        <name />
+        <br/>
+    </author>
+    <br/>
+    <id />
+    <br/>
+    <content type="application/xml">
+        <br/>
+        <m:properties>
+            <br/>
+            <d:UnitPrice m:type="Edm.Decimal">19</d:UnitPrice>
+            <br/>
+        </m:properties>
+        <br/>
+    </content>
+    <br/>
+</entry>
+<br/>
+```
+
 Request URI: **DELETE Products(78)/$links/Category**  
 ***
 See also:  
 [[Updating entries]]  
 [[Linking and unlinking entries]]  
-[[Modifying data]]  
+[[Modifying data]]
