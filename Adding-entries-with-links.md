@@ -1,6 +1,8 @@
 ### Insert a product with associated category specified by CategoryID
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var category = await client
     .For("Categories")
     .Set(new { CategoryName = "Test3" })
@@ -11,22 +13,26 @@ var product = await client
     .InsertEntryAsync();
 Assert.Equal("Test4", product["ProductName"]);
 Assert.Equal(category["CategoryID"], product["CategoryID"]);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var category = await client
-    .For&lt;Categories&gt;()
+    .For<Categories>()
     .Set(new { CategoryName = "Test3" })
     .InsertEntryAsync();
 var product = await client
-    .For&lt;Products&gt;()
+    .For<Products>()
     .Set(new { ProductName = "Test4", UnitPrice = 18m, CategoryID = category.CategoryID })
     .InsertEntryAsync();
 Assert.Equal("Test4", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataDynamic.Expression;
 var category = await client
     .For(x.Categories)
@@ -38,31 +44,36 @@ var product = await client
     .InsertEntryAsync();
 Assert.Equal("Test4", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
-</pre>
+```
+
 Request URI: **POST Products**  
 Request content:
-<pre>
-&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
-  &lt;title /&gt;
-  &lt;updated&gt;2012-10-08T14:41:14.7420000Z&lt;/updated&gt;
-  &lt;author&gt;
-    &lt;name /&gt;
-  &lt;/author&gt;
-  &lt;id /&gt;
-  &lt;content type=&quot;application/xml&quot;&gt;
-    &lt;m:properties&gt;
-      &lt;d:ProductName&gt;Test4&lt;/d:ProductName&gt;
-      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;18&lt;/d:UnitPrice&gt;
-      &lt;d:CategoryID m:type=&quot;Edm.Int32&quot;&gt;10&lt;/d:CategoryID&gt;
-    &lt;/m:properties&gt;
-  &lt;/content&gt;
-&lt;/entry&gt;
-</pre>
+
+```csharp
+<entry xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://www.w3.org/2005/Atom">
+  <title />
+  <updated>2012-10-08T14:41:14.7420000Z</updated>
+  <author>
+    <name />
+  </author>
+  <id />
+  <content type="application/xml">
+    <m:properties>
+      <d:ProductName>Test4</d:ProductName>
+      <d:UnitPrice m:type="Edm.Decimal">18</d:UnitPrice>
+      <d:CategoryID m:type="Edm.Int32">10</d:CategoryID>
+    </m:properties>
+  </content>
+</entry>
+```
+
 ***
 
 ### Insert a product with associated category specified by category object
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var category = await client
     .For("Categories")
     .Set(new { CategoryName = "Test5" })
@@ -73,22 +84,26 @@ var product = await client
     .InsertEntryAsync();
 Assert.Equal("Test6", product["ProductName"]);
 Assert.Equal(category.CategoryID, product.CategoryID);
-</pre>
-_Typed syntax_
-<pre>
+```
+
+#### Typed syntax
+
+```csharp
 var category = client
-    .For&lt;Categories&gt;()
+    .For<Categories>()
     .Set(new { CategoryName = "Test5" })
     .InsertEntry();
 var product = client
-    .For&lt;Products&gt;()
+    .For<Products>()
     .Set(new { ProductName = "Test6", UnitPrice = 18m, Category = category })
     .InsertEntry();
 Assert.Equal("Test6", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
-</pre>
-_Dynamic syntax_
-<pre>
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataDynamic.Expression;
 var category = client
     .For(x.Categories)
@@ -100,26 +115,29 @@ var product = client
     .InsertEntry();
 Assert.Equal("Test6", product.ProductName);
 Assert.Equal(category.CategoryID, product.CategoryID);
-</pre>
+```
+
 Request URI: **POST Products**  
 Request content:
-<pre>
-&lt;entry xmlns:d=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices&quot; xmlns:m=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/metadata&quot; xmlns=&quot;http://www.w3.org/2005/Atom&quot;&gt;
-  &lt;title /&gt;
-  &lt;updated&gt;2012-10-08T14:43:54.5200000Z&lt;/updated&gt;
-  &lt;author&gt;
-    &lt;name /&gt;
-  &lt;/author&gt;
-  &lt;id /&gt;
-  &lt;content type=&quot;application/xml&quot;&gt;
-    &lt;m:properties&gt;
-      &lt;d:ProductName&gt;Test6&lt;/d:ProductName&gt;
-      &lt;d:UnitPrice m:type=&quot;Edm.Decimal&quot;&gt;18&lt;/d:UnitPrice&gt;
-    &lt;/m:properties&gt;
-  &lt;/content&gt;
-  &lt;link rel=&quot;http://schemas.microsoft.com/ado/2007/08/dataservices/related/Category&quot; type=&quot;application/atom+xml;type=Entry&quot; title=&quot;Category&quot; href=&quot;Categories(11)&quot; /&gt;
-&lt;/entry&gt;
-</pre>
+
+```xml
+<entry xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://www.w3.org/2005/Atom">
+  <title />
+  <updated>2012-10-08T14:43:54.5200000Z</updated>
+  <author>
+    <name />
+  </author>
+  <id />
+  <content type="application/xml">
+    <m:properties>
+      <d:ProductName>Test6</d:ProductName>
+      <d:UnitPrice m:type="Edm.Decimal">18</d:UnitPrice>
+    </m:properties>
+  </content>
+  <link rel="http://schemas.microsoft.com/ado/2007/08/dataservices/related/Category" type="application/atom+xml;type=Entry" title="Category" href="Categories(11)" />
+</entry>
+```
+
 ***
 See also:  
 [[Adding entries]]  
