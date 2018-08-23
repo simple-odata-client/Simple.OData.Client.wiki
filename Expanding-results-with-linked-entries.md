@@ -1,7 +1,9 @@
 Using **Expand** clause it's possible to expand results with associated data. Expanded entries must be defined as relationships in OData service schema.
 ***
+
 ### Find a category by name, expand with associated products
-_Untyped syntax_
+
+#### Untyped syntax
 
 ```csharp
 var category = await client
@@ -13,7 +15,8 @@ Assert.Equal("Beverages", category["CategoryName"]);
 Assert.True((category.Products as IEnumerable<object>).Count() > 0);
 ```
 
-_Typed syntax_
+#### Typed syntax
+
 ```csharp
 var category = await client
     .For<Categories>()
@@ -23,7 +26,9 @@ var category = await client
 Assert.Equal("Beverages", category.CategoryName);
 Assert.True(category.Products.Count() > 0);
 ```
-_Dynamic syntax_
+
+#### Dynamic syntax
+
 ```csharp
 var x = ODataFilter.Expression;
 var category = await client
@@ -34,10 +39,14 @@ var category = await client
 Assert.Equal("Beverages", category.CategoryName);
 Assert.True((category.Products as IEnumerable<object>).Count() > 0);
 ```
+
 Request URI: **GET Categories?$filter=CategoryName+eq+%27Beverages%27&$expand=Products&$top=1**
 ***
+
 ### Find all categories expanded with associated products (one-to-many relationship expansion)
-_Untyped syntax_
+
+#### Untyped syntax
+
 ```csharp
 var categories = await client
     .For("Categories")
@@ -46,7 +55,9 @@ var categories = await client
 Assert.True(categories.Count > 0);
 Assert.True((categories[0]["Products"] as IEnumerable<object>).Count() > 0);
 ```
-_Typed syntax_
+
+#### Typed syntax
+
 ```csharp
 var categories = await client
     .For<Categories>()
@@ -55,7 +66,9 @@ var categories = await client
 Assert.True(categories.Count() > 0);
 Assert.True(categories.First().Products.Count() > 0);
 ```
-_Dynamic syntax_
+
+#### Dynamic syntax
+
 ```csharp
 var x = ODataDynamic.Expression;
 IEnumerable<dynamic> categories = await client
@@ -65,10 +78,14 @@ IEnumerable<dynamic> categories = await client
 Assert.True(categories.Count() > 0);
 Assert.True((categories.First().Products as IEnumerable<object>).Count() > 0);
 ```
+
 Request URI: **GET Categories?expand=Products**
 ***
+
 ### Find all products expanded with linked categories (many-to-one relationship expansion)
-_Untyped syntax_
+
+#### Untyped syntax
+
 ```csharp
 var products = await client
     .For("Products")
@@ -77,16 +94,20 @@ var products = await client
 Assert.True(products.Count > 0);
 Assert.Equal("Beverages", (products[0]["Category"] as IDictionary<string, object>)["CategoryName"]);
 ```
-_Typed syntax_
+
+#### Typed syntax
+
 ```csharp
-var products = awaitclient
+var products = await client
     .For<Products>()
     .Expand(x => x.Category)
     .FindEntriesAsync();
 Assert.True(products.Count() > 0);
 Assert.Equal("Beverages", products.First().Category.CategoryName);
 ```
-_Dynamic syntax_
+
+#### Dynamic syntax
+
 ```csharp
 var x = ODataDynamic.Expression;
 IEnumerable<dynamic> products = await client
@@ -96,10 +117,14 @@ IEnumerable<dynamic> products = await client
 Assert.True(products.Count() > 0);
 Assert.Equal("Beverages", products.First().Category.CategoryName);
 ```
+
 Request URI: **GET Products?$expand=Category**
 ***
+
 ### Get a customer by key, expand with associated orders
-_Untyped syntax_
+
+#### Untyped syntax
+
 ```csharp
 var customer = await client
     .For("Customers")
@@ -109,7 +134,9 @@ var customer = await client
 Assert.Equal("ALFKI", customer["CustomerID"]);
 Assert.True(customer.Orders.Count > 0);
 ```
-_Typed syntax_
+
+#### Typed syntax
+
 ```csharp
 var customer = await client
     .For<Customers>()
@@ -119,7 +146,9 @@ var customer = await client
 Assert.Equal("ALFKI", customer.CustomerID);
 Assert.True(customer.Orders.Count() > 0);
 ```
-_Dynamic syntax_
+
+#### Dynamic syntax
+
 ```csharp
 var x = ODataDynamic.Expression;
 var customer = await client
@@ -128,12 +157,16 @@ var customer = await client
     .Expand(x.Orders)
     .FindEntryAsync();
 Assert.Equal("ALFKI", customer.CustomerID);
-Assert.True((customer.Orders as IEnumerable&ltobject>).Count() > 0);
+Assert.True((customer.Orders as IEnumerable<object>).Count() > 0);
 ```
+
 Request URI: **GET Customers(%27ALFKI%27)?$expand=Orders**
 ***
+
 ### Find all employees, expand with associated subordinates
-_Untyped syntax_
+
+#### Untyped syntax
+
 ```csharp
 var employees = await client
     .For("Employees")
@@ -143,7 +176,9 @@ Assert.True(employees.Count > 0);
 Assert.True((employees[0]["Subordinates"] as IEnumerable<object>).Count() == 0);
 Assert.True((employees[0]["Subordinates"] as IEnumerable<object>).Count() > 0);
 ```
-_Typed syntax_
+
+#### Typed syntax
+
 ```csharp
 var employees = await client
     .For<Employees>()
@@ -153,7 +188,9 @@ Assert.True(employees.Count() > 0);
 Assert.True(employees.First().Subordinates.Count() == 0);
 Assert.True(employees.First().Subordinates.Count() > 0);
 ```
-_Dynamic syntax_
+
+#### Dynamic syntax
+
 ```csharp
 var x = ODataDynamic.Expression;
 IEnumerable<dynamic> employees = await client
@@ -164,10 +201,14 @@ Assert.True(employees.Count > 0);
 Assert.True((employees.First().Subordinates as IEnumerable<object>).Count() == 0);
 Assert.True((employees.First().Subordinates as IEnumerable<object>).Count() > 0);
 ```
+
 Request URI: **GET Employees?$expand=Subordinates**
 ***
+
 ### Find an employee with it's superior
-_Untyped syntax_
+
+#### Untyped syntax
+
 ```csharp
 var employee = await client
     .For("Employees")
@@ -177,7 +218,9 @@ var employee = await client
 Assert.NotNull(employee);
 Assert.NotNull(employee["Superior"]);
 ```
-_Typed syntax_
+
+#### Typed syntax
+
 ```csharp
 var employee = await client
     .For<Employees>()
@@ -187,7 +230,9 @@ var employee = await client
 Assert.NotNull(employee);
 Assert.NotNull(employee.Superior);
 ```
-_Dynamic syntax_
+
+#### Dynamic syntax
+
 ```csharp
 var x = ODataFilter.Expression;
 var employee = await client
@@ -198,8 +243,10 @@ var employee = await client
 Assert.NotNull(employee);
 Assert.NotNull(employee.Superior);
 ```
+
 Request URI: **GET Employees?$filter=(FirstName+eq+%27Nancy%27+and+LastName+eq+%27Davolio%27)&$expand=Superior&$top=1**
 ***
+
 See also:  
 [[Retrieving linked entries without fetching its owners]]  
 [[Retrieving data]]
