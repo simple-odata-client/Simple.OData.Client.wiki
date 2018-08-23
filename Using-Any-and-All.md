@@ -1,67 +1,83 @@
 Simple.OData.Client supports **Any** and **All** functions that can be used to create powerful OData queries.
 ***
-### Find people having at least one trip with budget over 10000.
-_Untyped syntax_
-<pre>
+
+### Find people having at least one trip with budget over 10000
+
+#### Untyped syntax
+
+```csharp
 var flights = await client
     .For("Person")
     .Filter(any(Trips,Budget gt 10000m))
     .FindEntriesAsync();
-Assert.True(flights.All(x =&gt; x.Trips.Any(y =&gt; y.Budget &gt; 10000d)));
-</pre>
-_Typed syntax_
-<pre>
+Assert.True(flights.All(x => x.Trips.Any(y => y.Budget > 10000d)));
+```
+
+#### Typed syntax
+
+```csharp
 var flights = await client
-    .For&lt;Person&gt;()
-    .Filter(x =&gt; x.Trips
-        .Any(y =&gt; y.Budget &gt; 10000d))
-    .Expand(x =&gt; x.Trips)
+    .For<Person>()
+    .Filter(x => x.Trips
+        .Any(y => y.Budget > 10000d))
+    .Expand(x => x.Trips)
     .FindEntriesAsync();
-Assert.True(flights.All(x =&gt; x.Trips.Any(y =&gt; y.Budget &gt; 10000d)));
-</pre>
-_Dynamic syntax_
-<pre>
+Assert.True(flights.All(x => x.Trips.Any(y => y.Budget > 10000d)));
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataDynamic.Expression;
-IEnumerable&lt;dynamic&gt; flights = await client
+IEnumerable<dynamic> flights = await client
     .For(x.Person)
     .Filter(x.Trips
-        .Any(x.Budget &gt; 10000d))
+        .Any(x.Budget > 10000d))
     .Expand(x.Trips)
     .FindEntriesAsync();
 Assert.True(flights.All(x => x.Trips.Any(y => y.Budget > 10000d)));
-</pre>
+```
+
 Request URI: **GET People?$filter=Trips%2Fany%28x1%3Ax1%2FBudget%20gt%2010000.0%29**
 ***
+
 ### Find people having all trips with budget over 10000.
-_Untyped syntax_
-<pre>
+
+#### Untyped syntax
+
+```csharp
 var flights = await client
     .For("Person")
     .Filter(all(Trips,Budget gt 10000m))
     .FindEntriesAsync();
-Assert.True(flights.All(x =&gt; x.Trips.All(y =&gt; y.Budget &gt; 10000d)));
-</pre>
-_Typed syntax_
-<pre>
+Assert.True(flights.All(x => x.Trips.All(y => y.Budget > 10000d)));
+```
+
+#### Typed syntax
+
+```csharp
 var flights = await client
-    .For&lt;Person&gt;()
-    .Filter(x =&gt; x.Trips
-        .All(y =&gt; y.Budget &gt; 10000d))
-    .Expand(x =&gt; x.Trips)
+    .For<Person>()
+    .Filter(x => x.Trips
+        .All(y => y.Budget > 10000d))
+    .Expand(x => x.Trips)
     .FindEntriesAsync();
-Assert.True(flights.All(x =&gt; x.Trips.All(y =&gt; y.Budget &gt; 10000d)));
-</pre>
-_Dynamic syntax_
-<pre>
+Assert.True(flights.All(x => x.Trips.All(y => y.Budget > 10000d)));
+```
+
+#### Dynamic syntax
+
+```csharp
 var x = ODataDynamic.Expression;
-IEnumerable&lt;dynamic&gt; flights = await client
+IEnumerable<dynamic> flights = await client
     .For(x.Person)
     .Filter(x.Trips
-        .All(x.Budget &gt; 10000d))
+        .All(x.Budget > 10000d))
     .Expand(x.Trips)
     .FindEntriesAsync();
 Assert.True(flights.All(x => x.Trips.All(y => y.Budget > 10000d)));
-</pre>
+```
+
 Request URI: **GET People?$filter=Trips%2Fall%28x1%3Ax1%2FBudget%20gt%2010000.0%29**
 ***
 See also:  
