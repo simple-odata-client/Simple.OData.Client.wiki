@@ -1,18 +1,19 @@
 The easiest way to start using Simple.OData.Client is to install it's Nuget package. In Visual Studio open Package Manager console and type the following:
 
-```
+```csharp
 Install-Package Simple.OData.Client
 ```
 
 You will see output similar to this:
 
-```
+```csharp
 Successfully installed 'Simple.OData.Client 5.4.0'.
 Successfully added 'Simple.OData.Client 5.4.0' to SimpleODataTest.
 ```
 
 In the source file where you will be using OData provider import namespaces:
-```
+
+```csharp
 using Simple.OData.Client;
 ```
 
@@ -64,8 +65,8 @@ foreach (var package in packages)
 Note that the examples above refer to the OData collection as "Package" or "Packages". Simple.OData.Client has a built-in English word pluralizer that can handle both singular and plural forms.
 
 ***
-See also:
-[[Simple.OData.Client basic API]] 
-[[Simple.OData.Client fluent API]] 
+See also:  
+[[Simple.OData.Client basic API]]  
+[[Simple.OData.Client fluent API]]  
 [[Retrieving data]]  
-[[Modifying data]]
+[[Modifying data]]  
