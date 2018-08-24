@@ -10,13 +10,13 @@ This behavior is caused by application size optimization performed by the linker
 The behavior is [documented by Xamarin](http://developer.xamarin.com/guides/ios/advanced_topics/linker/), and there are several workarounds. Some of them requires marking code to be preserved with special attributes, but Simple.OData.Client is a packaged as a portable class library, so it can’t have dependencies on platform-specific definitions. An alternative is to include in the main application assembly a single line of code referencing the OData adapter assembly. Here’s how you do it if your application uses OData services over V3 protocol:
 
 ```csharp
-Simple.OData.Client.V3Adapter().Reference();
+Simple.OData.Client.V3Adapter.Reference();
 ```
 
 And of the code for V4 protocol is similar:
 
 ```csharp
-Simple.OData.Client.V4Adapter().Reference();
+Simple.OData.Client.V4Adapter.Reference();
 ```
 
 Note that this code does nothing, so it can be placed anywhere within the iOS or Android application assembly. Windows Phone and desktop applications will run fine without an explicit adapter reference.
