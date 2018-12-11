@@ -39,7 +39,7 @@ await client
 #### Dynamic syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var category = await client
     .For(x.Categories)
     .Set(x.CategoryName = "Test1")
@@ -105,7 +105,7 @@ await client
 #### Dynamic syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var category = await client
     .For(x.Categories)
     .Set(x.CategoryName = "Test1")
