@@ -49,7 +49,7 @@ Assert.True(count > 0);
 var count = await _client
     .For<Products>()
     .Count()
-    .FindScalarAsync();
+    .FindScalarAsync<int>();
 Assert.True(count > 0);
 ```
 
