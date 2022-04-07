@@ -6,7 +6,7 @@
 var product = await client
     .For("Products")
     .Set(new { ProductName = "Test1", UnitPrice = 18m })
-    .InsertEntryAsync());
+    .InsertEntryAsync();
 Assert.Equal("Test1", product["ProductName"]);
 ```
 
@@ -16,7 +16,7 @@ Assert.Equal("Test1", product["ProductName"]);
 var product = await client
     .For<Products>()
     .Set(new { ProductName = "Test1", UnitPrice = 18m })
-    .InsertEntryAsync());
+    .InsertEntryAsync();
 Assert.Equal("Test1", product.ProductName);
 ```
 
@@ -72,7 +72,7 @@ Assert.True((int)product["ProductID"] > 0);
 var product = await client
     .For<Products>()
     .Set(new { ProductName = "Test1", UnitPrice = 18m })
-    .InsertEntryAsync());
+    .InsertEntryAsync();
 Assert.True((int)product["ProductID"] > 0);
 ```
 
