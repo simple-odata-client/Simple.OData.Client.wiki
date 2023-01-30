@@ -26,7 +26,7 @@ Assert.Equal("Chai", product.ProductName);
 #### Dynamic syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var product = await client
     .For(x.Products)
     .Filter(x.ProductName.ToLower() == "chai")
@@ -52,7 +52,7 @@ Assert.NotEmpty(products);
 #### Typed syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var products = await client
     .For<Products>()
     .Filter(x => x.ProductName.Length() == 4)
@@ -63,7 +63,7 @@ Assert.NotEmpty(products);
 #### Dynamic syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var products = await client
     .For(x.Products)
     .Filter(x.ProductName.Length() == 4)
@@ -99,7 +99,7 @@ Assert.NotEmpty(products);
 #### Dynamic syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var products = await client
     .For(x.Products)
     .Filter(x.ProductName.StartsWith("Ch") == true)
@@ -135,7 +135,7 @@ Assert.NotEmpty(products);
 #### Dynamic syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var products = await client
     .For(x.Products)
     .Filter(x.ProductName.Contains("ai") == true)
@@ -171,7 +171,7 @@ Assert.NotEmpty(products);
 #### Dynamic syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var products = await client
     .For(x.Products)
     .Filter(x.ProductName.Contains("ai") == false)
@@ -207,7 +207,7 @@ Assert.NotEmpty(products);
 #### Dynamic syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var products = await client
     .For(x.Products)
     .Filter(x.ProductName.IndexOf("ai") == 2)
@@ -243,7 +243,7 @@ Assert.NotEmpty(products);
 #### Dynamic syntax
 
 ```csharp
-var x = ODataFilter.Expression;
+var x = ODataDynamic.Expression;
 var products = await client
     .For(x.Products)
     .Filter(x.ProductName.Substring(1) == "hai")
