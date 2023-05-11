@@ -107,5 +107,3 @@ Request URI: **GET Products?$top=1&$inlinecount=allpages**
 ***
 See also:  
 [[Retrieving data]]  
-
-can I edit this file?
